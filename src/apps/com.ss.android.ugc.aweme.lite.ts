@@ -8,9 +8,10 @@ export default defineGkdApp({
     {
       key: 40,
       name: '个人信息保护指引-同意',
+      forcedTime: 60000,
       matchRoot: true,
-      actionMaximum: 1,
       matchTime: 10000,
+      actionMaximum: 1,
       resetMatch: 'activity',
       rules: [
         {
