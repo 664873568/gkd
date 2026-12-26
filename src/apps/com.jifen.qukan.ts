@@ -26,13 +26,17 @@ export default defineGkdApp({
       forcedTime: 60000,
       matchRoot: true,
       actionMaximum: 1,
-      resetMatch: 'activity',
+      resetMatch: 'app',
       rules: [
         {
           matches: [
             '@[text="同意"][vid="tv_positive"][clickable=true] -n [text="欢迎使用趣头条"][vid="tv_title"]',
           ],
-          activityIds: ['.SplashActivity', 'null'],
+          activityIds: [
+            'null',
+            '.SplashActivity',
+            'com.jifen.qkbase.start.SchemeGateActivity',
+          ],
         },
       ],
     },
