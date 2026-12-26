@@ -284,9 +284,32 @@ export default defineGkdApp({
         },
       ],
     },
-    //免费抽大奖[id="J-sign-card"]
+    //瓜分百亿金币[id="J-dividend-module"]
     {
       key: 5,
+      name: '金币任务中心-瓜分百亿金币-立即报名',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      activityIds: [
+        'com.baidu.baidumaps.MapsActivity',
+        'com.qq.e.ads.PortraitADActivity',
+      ],
+      rules: [
+        {
+          key: 0,
+          name: '免费投币',
+          actionDelay: 2000,
+          matches: [
+            '@[text="免费投币"] < View[clickable=true] <n View <n View <n View <n View < View < WebView < WebView < [vid="frameLayout1"]',
+          ],
+        },
+      ],
+    },
+    //免费抽大奖[id="J-lucky-draw"]
+    {
+      key: 6,
       name: '金币任务中心-免费抽大奖-免费抽奖',
       forcedTime: 60000,
       matchRoot: true,
@@ -328,7 +351,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 6,
+      key: 7,
       name: '金币任务中心-免费抽大奖-赚抽奖次数',
       forcedTime: 60000,
       matchRoot: true,
@@ -354,7 +377,7 @@ export default defineGkdApp({
     },
     //翻 卡赢 1888金币[id="J-flip-card-v2"]
     {
-      key: 7,
+      key: 8,
       name: '金币任务中心-翻卡-翻',
       forcedTime: 60000,
       matchRoot: true,
@@ -409,7 +432,7 @@ export default defineGkdApp({
     },
     //幸运抽抽抽[id="lucky-wheel-entry"]
     {
-      key: 8,
+      key: 9,
       name: '金币任务中心-幸运抽抽抽-去抽奖',
       forcedTime: 60000,
       matchRoot: true,
@@ -490,7 +513,7 @@ export default defineGkdApp({
     },
     //开红包领现金[id="J-sign-card"]
     {
-      key: 9,
+      key: 10,
       name: '金币任务中心-开红包领现金-去完成',
       forcedTime: 60000,
       matchRoot: true,
@@ -538,7 +561,7 @@ export default defineGkdApp({
     },
     //现金连连乐[id="cash-line-entry"]
     {
-      key: 10,
+      key: 11,
       name: '金币任务中心-现金连连乐-去领奖',
       forcedTime: 60000,
       matchRoot: true,
@@ -642,7 +665,7 @@ export default defineGkdApp({
     },
     //福利专区[id~="J-task-list.*"]
     {
-      key: 11,
+      key: 12,
       name: '金币任务中心-福利专区',
       forcedTime: 60000,
       matchRoot: true,
@@ -694,7 +717,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 12,
+      key: 13,
       name: '金币任务中心-福利专区-到饭点领饭补|睡觉赚金币',
       forcedTime: 60000,
       matchRoot: true,
@@ -770,7 +793,7 @@ export default defineGkdApp({
     },
     //开宝箱得金币[id="J-chest-box"]
     {
-      key: 13,
+      key: 14,
       name: '金币任务中心-开宝箱得金币',
       forcedTime: 60000,
       matchRoot: true,
@@ -1621,8 +1644,9 @@ export default defineGkdApp({
       rules: [
         {
           key: 0,
-          name: '(浏览|试玩|再玩)*秒领取奖励',
-          matches: [
+          name: '(浏览|试玩|再玩)*秒领取奖励|试玩*秒提前领奖',
+          anyMatches: [
+            '[text="aperture"] - TextView < @View[clickable=true] <n View < View < View <n View < View < WebView < WebView < FrameLayout <n FrameLayout < RelativeLayout < [id="android:id/content"]',
             '[text="aperture"] - TextView < @View[clickable=true] <n View < View < View <n View < View < View < WebView < WebView < FrameLayout <n FrameLayout < RelativeLayout < [id="android:id/content"]',
           ],
           excludeMatches: [
@@ -1737,8 +1761,9 @@ export default defineGkdApp({
         {
           key: 11,
           name: '*s后获取奖励',
-          matches: [
+          anyMatches: [
             '[text="直达试玩免看视频"] <n @View[clickable=true] < [id="close_btn"] <n View < View < View <n View < WebView < WebView < FrameLayout <n FrameLayout < RelativeLayout < [id="android:id/content"]',
+            'Image[width=height] < @View[id^="widget-close-button"][clickable=true] <n View <n View < View < View < WebView < WebView < FrameLayout <n FrameLayout < RelativeLayout < [id="android:id/content"]',
           ],
         },
       ],
@@ -1755,19 +1780,33 @@ export default defineGkdApp({
       rules: [
         {
           key: 0,
-          name: '立即|再次前往',
+          name: '点击领取奖励',
           matches: [
-            '@[text~="立即前往|再次前往"][clickable=true] <n View < View <n View <n View < View < View < WebView < WebView < FrameLayout <n FrameLayout < RelativeLayout < [id="android:id/content"]',
+            '@[text="点击领取奖励"][clickable=true] <n View < View < View < View < WebView < WebView < FrameLayout <n FrameLayout < RelativeLayout < [id="android:id/content"]',
+          ],
+        },
+        {
+          key: 1,
+          name: '(点击|立即|再次)前往',
+          matches: [
+            '@[text~="(点击|立即|再次)前往"][clickable=true] <n View < View <n View <n View < View < View < WebView < WebView < FrameLayout <n FrameLayout < RelativeLayout < [id="android:id/content"]',
           ],
           excludeMatches: [
             '@[text="继续任务"][clickable=true] <n View < View <n View < View < View < WebView < WebView < FrameLayout <n FrameLayout < RelativeLayout < [id="android:id/content"]',
           ],
         },
         {
-          key: 1,
+          key: 2,
           name: '继续任务',
           matches: [
             '@[text="继续任务"][clickable=true] <n View < View <n View < View < View < WebView < WebView < FrameLayout <n FrameLayout < RelativeLayout < [id="android:id/content"]',
+          ],
+        },
+        {
+          key: 3,
+          name: '×',
+          matches: [
+            '@ImageView < RelativeLayout <n RelativeLayout < [id="android:id/content"]',
           ],
         },
       ],
