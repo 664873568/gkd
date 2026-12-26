@@ -8,9 +8,10 @@ export default defineGkdApp({
     {
       key: 40,
       name: '检测到更新',
+      forcedTime: 60000,
       matchRoot: true,
-      actionMaximum: 1,
       matchTime: 10000,
+      actionMaximum: 1,
       resetMatch: 'app',
       rules: [
         {
