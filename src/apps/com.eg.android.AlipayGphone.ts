@@ -573,7 +573,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [11,30],
+          preKeys: [11, 30],
           key: 11,
           name: '(下载打开|前往菜鸟)APP',
           anyMatches: [
