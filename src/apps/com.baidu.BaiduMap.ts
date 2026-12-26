@@ -881,7 +881,7 @@ export default defineGkdApp({
     },
     {
       key: 19,
-      name: '看视频-广告-反馈 ×baidu',
+      name: '看视频-×-baidu',
       forcedTime: 60000,
       matchRoot: true,
       matchDelay: 1000,
@@ -889,18 +889,10 @@ export default defineGkdApp({
       activityIds: ['com.baidu.baidumaps.MapsActivity'],
       rules: [
         {
-          key: 0,
-          matches: [
-            '@[text="不用了"][clickable=true] < [desc="auto_call_close_button"] <n [desc="auto_call_view"] <n * [desc="bottom_actionbar_button"] > [text="立即打开"]',
-          ],
-        },
-        {
           key: 1,
-          matches: [
+          anyMatches: [
             'ImageView < @[desc="top_close_button"][clickable=true] < ViewGroup <n ViewGroup < ViewGroup < ViewGroup < ViewGroup < ViewGroup < ViewGroup < FrameLayout < FrameLayout <n FrameLayout < FrameLayout < FrameLayout < [id="android:id/content"]',
-          ],
-          excludeMatches: [
-            '@[text="不用了"][clickable=true] < [desc="auto_call_close_button"] <n [desc="auto_call_view"] <n * [desc="bottom_actionbar_button"] > [text="立即打开"]',
+            'ImageView < ViewGroup - @[desc="top_close_button"][clickable=true] <n ViewGroup < ViewGroup <n ViewGroup < ViewGroup < ViewGroup < ViewGroup < FrameLayout < FrameLayout <n FrameLayout < FrameLayout < FrameLayout < [id="android:id/content"]',
           ],
         },
         {
