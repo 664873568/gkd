@@ -15,7 +15,7 @@ export default defineGkdApp({
       rules: [
         {
           matches: [
-            '[text*="签到成功"] + [text$="积分"] + @[text="我知道了"][clickable=true]',
+            '@[text="我知道了"][clickable=true] - [text$="积分"] - [text*="签到成功"] <n View < View < WebView < WebView < [vid="frameLayout"]',
           ],
           activityIds: ['.base.BrowserFullScreen'],
         },
@@ -32,37 +32,41 @@ export default defineGkdApp({
       rules: [
         {
           key: 0,
-          excludeMatches: [
-            '[text*="签到成功"] + [text$="积分"] + @[text="我知道了"][clickable=true]',
-            '[id="container"] > [getChild(0).text="每日任务"] +n [text^="评论3条"] + [text=" 赚3积分"] + [text="待领取"]',
-          ],
+          name: '去完成',
           actionDelay: 2000,
           matches: [
-            '[id="container"] > [getChild(0).text="每日任务"] +n [text^="评论3条"] + [text=" 赚3积分"] + [text="去完成"]',
+            '@[text="去完成"][clickable=true] - [text=" 赚3积分"] - [text^="评论3条"] <n View < View < WebView < WebView < [vid="frameLayout"]',
+          ],
+          excludeMatches: [
+            '@[text="我知道了"][clickable=true] - [text$="积分"] - [text*="签到成功"] <n View < View < WebView < WebView < [vid="frameLayout"]',
+            '@[text="待领取"][clickable=true] - [text=" 赚3积分"] - [text^="评论3条"] <n View < View < WebView < WebView < [vid="frameLayout"]',
           ],
         },
         {
           preKeys: [0],
           key: 1,
+          name: '点赞',
           actionDelay: 1000,
           matches: [
-            '[text="热门话题"] +n View > View > View > @View[clickable=true] > [desc="点赞"]',
+            '@[desc="点赞"] < View[clickable=true] < View <n View <n View <n View <n View < View < View <n View <n View < View < View < View < View < WebView < WebView < [vid="frameLayout"]',
           ],
         },
         {
           preKeys: [1],
           key: 2,
+          name: '回复',
           actionDelay: 1000,
           matches: [
-            '[text="热门话题"] +n View > View > View > @View[clickable=true] > [desc="回复"]',
+            '@[desc="回复"] < View[clickable=true] < View <n View <n View <n View <n View < View < View <n View <n View < View < View < View < View < WebView < WebView < [vid="frameLayout"]',
           ],
         },
         {
           preKeys: [2],
           key: 3,
+          name: '写评论',
           actionDelay: 1000,
           matches: [
-            '[id="h5-product_mod"] > [id="header"] +n [text^="评论"] +n View > @EditText[clickable=true]',
+            '@EditText[clickable=true] < View -n [text^="评论"] <n View < View < View < View < WebView < WebView < [vid="frameLayout"]',
           ],
         },
         {
@@ -74,7 +78,7 @@ export default defineGkdApp({
           },
           actionDelay: 2000,
           matches: [
-            '[id="h5-product_mod"] > [id="header"] +n [text^="评论"] +n View > View > @EditText[clickable=true]',
+            '[text="发布"] -n @EditText[clickable=true] < View <n View -n [text^="评论"] <n View < View < View < View < WebView < WebView < [vid="frameLayout"]',
           ],
         },
         {
@@ -86,7 +90,7 @@ export default defineGkdApp({
           },
           actionDelay: 2000,
           matches: [
-            '[id="h5-product_mod"] > [id="header"] +n [text^="评论"] +n View > View > @EditText[clickable=true]',
+            '[text="发布"] -n @EditText[clickable=true] < View <n View -n [text^="评论"] <n View < View < View < View < WebView < WebView < [vid="frameLayout"]',
           ],
         },
         {
@@ -94,30 +98,33 @@ export default defineGkdApp({
           key: 6,
           actionDelay: 1000,
           matches: [
-            '[id="h5-product_mod"] > [id="header"] +n [text^="评论"] +n View > View > [text="666"] +n @[text="发布"][clickable=true]',
+            '@[text="发布"][clickable=true] -n [text="666"] < View <n View -n [text^="评论"] <n View < View < View < View < WebView < WebView < [vid="frameLayout"]',
           ],
         },
         {
           preKeys: [6, 7],
           key: 7,
+          action: 'back',
           actionDelay: 1000,
           matches: [
-            '[id="h5-product_mod"] > [id="header"] > [id="headerNav"] > View > View > @View[clickable=true] > [id="headerLeft"] > [text=""]',
+            '@[id="headerLeft"] < View[clickable=true] < View < View < View < View < View < View < View < View < WebView < WebView < [vid="frameLayout"]',
           ],
         },
         {
           preKeys: [7, 8],
           key: 8,
-          actionDelay: 2000,
+          action: 'back',
+          actionDelay: 1000,
           matches: [
-            '[id="h5-product_mod"] > [id="index-container"] > [id="header"] > [id="headerNav"] > View > View > @View[clickable=true] > [id="headerLeft"] > [text=""]',
+            '@[id="headerLeft"] < View[clickable=true] < View < View < View < View < View < View < View < View < View < WebView < WebView < [vid="frameLayout"]',
           ],
         },
         {
           key: 9,
-          actionDelay: 2000,
+          name: '待领取',
+          actionDelay: 3000,
           matches: [
-            '[id="container"] > [getChild(0).text="每日任务"] +n [text^="评论3条"] + [text=" 赚3积分"] + [text="待领取"]',
+            '@[text="待领取"][clickable=true] - [text=" 赚3积分"] - [text^="评论3条"] <n View < View < WebView < WebView < [vid="frameLayout"]',
           ],
         },
       ],
@@ -133,35 +140,39 @@ export default defineGkdApp({
       rules: [
         {
           key: 0,
-          excludeMatches: [
-            '[id="container"] > [getChild(0).text="每日任务"] +n [text^="评论3条"] + [text=" 赚3积分"] + [text~="去完成|待领取"]',
-          ],
+          name: '去完成',
           actionDelay: 2000,
           matches: [
-            '[id="container"] > [getChild(0).text="每日任务"] +n [text^="点赞3条"] + [text=" 赚3积分"] + [text="去完成"]',
+            '@[text="去完成"][clickable=true] - [text=" 赚3积分"] - [text^="点赞3条"] <n View < View < WebView < WebView < [vid="frameLayout"]',
+          ],
+          excludeMatches: [
+            '@[text~="去完成|待领取"][clickable=true] - [text=" 赚3积分"] - [text^="评论3条"] <n View < View < WebView < WebView < [vid="frameLayout"]',
           ],
         },
         {
           preKeys: [0],
           key: 1,
+          name: '点赞',
           actionDelay: 1000,
           matches: [
-            '[text="热门话题"] +n View > View > View > @View[clickable=true] > [desc="点赞"]',
+            '@[desc="点赞"] < View[clickable=true] < View <n View <n View <n View <n View < View < View <n View <n View < View < View < View < View < WebView < WebView < [vid="frameLayout"]',
           ],
         },
         {
           preKeys: [1, 2],
           key: 2,
+          action: 'back',
           actionDelay: 1000,
           matches: [
-            '[id="h5-product_mod"] > [id="index-container"] > [id="header"] > [id="headerNav"] > View > View > @View[clickable=true] > [id="headerLeft"] > [text=""]',
+            '@[id="headerLeft"] < View[clickable=true] < View < View < View < View < View < View < View < View < View < WebView < WebView < [vid="frameLayout"]',
           ],
         },
         {
           key: 3,
-          actionDelay: 2000,
+          name: '待领取',
+          actionDelay: 3000,
           matches: [
-            '[id="container"] > [getChild(0).text="每日任务"] +n [text^="点赞3条"] + [text=" 赚3积分"] + [text="待领取"]',
+            '@[text="待领取"][clickable=true] - [text=" 赚3积分"] - [text^="点赞3条"] <n View < View < WebView < WebView < [vid="frameLayout"]',
           ],
         },
       ],
@@ -177,41 +188,49 @@ export default defineGkdApp({
       rules: [
         {
           key: 0,
+          name: '去完成',
+          actionDelay: 2000,
+          matches: [
+            '@[text="去完成"][clickable=true] - [text=" 赚2积分"] - [text="每日正确答题赢积分"] <n View < View < WebView < WebView < [vid="frameLayout"]',
+          ],
           excludeMatches: [
-            '[id="container"] > [getChild(0).text="每日任务"] +n [text^="点赞3条"] + [text=" 赚3积分"] + [text~="去完成|待领取"]',
-          ],
-          actionDelay: 2000,
-          matches: [
-            '[id="container"] > [getChild(0).text="每日任务"] +n [text="每日正确答题赢积分"] + [text=" 赚2积分"] + [text="去完成"]',
+            '@[text~="去完成|待领取"][clickable=true] - [text=" 赚3积分"] - [text^="点赞3条"] <n View < View < WebView < WebView < [vid="frameLayout"]',
           ],
         },
         {
-          preKeys: [0],
           key: 1,
-          actionDelay: 2000,
-          matches: ['[text="每日答题奖励"] +n @[text^="A"][clickable=true]'],
+          name: '每日答题奖励',
+          actionDelay: 1000,
+          matches: [
+            '@[text^="A"][clickable=true] -n [text="每日答题奖励"] < View <n View <n View < View < WebView < WebView < [vid="frameLayout"]',
+          ],
+          excludeMatches: [
+            '@[text$="知道了"][clickable=true] -n [text~="恭喜你答对了|很遗憾答错了"] < View < View <n View < View < WebView < WebView < [vid="frameLayout"]',
+          ],
         },
         {
-          preKeys: [1],
           key: 2,
-          actionDelay: 2000,
+          name: '恭喜你答对了|很遗憾答错了-*知道了',
+          actionDelay: 1000,
           matches: [
-            '[text~="恭喜你答对了|很遗憾答错了"] +n @[text$="知道了"][clickable=true]',
+            '@[text$="知道了"][clickable=true] -n [text~="恭喜你答对了|很遗憾答错了"] < View < View <n View < View < WebView < WebView < [vid="frameLayout"]',
           ],
         },
         {
           preKeys: [2],
           key: 3,
-          actionDelay: 2000,
+          action: 'back',
+          actionDelay: 1000,
           matches: [
-            '[vid="iv_back"] < @[vid="view_back"][clickable=true] + [text="涨知识赚积分答题活动"][vid="txt_title"]',
+            '@[vid="iv_back"] < [vid="view_back"][clickable=true] < RelativeLayout < ViewGroup < LinearLayout < LinearLayout < [id="android:id/content"]',
           ],
         },
         {
           key: 4,
-          actionDelay: 2000,
+          name: '待领取',
+          actionDelay: 3000,
           matches: [
-            '[id="container"] > [getChild(0).text="每日任务"] +n [text="每日正确答题赢积分"] + [text=" 赚2积分"] + [text="待领取"]',
+            '@[text="待领取"][clickable=true] - [text=" 赚2积分"] - [text="每日正确答题赢积分"] <n View < View < WebView < WebView < [vid="frameLayout"]',
           ],
         },
       ],
@@ -227,26 +246,30 @@ export default defineGkdApp({
       rules: [
         {
           key: 0,
-          excludeMatches: [
-            '[id="container"] > [getChild(0).text="每日任务"] +n [text="每日正确答题赢积分"] + [text=" 赚2积分"] + [text~="去完成|待领取"]',
-          ],
+          name: '去完成',
           actionDelay: 2000,
           matches: [
-            '[id="container"] > [getChild(0).text="每日任务"] +n [text="参与冲榜赢豪礼活动15s"] + [text=" 赚2积分"] + [text="去完成"]',
+            '@[text="去完成"][clickable=true] - [text=" 赚2积分"] - [text="参与冲榜赢豪礼活动15s"] <n View < View < WebView < WebView < [vid="frameLayout"]',
+          ],
+          excludeMatches: [
+            '@[text~="去完成|待领取"][clickable=true] - [text=" 赚2积分"] - [text="每日正确答题赢积分"] <n View < View < WebView < WebView < [vid="frameLayout"]',
           ],
         },
         {
           preKeys: [0],
           key: 1,
+          action: 'back',
           actionDelay: 16000,
           matches: [
-            '[id="container"] > View > TextView + @View[clickable=true] > [text=""]',
+            '@TextView < View[clickable=true] <n View < View < View < WebView < WebView < [vid="frameLayout"]',
           ],
         },
         {
           key: 2,
+          name: '待领取',
+          actionDelay: 3000,
           matches: [
-            '[id="container"] > [getChild(0).text="每日任务"] +n [text="参与冲榜赢豪礼活动15s"] + [text=" 赚2积分"] + [text="待领取"]',
+            '@[text="待领取"][clickable=true] - [text=" 赚2积分"] - [text="参与冲榜赢豪礼活动15s"] <n View < View < WebView < WebView < [vid="frameLayout"]',
           ],
         },
       ],
