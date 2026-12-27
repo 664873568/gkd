@@ -388,7 +388,7 @@ export default defineGkdApp({
       activityIds: ['.search.activity.SearchResultActivity'],
       rules: [
         {
-          preKeys: [0,31],
+          preKeys: [0, 31],
           key: 0,
           swipeArg: {
             start: {
@@ -424,7 +424,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [2,3],
+          preKeys: [2, 3],
           key: 3,
           action: 'back',
           matches: [
@@ -483,7 +483,9 @@ export default defineGkdApp({
       matchRoot: true,
       matchDelay: 1000,
       resetMatch: 'activity',
-      activityIds: ['com.bytedance.android.anniex.container.AnnieXHostActivity'],
+      activityIds: [
+        'com.bytedance.android.anniex.container.AnnieXHostActivity',
+      ],
       rules: [
         {
           preKeys: [31],
@@ -517,7 +519,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0,1],
+          preKeys: [0, 1],
           key: 1,
           action: 'back',
           matches: [
@@ -561,7 +563,9 @@ export default defineGkdApp({
       matchRoot: true,
       matchDelay: 1000,
       resetMatch: 'activity',
-      activityIds: ['com.bytedance.android.anniex.container.AnnieXHostActivity'],
+      activityIds: [
+        'com.bytedance.android.anniex.container.AnnieXHostActivity',
+      ],
       rules: [
         {
           preKeys: [31],
