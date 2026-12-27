@@ -29,8 +29,7 @@ export default defineGkdApp({
           key: 1,
           name: '三餐奖励',
           action: 'clickCenter',
-          anyMatches: [
-            '@FrameLayout[clickable=true] > [text~="今日.*餐奖励"] - FrameLayout > [text="必得"]',
+          matches: [
             '@FrameLayout[clickable=true] > FrameLayout > [text~="今日.*餐奖励"] < FrameLayout - FrameLayout > FrameLayout > [text="必得"]',
           ],
         },
@@ -38,6 +37,37 @@ export default defineGkdApp({
     },
     {
       key: 1,
+      name: '点金币-首页进签到',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      activityIds: [
+        '.NovaMainActivity',
+        'com.dianping.nova.picasso.DPPicassoBoxActivity',
+      ],
+      rules: [
+        {
+          key: 0,
+          name: '首页进签到',
+          action: 'clickCenter',
+          matches: [
+            '@FrameLayout[clickable=true] > FrameLayout > [text="首页进签到"] < FrameLayout - FrameLayout > FrameLayout > [text="必得"]',
+          ],
+        },
+        {
+          proKeys: [0],
+          key: 1,
+          name: '首页-得金币',
+          action: 'clickCenter',
+          natches: [
+            '@[vid="iv_check_in"][clickable=true] <n ViewGroup < FrameLayout  <n FrameLayout <n FrameLayout < FrameLayout < FrameLayout < FrameLayout <n LinearLayout < HorizontalScrollView < [id="android:id/content"]',
+          ],
+        },
+      ],
+    },
+    {
+      key: 2,
       name: '点金币-做任务领奖励',
       forcedTime: 60000,
       matchRoot: true,
@@ -48,18 +78,16 @@ export default defineGkdApp({
       ],
       rules: [
         {
-          key: 1,
+          key: 2,
           name: '必得',
           action: 'clickCenter',
           actionDelay: 2000,
-          anyMatches: [
-            '@FrameLayout[clickable=true] > [text!~="今日.*餐奖励"] - FrameLayout > [text="必得"]',
+          natches: [
             '@FrameLayout[clickable=true] > FrameLayout > [text!~="今日.*餐奖励"] < FrameLayout - FrameLayout > FrameLayout > [text="必得"]',
           ],
           excludeMatches: [
             '@ImageView[width=height][clickable=true] <n FrameLayout <n FrameLayout <n FrameLayout < [vid="picasso_view"]',
-            'FrameLayout[clickable=true] > FrameLayout[clickable=true] + @FrameLayout[clickable=true] >n [text="立即签到"]',
-            '@FrameLayout[clickable=true] > [text!~="今日.*餐奖励"] - FrameLayout > [text="可领"]',
+            '@FrameLayout[clickable=true] > FrameLayout > [text="首页进签到"] < FrameLayout - FrameLayout > FrameLayout > [text="必得"]',
             '@FrameLayout[clickable=true] > FrameLayout > [text!~="今日.*餐奖励"] < FrameLayout - FrameLayout > FrameLayout > [text="可领"]',
           ],
         },
@@ -67,8 +95,7 @@ export default defineGkdApp({
           key: 11,
           name: '可领',
           action: 'clickCenter',
-          anyMatches: [
-            '@FrameLayout[clickable=true] > [text!~="今日.*餐奖励"] - FrameLayout > [text="可领"]',
+          natches: [
             '@FrameLayout[clickable=true] > FrameLayout > [text!~="今日.*餐奖励"] < FrameLayout - FrameLayout > FrameLayout > [text="可领"]',
           ],
           excludeMatches: [
@@ -78,7 +105,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 2,
+      key: 3,
       name: '点金币-做任务领奖励-去完成',
       forcedTime: 60000,
       matchRoot: true,
@@ -89,7 +116,7 @@ export default defineGkdApp({
       ],
       rules: [
         {
-          key: 2,
+          key: 3,
           name: '去完成',
           action: 'clickCenter',
           actionDelay: 2000,
@@ -123,8 +150,8 @@ export default defineGkdApp({
       ],
     },
     {
-      scopeKeys: [1, 2],
-      key: 3,
+      scopeKeys: [2, 3],
+      key: 4,
       name: '点金币-做任务领奖励-浏览完成',
       forcedTime: 60000,
       matchRoot: true,
@@ -137,7 +164,7 @@ export default defineGkdApp({
       ],
       rules: [
         {
-          key: 3,
+          key: 4,
           name: '浏览完成',
           action: 'back',
           matches: [
@@ -145,7 +172,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [1, 2],
+          preKeys: [2, 3],
           key: 11,
           name: '浏览完成-加载',
           action: 'back',
@@ -178,8 +205,6 @@ export default defineGkdApp({
             '[desc="back"] < @FrameLayout[clickable=true] <n FrameLayout <n FrameLayout <n FrameLayout < [vid="picasso_view"]',
           ],
           excludeMatches: [
-            'FrameLayout[clickable=true] > FrameLayout[clickable=true] + @FrameLayout[clickable=true] >n [text="立即签到"]',
-            '@FrameLayout[clickable=true] > [text!~="今日.*餐奖励"] - FrameLayout > [text="必得" || text="可领"]',
             '@FrameLayout[clickable=true] > FrameLayout > [text!~="今日.*餐奖励"] < FrameLayout - FrameLayout > FrameLayout > [text="必得" || text="可领"]',
             '@ImageView[width=height][clickable=true] <n FrameLayout <n FrameLayout <n FrameLayout < [vid="picasso_view"]',
           ],
