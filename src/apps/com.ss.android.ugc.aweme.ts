@@ -302,340 +302,94 @@ export default defineGkdApp({
         },
       ],
     },
-    //车主服务-车主省钱-领省钱豆兑现金
+    //福利中心
     {
       key: 30,
-      name: '省钱豆-每日签到',
-      forcedTime: 60000,
-      matchRoot: true,
-      matchTime: 10000,
-      resetMatch: 'activity',
-      activityIds: [
-        '.bullet.ui.BulletContainerActivity',
-        '.cjpay.hostimpl.container.CJLiveDummyActivity',
-        'com.bytedance.android.anniex.container.AnnieXHostActivity',
-      ],
-      rules: [
-        {
-          key: 0,
-          matches: [
-            '[getChild(1).text="连续签到领好礼"] + View > @View[clickable=true] > [text="立即领取"]',
-          ],
-        },
-        {
-          key: 1,
-          name: '弹窗广告-×',
-          anyMatches: [
-            '@Button[desc="关闭弹窗"][clickable=true] <n View < View <n View <n View < WebView < WebView < FrameLayout < FrameLayout <n LinearLayout < FrameLayout < [id="android:id/content"]',
-            '@Button[desc="关闭弹窗"][clickable=true] <n View < View <n View <n View < WebView < WebView < FrameLayout < FrameLayout < FrameLayout < FrameLayout < FrameLayout < LinearLayout < LinearLayout < FrameLayout < [id="android:id/content"]',
-          ],
-        },
-      ],
-    },
-    {
-      key: 31,
-      name: '省钱豆-新手引导任务',
+      name: '福利中心-连续签到领奖励',
       forcedTime: 60000,
       matchRoot: true,
       matchDelay: 1000,
       resetMatch: 'activity',
-      activityIds: [
-        '.bullet.ui.BulletContainerActivity',
-        '.cjpay.hostimpl.container.CJLiveDummyActivity',
-        'com.bytedance.android.anniex.container.AnnieXHostActivity',
-        '.search.activity.SearchResultActivity',
-      ],
+      activityIds: ['.bullet.ui.BulletContainerActivity'],
       rules: [
         {
           key: 0,
-          actionDelay: 2000,
+          name: '今日签到',
           matches: [
-            '@[text="去完成"] -n [text="搜索「车险」进入频道"] < View <n View <n View <n View <n View <n View < View < View',
+            '@[text="今日签到"] <n View <n View < AlertDialog < View <n View <n View < WebView < WebView < FrameLayout < FrameLayout < FrameLayout < FrameLayout < FrameLayout < LinearLayout < LinearLayout < FrameLayout < [id="android:id/content"]',
           ],
         },
         {
-          preKeys: [0],
           key: 1,
+          name: '恭喜获得奖励-开心收下',
           matches: [
-            'ViewGroup - ViewGroup - @ViewGroup - ViewGroup - [desc="12期免息按钮"] < FrameLayout - FrameLayout[width=height] < FrameLayout < LinearLayout < LinearLayout < RecyclerView',
+            '@[desc="开心收下"] <n View < View < AlertDialog < View <n View <n View < WebView < WebView < FrameLayout < FrameLayout < FrameLayout < FrameLayout < FrameLayout < LinearLayout < LinearLayout < FrameLayout < [id="android:id/content"]',
           ],
         },
         {
-          preKeys: [1],
           key: 2,
-          matches: [
-            '@[desc="关闭页面"][clickable=true] <n View <n [id="nav-bar"] < View < WebView < WebView < FrameLayout < FrameLayout <n LinearLayout < [id="android:id/content"]',
-          ],
-        },
-        {
-          preKeys: [2],
-          key: 3,
-          matches: [
-            '@[desc="返回"][clickable=true] < FrameLayout <n RelativeLayout <n RelativeLayout < LinearLayout <n FrameLayout < FrameLayout <n FrameLayout < [id="android:id/content"]',
-          ],
-        },
-        {
-          key: 4,
-          matches: [
-            '@[text="领取奖励"][clickable=true] -n [text="完成"] < View <n View <n View <n View < View < View',
-          ],
-        },
-      ],
-    },
-    //浏览赚*省钱豆
-    {
-      key: 32,
-      name: '省钱豆-查看账单',
-      forcedTime: 60000,
-      matchRoot: true,
-      matchDelay: 1000,
-      resetMatch: 'activity',
-      activityIds: [
-        '.bullet.ui.BulletContainerActivity',
-        '.cjpay.hostimpl.container.CJLiveDummyActivity',
-        'com.bytedance.android.anniex.container.AnnieXHostActivity',
-      ],
-      rules: [
-        {
-          key: 0,
-          actionDelay: 2000,
-          anyMatches: [
-            '[text="查看账单"] <n @View - [text~="浏览赚.*省钱豆"] <n View <n View < View < View',
-            '[text="查看账单"] <n @View - [text~="浏览赚.*省钱豆"] <n View <n View <n View < View < View',
-          ],
-        },
-        {
-          key: 1,
           name: '弹窗-×',
           matches: [
-            'Image[text~="(d499e8847c48402e9afe8e37eec4c877|ce22a8e2980d4d6a8a6562c3cd130b22).*"] < View + @[desc="关闭"][clickable=true] <n View <n View < WebView < WebView < FrameLayout < FrameLayout <n LinearLayout <n FrameLayout < RelativeLayout < FrameLayout <n ViewGroup < FrameLayout < [id="android:id/content"]',
-          ],
-        },
-        {
-          preKeys: [0, 1, 2, 3],
-          key: 2,
-          actionDelay: 5000,
-          matches: [
-            '@[desc="返回 按钮"] < ViewGroup <n ViewGroup <n FrameLayout < FrameLayout < FrameLayout < LinearLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
+            '@[desc="关闭"] <n AlertDialog < View <n View <n View < WebView < WebView < FrameLayout < FrameLayout < FrameLayout < FrameLayout < FrameLayout < LinearLayout < LinearLayout < FrameLayout < [id="android:id/content"]',
           ],
           excludeMatches: [
-            '@[desc="残忍离开"] < ViewGroup <n ViewGroup <n ViewGroup < ViewGroup <n FrameLayout < FrameLayout < FrameLayout < LinearLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
+            '@[text="今日签到" || desc="开心收下"] <n View <n View < AlertDialog < View <n View <n View < WebView < WebView < FrameLayout < FrameLayout < FrameLayout < FrameLayout < FrameLayout < LinearLayout < LinearLayout < FrameLayout < [id="android:id/content"]',
+          ],
+        },
+      ],
+    },
+    //今日待办|日常任务
+    {
+      key: 31,
+      name: '福利中心-今日待办|日常任务',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      activityIds: ['.bullet.ui.BulletContainerActivity'],
+      rules: [
+        {
+          key: 31,
+          name: '去完成',
+          actionDelay: 2000,
+          matches: [
+            '@[text="去完成"] <n View <n ListView <n View <n View <n View < View < View < View < WebView < WebView < FrameLayout < FrameLayout < FrameLayout < FrameLayout < FrameLayout < LinearLayout < LinearLayout < FrameLayout < [id="android:id/content"]',
+          ],
+          excludeMatches: [
+            '@[desc="关闭"] <n AlertDialog < View <n View <n View < WebView < WebView < FrameLayout < FrameLayout < FrameLayout < FrameLayout < FrameLayout < LinearLayout < LinearLayout < FrameLayout < [id="android:id/content"]',
+            '@[text="去领奖"][clickable=true] <n View < View < View <n View < View < View < WebView < WebView < FrameLayout < FrameLayout < FrameLayout < FrameLayout < FrameLayout < LinearLayout < LinearLayout < FrameLayout < [id="android:id/content"]',
+            '@[desc="关闭弹窗"] <n View < View <n View < View < View < View < WebView < WebView < FrameLayout < FrameLayout < FrameLayout < FrameLayout < FrameLayout < LinearLayout < LinearLayout < FrameLayout < [id="android:id/content"]',
           ],
         },
         {
-          preKeys: [2],
-          key: 3,
+          name: '去领奖',
+          key: 11,
           matches: [
-            '@[desc="残忍离开"] < ViewGroup <n ViewGroup <n ViewGroup < ViewGroup <n FrameLayout < FrameLayout < FrameLayout < LinearLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
+            '@[text="去领奖"][clickable=true] <n View < View < View <n View < View < View < WebView < WebView < FrameLayout < FrameLayout < FrameLayout < FrameLayout < FrameLayout < LinearLayout < LinearLayout < FrameLayout < [id="android:id/content"]',
+          ],
+        },
+        {
+          key: 12,
+          name: '恭喜获得额外奖励-立即收下-×',
+          matches: [
+            '@[desc="关闭弹窗"] - [text="立即收下"] <n View < View <n View < View < View < View < WebView < WebView < FrameLayout < FrameLayout < FrameLayout < FrameLayout < FrameLayout < LinearLayout < LinearLayout < FrameLayout < [id="android:id/content"]',
           ],
         },
       ],
     },
     {
-      key: 33,
-      name: '省钱豆-查电费/看电费账单',
+      scopeKeys: [31],
+      key: 32,
+      name: '福利中心-去完成-搜索「抖音保险」',
       forcedTime: 60000,
       matchRoot: true,
       matchDelay: 1000,
       resetMatch: 'activity',
-      activityIds: [
-        '.bullet.ui.BulletContainerActivity',
-        '.cjpay.hostimpl.container.CJLiveDummyActivity',
-        'com.bytedance.android.anniex.container.AnnieXHostActivity',
-      ],
+      activityIds: ['.search.activity.SearchResultActivity'],
       rules: [
         {
+          preKeys: [0,31],
           key: 0,
-          actionDelay: 2000,
-          anyMatches: [
-            '[text="查电费"] <n @View - [text~="浏览赚.*省钱豆"] <n View <n View < View <n View',
-            '[text="看电费账单"] <n @View - [text~="浏览赚.*省钱豆"] <n View <n View < View < View',
-            '[text="看电费账单"] <n @View - [text~="浏览赚.*省钱豆"] <n View <n View <n View < View < View',
-          ],
-        },
-        {
-          key: 1,
-          name: '弹窗-×',
-          anyMatches: [
-            '@[desc="关闭"][clickable=true] <n View < View < View < WebView < WebView < FrameLayout < FrameLayout < FrameLayout < LinearLayout < FrameLayout < [id="android:id/content"]',
-          ],
-        },
-        {
-          preKeys: [0, 1],
-          key: 2,
-          actionDelay: 5000,
-          matches: [
-            '@[desc="返回"][clickable=true] < View < View < View < WebView < WebView < FrameLayout < FrameLayout <n LinearLayout < FrameLayout < [id="android:id/content"]',
-          ],
-        },
-      ],
-    },
-    {
-      key: 34,
-      name: '省钱豆-逛理财福利',
-      forcedTime: 60000,
-      matchRoot: true,
-      matchDelay: 1000,
-      resetMatch: 'activity',
-      activityIds: [
-        '.live.LiveDummyActivity',
-        '.bullet.ui.BulletContainerActivity',
-        '.cjpay.hostimpl.container.CJLiveDummyActivity',
-        'com.bytedance.android.anniex.container.AnnieXHostActivity',
-      ],
-      rules: [
-        {
-          key: 0,
-          actionDelay: 2000,
-          anyMatches: [
-            '[text="逛理财福利"] <n @View - [text~="浏览赚.*省钱豆"] <n View <n View < View < View',
-            '[text="逛理财福利"] <n @View - [text~="浏览赚.*省钱豆"] <n View <n View <n View < View < View',
-          ],
-        },
-        {
-          preKeys: [0],
-          key: 1,
-          actionDelay: 5000,
-          matches: [
-            'Image < @View[clickable=true] < View < [id="JS_PageHeader"] < [id="JS_PageLayout"] < View < View < WebView < WebView < FrameLayout < FrameLayout < LinearLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
-          ],
-        },
-        {
-          preKeys: [1],
-          key: 2,
-          matches: [
-            '@[text="我知道了"][clickable=true] <n View <n View <n View < WebView < WebView < FrameLayout < FrameLayout < LinearLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
-          ],
-        },
-        {
-          preKeys: [1],
-          key: 3,
-          matches: [
-            '@[text="离开"][clickable=true] <n View < AlertDialog < View <n View < WebView < WebView < FrameLayout < FrameLayout < LinearLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
-          ],
-        },
-      ],
-    },
-    {
-      key: 35,
-      name: '省钱豆-逛充值中心',
-      forcedTime: 60000,
-      matchRoot: true,
-      matchDelay: 1000,
-      resetMatch: 'activity',
-      activityIds: [
-        '.bullet.ui.BulletContainerActivity',
-        '.cjpay.hostimpl.container.CJLiveDummyActivity',
-        'com.bytedance.android.anniex.container.AnnieXHostActivity',
-      ],
-      rules: [
-        {
-          key: 0,
-          actionDelay: 2000,
-          anyMatches: [
-            '[text="逛充值中心"] <n @View - [text~="浏览赚.*省钱豆"] <n View <n View < View < View',
-            '[text="逛充值中心"] <n @View - [text~="浏览赚.*省钱豆"] <n View <n View <n View < View < View',
-          ],
-        },
-        {
-          preKeys: [0],
-          key: 1,
-          action: 'back',
-          actionDelay: 5000,
-          matches: [
-            '@ImageView <n ViewGroup < ViewGroup < ViewGroup < ViewGroup <n FrameLayout < FrameLayout < FrameLayout < LinearLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
-          ],
-          activityIds: ['.live.LiveDummyActivity'],
-        },
-        {
-          preKeys: [1],
-          key: 2,
-          matches: [
-            '[text="我"][desc="我，按钮"] < RelativeLayout < RelativeLayout <n RelativeLayout <n FrameLayout < @FrameLayout[clickable=true] <n [vid="root_view"]',
-          ],
-          activityIds: ['.main.MainActivity'],
-        },
-        {
-          preKeys: [2],
-          key: 3,
-          matches: [
-            '@[desc="我的钱包"][clickable=true] <n View < View < ComposeView < HorizontalScrollView < ViewGroup <n LinearLayout <n ViewGroup < [vid="scroll_layout"]',
-          ],
-          activityIds: ['.main.MainActivity'],
-        },
-        {
-          preKeys: [3],
-          key: 4,
-          matches: [
-            '@[desc="保险  按钮"] <n ViewGroup < ViewGroup <n LinearLayout < HorizontalScrollView < ScrollView <n ViewGroup <n FrameLayout < FrameLayout < FrameLayout < LinearLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
-          ],
-        },
-        {
-          preKeys: [4],
-          key: 5,
-          anyMatches: [
-            '@[text^="省钱豆"][clickable=true] <n View < View < WebView < WebView < FrameLayout < FrameLayout <n LinearLayout < FrameLayout < [id="android:id/content"]',
-            '@[text^="省钱豆"][clickable=true] <n [name$="View"] <n View < View < WebView < WebView < FrameLayout < FrameLayout <n LinearLayout < FrameLayout < [id="android:id/content"]',
-            '@[text^="省钱豆"][clickable=true] <n View < View < WebView < WebView < FrameLayout < FrameLayout < FrameLayout < FrameLayout < FrameLayout < LinearLayout < LinearLayout < FrameLayout < [id="android:id/content"]',
-          ],
-        },
-      ],
-    },
-    {
-      key: 36,
-      name: '省钱豆-去懂车帝',
-      forcedTime: 60000,
-      matchRoot: true,
-      matchDelay: 1000,
-      resetMatch: 'activity',
-      activityIds: [
-        '.bullet.ui.BulletContainerActivity',
-        '.cjpay.hostimpl.container.CJLiveDummyActivity',
-        'com.bytedance.android.anniex.container.AnnieXHostActivity',
-      ],
-      rules: [
-        {
-          key: 0,
-          actionDelay: 2000,
-          anyMatches: [
-            '[text~="去懂车帝|浏览懂车帝"] <n @View - [text~="浏览赚.*省钱豆"] <n View <n View < View <n View',
-            '[text~="去懂车帝|浏览懂车帝"] <n @View - [text~="浏览赚.*省钱豆"] <n View <n View <n View < View <n View',
-          ],
-        },
-        {
-          key: 1,
-          matches: [
-            '@ImageView[clickable=true] < LinearLayout + [text="懂车帝"] <n FrameLayout < FrameLayout < [vid="root_layout"]',
-          ],
-        },
-      ],
-    },
-    //更多任务
-    {
-      key: 37,
-      name: '省钱豆-搜索「车险」进入频道',
-      forcedTime: 60000,
-      matchRoot: true,
-      matchDelay: 1000,
-      resetMatch: 'activity',
-      activityIds: [
-        '.bullet.ui.BulletContainerActivity',
-        '.cjpay.hostimpl.container.CJLiveDummyActivity',
-        'com.bytedance.android.anniex.container.AnnieXHostActivity',
-        '.search.activity.SearchResultActivity',
-      ],
-      rules: [
-        {
-          key: 0,
-          actionDelay: 2000,
-          anyMatches: [
-            '@[text="去完成"] -n [text="搜索「车险」进入频道"] < View -n [text="今日已完成 明日继续"] <n View <n View < View <n View',
-            '@[text="去完成"] -n [text="搜索「车险」进入频道"] < View -n [text="今日已完成 明日继续"] <n View <n View <n View < View < View',
-          ],
-        },
-        {
-          preKeys: [0, 1],
-          key: 1,
           swipeArg: {
             start: {
               x: 'screenWidth*0.5',
@@ -654,186 +408,247 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0, 1, 2],
-          key: 2,
+          preKeys: [0, 31],
+          key: 1,
+          actionDelay: 1000,
           matches: [
             'ViewGroup - ViewGroup - @ViewGroup - ViewGroup - [desc="12期免息按钮"] < FrameLayout - FrameLayout[width=height] < FrameLayout < LinearLayout < LinearLayout <n RecyclerView',
           ],
         },
         {
-          preKeys: [2],
-          key: 3,
-          matches: [
-            '@Image - Image < View < View <n View <n View < View <n View < WebView < WebView < FrameLayout < FrameLayout < FrameLayout < FrameLayout < FrameLayout < LinearLayout < LinearLayout < FrameLayout < [id="android:id/content"]',
-          ],
-        },
-        {
-          preKeys: [2, 3],
-          key: 4,
+          preKeys: [1],
+          key: 2,
+          actionDelay: 1000,
           anyMatches: [
-            '@[desc="关闭页面"][clickable=true] <n View <n [id="nav-bar"] < View < WebView < WebView < FrameLayout < FrameLayout <n LinearLayout < [id="android:id/content"]',
-            '@[desc="关闭页面"][clickable=true] <n View <n [id="nav-bar"] < View < View < WebView < WebView < FrameLayout < FrameLayout <n LinearLayout < FrameLayout < [id="android:id/content"]',
-            '@[desc="关闭页面"][clickable=true] <n View <n [id="nav-bar"] < View < WebView < WebView < FrameLayout < FrameLayout < FrameLayout < FrameLayout < FrameLayout < LinearLayout < LinearLayout < FrameLayout < [id="android:id/content"]',
+            '@[desc="关闭页面"][clickable=true] <n View <n View < View < WebView < WebView < FrameLayout < FrameLayout <n LinearLayout < [id="android:id/content"]',
           ],
         },
         {
-          preKeys: [4, 5],
-          key: 5,
+          preKeys: [2,3],
+          key: 3,
+          action: 'back',
           matches: [
             '@[desc="返回"][clickable=true] < FrameLayout <n RelativeLayout <n RelativeLayout < LinearLayout <n FrameLayout < FrameLayout <n FrameLayout < [id="android:id/content"]',
           ],
         },
-        {
-          key: 6,
-          matches: [
-            '@[text="领取奖励"][clickable=true] -n [text="完成"] < View <n View <n View <n View < View < View',
-          ],
-        },
       ],
     },
-    //充值中心-攒充值金兑优惠券
     {
-      key: 40,
-      name: '充值中心-广告-×',
+      scopeKeys: [31],
+      key: 33,
+      name: '福利中心-去完成-从钱包进入(保险页面|「看病报销」)',
       forcedTime: 60000,
       matchRoot: true,
       matchDelay: 1000,
       resetMatch: 'activity',
+      activityIds: ['.cjpay.hostimpl.container.CJLiveDummyActivity'],
       rules: [
         {
+          preKeys: [31],
+          key: 0,
+          action: 'back',
+          actionDelay: 5000,
           matches: [
-            'FrameLayout[childCount=4] > ViewGroup[index=parent.childCount.minus(1)] > ViewGroup > ViewGroup + ViewGroup',
+            '@[desc="保险  按钮"] <n ViewGroup < ViewGroup <n LinearLayout < HorizontalScrollView < ScrollView <n ViewGroup <n FrameLayout < FrameLayout < FrameLayout < LinearLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
           ],
-          activityIds: [
-            'com.bytedance.android.shopping.store.tabkit.container.TabKitActivity',
+        },
+      ],
+    },
+    {
+      scopeKeys: [31],
+      key: 34,
+      name: '福利中心-去完成-体验抽奖',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      activityIds: ['.bullet.ui.BulletContainerActivity'],
+      rules: [
+        {
+          preKeys: [31],
+          key: 0,
+          action: 'back',
+          actionDelay: 5000,
+          matches: [
+            'TextView[width=0][index=parent.childCount.minus(1)] - @TextView[clickable=true] < View < View < View < WebView < WebView < FrameLayout < FrameLayout < FrameLayout < FrameLayout < FrameLayout < LinearLayout < LinearLayout < FrameLayout < [id="android:id/content"]',
+          ],
+        },
+      ],
+    },
+    {
+      scopeKeys: [31],
+      key: 35,
+      name: '福利中心-去完成-浏览(看病保频道|保险产品)',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      activityIds: ['com.bytedance.android.anniex.container.AnnieXHostActivity'],
+      rules: [
+        {
+          preKeys: [31],
+          key: 0,
+          action: 'back',
+          actionDelay: 1000,
+          anyMatches: [
+            '@[desc="关闭页面"][clickable=true] <n View <n View < View - [getChild(0).text="恭喜完成任务"] < View < WebView < WebView < FrameLayout < FrameLayout <n LinearLayout < FrameLayout < [id="android:id/content"]',
+            '@[desc="关闭页面"][clickable=true] <n View <n View < View < View - [getChild(0).text="恭喜完成任务"] < View < WebView < WebView < FrameLayout < FrameLayout <n LinearLayout < FrameLayout < [id="android:id/content"]',
+          ],
+        },
+      ],
+    },
+    {
+      scopeKeys: [31],
+      key: 36,
+      name: '福利中心-去完成-搜索(看病保进入频道|「抖音保险」)',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      activityIds: ['.search.activity.SearchResultActivity'],
+      rules: [
+        {
+          preKeys: [0, 31],
+          key: 0,
+          action: 'back',
+          actionDelay: 5000,
+          matches: [
+            '[text~="看病保|抖音保险"] < FrameLayout < ViewGroup - FrameLayout > @[desc="返回"][clickable=true] < FrameLayout <n RelativeLayout <n RelativeLayout < LinearLayout <n FrameLayout < FrameLayout <n FrameLayout < [id="android:id/content"]',
+          ],
+        },
+        {
+          preKeys: [0,1],
+          key: 1,
+          action: 'back',
+          matches: [
+            '@[desc="返回"][clickable=true] < FrameLayout <n RelativeLayout <n RelativeLayout < LinearLayout <n FrameLayout < FrameLayout <n FrameLayout < [id="android:id/content"]',
+          ],
+        },
+      ],
+    },
+    {
+      key: 37,
+      name: '福利中心-查看账单',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      activityIds: ['.cjpay.hostimpl.container.CJLiveDummyActivity'],
+      rules: [
+        {
+          preKeys: [31],
+          key: 0,
+          name: '弹窗-×',
+          matches: [
+            '@[desc="关闭"][clickable=true] <n View <n View < WebView < WebView < FrameLayout < FrameLayout <n LinearLayout <n FrameLayout < RelativeLayout < FrameLayout <n ViewGroup < FrameLayout < [id="android:id/content"]',
+          ],
+        },
+        {
+          preKeys: [0, 31],
+          key: 1,
+          action: 'back',
+          actionDelay: 5000,
+          matches: [
+            'ViewGroup[index=parent.childCount.minus(1)] - @ViewGroup - ViewGroup - ViewGroup < FrameLayout < FrameLayout < FrameLayout < LinearLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
+          ],
+        },
+      ],
+    },
+    {
+      key: 38,
+      name: '福利中心-看电费账单',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      activityIds: ['com.bytedance.android.anniex.container.AnnieXHostActivity'],
+      rules: [
+        {
+          preKeys: [31],
+          key: 0,
+          name: '弹窗-×',
+          anyMatches: [
+            '@[desc="关闭"][clickable=true] <n View < View < View < WebView < WebView < FrameLayout < FrameLayout < FrameLayout < LinearLayout < FrameLayout < [id="android:id/content"]',
+          ],
+        },
+        {
+          preKeys: [0, 31],
+          key: 1,
+          action: 'back',
+          actionDelay: 5000,
+          matches: [
+            '@[desc="返回"][clickable=true] < View < View < View < WebView < WebView < FrameLayout < FrameLayout <n LinearLayout < FrameLayout < [id="android:id/content"]',
+          ],
+        },
+      ],
+    },
+    {
+      key: 39,
+      name: '福利中心-逛理财福利',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      activityIds: ['.live.LiveDummyActivity'],
+      rules: [
+        {
+          preKeys: [31],
+          key: 0,
+          action: 'back',
+          actionDelay: 5000,
+          matches: [
+            'Image < @View[clickable=true] < View < [id="JS_PageHeader"] < [id="JS_PageLayout"] < View < View < WebView < WebView < FrameLayout < FrameLayout < LinearLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
+          ],
+        },
+        {
+          preKeys: [0],
+          key: 1,
+          matches: [
+            '@[text="我知道了"][clickable=true] <n View <n View <n View < WebView < WebView < FrameLayout < FrameLayout < LinearLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
+          ],
+        },
+        {
+          preKeys: [0],
+          key: 2,
+          matches: [
+            '@[text="离开"][clickable=true] <n View < AlertDialog < View <n View < WebView < WebView < FrameLayout < FrameLayout < LinearLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
+          ],
+        },
+      ],
+    },
+    {
+      key: 40,
+      name: '福利中心-逛充值中心',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      activityIds: ['.main.MainActivity'],
+      rules: [
+        {
+          preKeys: [31],
+          key: 0,
+          action: 'back',
+          actionDelay: 5000,
+          matches: [
+            '@ImageView <n ViewGroup < ViewGroup < ViewGroup < ViewGroup <n FrameLayout < FrameLayout < FrameLayout < LinearLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
           ],
         },
       ],
     },
     {
       key: 41,
-      name: '充值中心-攒充值金',
+      name: '福利中心-去懂车帝',
       forcedTime: 60000,
       matchRoot: true,
       matchDelay: 1000,
       resetMatch: 'activity',
-      activityIds: [
-        'com.bytedance.android.shopping.store.tabkit.container.TabKitActivity',
-      ],
+      activityIds: ['.bullet.ui.BulletContainerActivity'],
       rules: [
         {
           key: 0,
-          name: '攒充值金',
-          action: 'clickCenter',
-          actionDelay: 5000,
           matches: [
-            'FrameLayout[getChild(0).name$="TextureView"] + ViewGroup > ViewGroup > @ViewGroup[getChild(0).name$="ImageView"] + ViewGroup + ViewGroup',
-          ],
-        },
-        {
-          preKeys: [0],
-          key: 1,
-          name: '天天收集充值金-签到得',
-          action: 'clickCenter',
-          matches: [
-            'ScrollView > HorizontalScrollView > LinearLayout > ViewGroup > ViewGroup > ViewGroup > ScrollView > HorizontalScrollView > LinearLayout > ViewGroup > ViewGroup',
-          ],
-        },
-        {
-          preKeys: [1],
-          key: 2,
-          name: '签到成功',
-          action: 'clickCenter',
-          matches: [
-            'FrameLayout[getChild(0).name$="TextureView"] + @ImageView + ViewGroup + ViewGroup + ViewGroup > ViewGroup > ViewGroup',
-          ],
-        },
-      ],
-    },
-    {
-      key: 42,
-      name: '充值中心-攒充值金-赚充值金',
-      forcedTime: 60000,
-      matchRoot: true,
-      matchDelay: 1000,
-      resetMatch: 'activity',
-      activityIds: [
-        'com.bytedance.android.shopping.store.tabkit.container.TabKitActivity',
-      ],
-      rules: [
-        {
-          key: 0,
-          name: '去访问|去预约|去浏览|去看看',
-          action: 'clickCenter',
-          actionDelay: 2000,
-          matches: [
-            'ViewGroup[getChild(1).getChild(0).name$="ScrollView"] + ViewGroup > ViewGroup[index=parent.childCount.minus(1)]',
-          ],
-          excludeMatches: [
-            'FrameLayout[getChild(0).name$="TextureView"] + @ImageView + ViewGroup + ViewGroup + ViewGroup > ViewGroup > ViewGroup',
-            'ViewGroup[getChild(1).getChild(0).name$="ScrollView"] + @ViewGroup[getChild(0).name$="ViewGroup"] + ViewGroup[getChild(0).getChild(0).name$="ViewGroup"]',
-          ],
-        },
-        {
-          preKeys: [0],
-          key: 1,
-          name: '从商城访问充值中心',
-          action: 'clickCenter',
-          matches: [
-            'FrameLayout > LinearLayout > ViewGroup[childCount=5] > @ViewGroup[index=2][childCount=5]',
-          ],
-          activityIds: ['.main.MainActivity'],
-        },
-        {
-          preKeys: [0],
-          key: 2,
-          name: '预约下月收集活动',
-          action: 'clickCenter',
-          matches: [
-            '@[desc~="bilibili|芒果TV|腾讯视频"] - ImageView < ViewGroup',
-          ],
-        },
-        {
-          preKeys: [0],
-          key: 3,
-          name: '预约影音娱乐1元秒杀',
-          action: 'back',
-          actionDelay: 5000,
-          matches: [
-            'FrameLayout > @ViewGroup + ViewGroup > ViewGroup > LinearLayout + ViewGroup',
-          ],
-        },
-        {
-          preKeys: [0],
-          key: 4,
-          name: '浏览精选好物',
-          matches: [
-            '@[desc="返回"][clickable=true] <<n [id="mix-navbar"] +n * [text="浏览好物"] + [text="返回领取"]',
-          ],
-          activityIds: ['.live.LiveDummyActivity'],
-        },
-        {
-          preKeys: [4],
-          key: 5,
-          matches: ['@[text="放弃优惠"] <<n * [desc="返回"]'],
-          activityIds: ['.live.LiveDummyActivity'],
-        },
-        {
-          key: 6,
-          name: '看1次短视频*3',
-          actionDelay: 1000,
-          matches: [
-            '@ImageView < [desc~="(领取成功|任务完成 返回领取)，关闭，按钮"] <n ViewGroup < FrameLayout < FrameLayout < FrameLayout < FrameLayout < FrameLayout < [id="android:id/content"]',
-          ],
-          activityIds: ['com.ss.android.excitingvideo.ExcitingVideoActivity'],
-        },
-        {
-          preKeys: [1, 2, 3, 4, 5, 6],
-          key: 7,
-          name: '访问成功|任务完成|看视频完成',
-          action: 'clickCenter',
-          matches: [
-            'FrameLayout[getChild(0).name$="TextureView"] + @ImageView + ViewGroup + ViewGroup + ViewGroup > ViewGroup > ViewGroup',
+            '@ImageView[clickable=true] < LinearLayout + [text="懂车帝"] <n FrameLayout < FrameLayout < [vid="root_layout"]',
           ],
         },
       ],
