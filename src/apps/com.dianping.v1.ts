@@ -60,8 +60,8 @@ export default defineGkdApp({
           key: 1,
           name: '首页-得金币',
           action: 'clickCenter',
-          natches: [
-            '@[vid="iv_check_in"][clickable=true] <n ViewGroup < FrameLayout  <n FrameLayout <n FrameLayout < FrameLayout < FrameLayout < FrameLayout <n LinearLayout < HorizontalScrollView < [id="android:id/content"]',
+          matches: [
+            '@[vid="iv_check_in"][clickable=true] <n ViewGroup < FrameLayout <n FrameLayout <n FrameLayout < FrameLayout < FrameLayout < FrameLayout <n LinearLayout < HorizontalScrollView < [id="android:id/content"]',
           ],
         },
       ],
@@ -82,7 +82,7 @@ export default defineGkdApp({
           name: '必得',
           action: 'clickCenter',
           actionDelay: 2000,
-          natches: [
+          matches: [
             '@FrameLayout[clickable=true] > FrameLayout > [text!~="今日.*餐奖励"] < FrameLayout - FrameLayout > FrameLayout > [text="必得"]',
           ],
           excludeMatches: [
@@ -95,7 +95,7 @@ export default defineGkdApp({
           key: 11,
           name: '可领',
           action: 'clickCenter',
-          natches: [
+          matches: [
             '@FrameLayout[clickable=true] > FrameLayout > [text!~="今日.*餐奖励"] < FrameLayout - FrameLayout > FrameLayout > [text="可领"]',
           ],
           excludeMatches: [
