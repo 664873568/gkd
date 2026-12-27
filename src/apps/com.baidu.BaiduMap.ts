@@ -92,8 +92,8 @@ export default defineGkdApp({
           name: '去完成',
           actionDelay: 2000,
           anyMatches: [
-            '[text="去完成"] -2 [text~="[0-9]{3,}"] -n [text!~="去淘宝逛逛领福利红包|去支付宝小程序浏览领奖"] < @View < [id~="J-task-item.*"] <n [id="task-loader"] <n View < View < View < WebView < WebView < [vid="frameLayout1"]',
-            '[text="去完成"] < View -2 [text~="[0-9]{3,}"] -n [text!~="去淘宝逛逛领福利红包|去支付宝小程序浏览领奖"] < @View < [id~="J-task-item.*"] <n [id="task-loader"] <n View < View < View < WebView < WebView < [vid="frameLayout1"]',
+            '[text="去完成"] -2 [text~="[0-9]{3,}"] <n @View < [id~="J-task-item.*"] <n [id="task-loader"] <n View < View < View < WebView < WebView < [vid="frameLayout1"]',
+            '[text="去完成"] < View -2 [text~="[0-9]{3,}"] <n @View < [id~="J-task-item.*"] <n [id="task-loader"] <n View < View < View < WebView < WebView < [vid="frameLayout1"]',
           ],
           excludeMatches: [
             '[text="待领取"] - [getChild(0).text~="[0-9]{3,}"] < View - @[text="赚金币"] <n [id="J-watchVideo"] <n View < View < View < WebView < WebView < [vid="frameLayout1"]',
@@ -154,8 +154,8 @@ export default defineGkdApp({
             '@TextView[clickable=true] -n [text="cjduojinbi"] < View <n View < View <n [id="J-reward-list"] < View <n [id="J-save-wrap"] < [id="task-loader"] <n View < View < View < WebView < WebView < [vid="frameLayout1"]',
           ],
           excludeMatches: [
-            '[text="去完成"] -2 [text~="[0-9]{3,}"] -n [text!~="去淘宝逛逛领福利红包|去支付宝小程序浏览领奖"] < @View < [id~="J-task-item.*"] <n [id="task-loader"] <n View < View < View < WebView < WebView < [vid="frameLayout1"]',
-            '[text="去完成"] < View -2 [text~="[0-9]{3,}"] -n [text!~="去淘宝逛逛领福利红包|去支付宝小程序浏览领奖"] < @View < [id~="J-task-item.*"] <n [id="task-loader"] <n View < View < View < WebView < WebView < [vid="frameLayout1"]',
+            '[text="去完成"] -2 [text~="[0-9]{3,}"] <n @View < [id~="J-task-item.*"] <n [id="task-loader"] <n View < View < View < WebView < WebView < [vid="frameLayout1"]',
+            '[text="去完成"] < View -2 [text~="[0-9]{3,}"] <n @View < [id~="J-task-item.*"] <n [id="task-loader"] <n View < View < View < WebView < WebView < [vid="frameLayout1"]',
             '@TextView[index=parent.childCount.minus(1)] <n View < View < AlertDialog <n View <n WebView < WebView < [vid="frameLayout1"]',
           ],
         },
@@ -202,8 +202,8 @@ export default defineGkdApp({
             '@[text="去打卡"] <n [id="long-sign-entry-entry"] <n View < View < View < WebView < WebView < [vid="frameLayout1"]',
           ],
           excludeMatches: [
-            '[text="去完成"] -2 [text~="[0-9]{3,}"] -n [text!~="去淘宝逛逛领福利红包|去支付宝小程序浏览领奖"] < @View < [id~="J-task-item.*"] <n [id="task-loader"] <n View < View < View < WebView < WebView < [vid="frameLayout1"]',
-            '[text="去完成"] < View -2 [text~="[0-9]{3,}"] -n [text!~="去淘宝逛逛领福利红包|去支付宝小程序浏览领奖"] < @View < [id~="J-task-item.*"] <n [id="task-loader"] <n View < View < View < WebView < WebView < [vid="frameLayout1"]',
+            '[text="去完成"] -2 [text~="[0-9]{3,}"] <n @View < [id~="J-task-item.*"] <n [id="task-loader"] <n View < View < View < WebView < WebView < [vid="frameLayout1"]',
+            '[text="去完成"] < View -2 [text~="[0-9]{3,}"] <n @View < [id~="J-task-item.*"] <n [id="task-loader"] <n View < View < View < WebView < WebView < [vid="frameLayout1"]',
           ],
         },
         {
@@ -299,10 +299,38 @@ export default defineGkdApp({
       rules: [
         {
           key: 0,
-          name: '免费投币',
-          actionDelay: 2000,
+          name: '再来一轮',
           matches: [
-            '@[text="免费投币"] < View[clickable=true] <n View <n View <n View <n View < View < WebView < WebView < [vid="frameLayout1"]',
+            '@[text="再来一轮"][clickable=true] <n View < View <n View <n View < View < WebView < WebView < [vid="frameLayout1"]',
+          ],
+        },
+        {
+          key: 1,
+          name: '立即报名|完成打卡任务',
+          matches: [
+            '@Image[index=parent.childCount.minus(1)] < View < View < View < View[clickable=true] <n View <n View <n View < View < View < WebView < WebView < [vid="frameLayout1"]',
+          ],
+          excludeMatches: [
+            '@[text="已投100"] < View <n View <n View <n View < View < View < WebView < WebView < [vid="frameLayout1"]',
+            '@[text="免费投币"] < View[clickable=true] <n View - TextView < View <n View <n View < View < WebView < WebView < [vid="frameLayout1"]',
+          ],
+        },
+        {
+          key: 2,
+          name: '投币报名-免费投币',
+          matches: [
+            '@[text="免费投币"] < View[clickable=true] <n View - TextView < View <n View <n View < View < WebView < WebView < [vid="frameLayout1"]',
+          ],
+          excludeMatches: [
+            '@[text="已投100"] < View <n View <n View <n View < View < View < WebView < WebView < [vid="frameLayout1"]',
+          ],
+        },
+        {
+          key: 3,
+          name: '投币报名-×',
+          matches: [
+            '@[text="已投100"] < View <n View <n View <n View < View < View < WebView < WebView < [vid="frameLayout1"]',
+            '[text="免费投币"] < View <n View - @TextView[clickable=true] < View <n View <n View < View < WebView < WebView < [vid="frameLayout1"]',
           ],
         },
       ],
@@ -325,8 +353,8 @@ export default defineGkdApp({
             '[text~="免费抽奖"] < View < @View <n View <n [id="J-lucky-draw"] <n View < View < View < WebView < WebView < [vid="frameLayout1"]',
           ],
           excludeMatches: [
-            '[text="去完成"] -2 [text~="[0-9]{3,}"] -n [text!~="去淘宝逛逛领福利红包|去支付宝小程序浏览领奖"] < @View < [id~="J-task-item.*"] <n [id="task-loader"] <n View < View < View < WebView < WebView < [vid="frameLayout1"]',
-            '[text="去完成"] < View -2 [text~="[0-9]{3,}"] -n [text!~="去淘宝逛逛领福利红包|去支付宝小程序浏览领奖"] < @View < [id~="J-task-item.*"] <n [id="task-loader"] <n View < View < View < WebView < WebView < [vid="frameLayout1"]',
+            '[text="去完成"] -2 [text~="[0-9]{3,}"] <n @View < [id~="J-task-item.*"] <n [id="task-loader"] <n View < View < View < WebView < WebView < [vid="frameLayout1"]',
+            '[text="去完成"] < View -2 [text~="[0-9]{3,}"] <n @View < [id~="J-task-item.*"] <n [id="task-loader"] <n View < View < View < WebView < WebView < [vid="frameLayout1"]',
             '@[text="去打卡"] <n [id="long-sign-entry-entry"] <n View < View < View < WebView < WebView < [vid="frameLayout1"]',
             '@TextView - [getChild(0).text~="恭喜获得.*"] < View < View <n View < View <n WebView < WebView < [vid="frameLayout1"]',
           ],
@@ -367,8 +395,8 @@ export default defineGkdApp({
             '[text="赚抽奖次数"] <n View < @View <n View <n [id="J-lucky-draw"] <n View < View < View < WebView < WebView < [vid="frameLayout1"]',
           ],
           excludeMatches: [
-            '[text="去完成"] -2 [text~="[0-9]{3,}"] -n [text!~="去淘宝逛逛领福利红包|去支付宝小程序浏览领奖"] < @View < [id~="J-task-item.*"] <n [id="task-loader"] <n View < View < View < WebView < WebView < [vid="frameLayout1"]',
-            '[text="去完成"] < View -2 [text~="[0-9]{3,}"] -n [text!~="去淘宝逛逛领福利红包|去支付宝小程序浏览领奖"] < @View < [id~="J-task-item.*"] <n [id="task-loader"] <n View < View < View < WebView < WebView < [vid="frameLayout1"]',
+            '[text="去完成"] -2 [text~="[0-9]{3,}"] <n @View < [id~="J-task-item.*"] <n [id="task-loader"] <n View < View < View < WebView < WebView < [vid="frameLayout1"]',
+            '[text="去完成"] < View -2 [text~="[0-9]{3,}"] <n @View < [id~="J-task-item.*"] <n [id="task-loader"] <n View < View < View < WebView < WebView < [vid="frameLayout1"]',
             '@[text="去打卡"] <n [id="long-sign-entry-entry"] <n View < View < View < WebView < WebView < [vid="frameLayout1"]',
             '@TextView - [getChild(0).text~="恭喜获得.*"] < View < View <n View < View <n WebView < WebView < [vid="frameLayout1"]',
           ],
@@ -933,8 +961,8 @@ export default defineGkdApp({
           key: 0,
           name: '去体验*秒可立即领奖',
           anyMatches: [
-            'TextView < @View <n View < View - [id="reward-popup-lottie"] <n View < View < View < View <n View < View < View < View < View < WebView < WebView < FrameLayout < FrameLayout <n FrameLayout < FrameLayout < FrameLayout < FrameLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
-            'TextView < @View <n View < View < View - [id="reward-popup-lottie"] <n View < View < View < View <n View < View < View < View < View < WebView < WebView < FrameLayout < FrameLayout <n FrameLayout < FrameLayout < FrameLayout < FrameLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
+            'TextView - @TextView < View <n View < View - [id="reward-popup-lottie"] <n View < View < View < View <n View < View < View < View < View < WebView < WebView < FrameLayout < FrameLayout <n FrameLayout < FrameLayout < FrameLayout < FrameLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
+            'TextView - @TextView < View <n View < View < View - [id="reward-popup-lottie"] <n View < View < View < View <n View < View < View < View < View < WebView < WebView < FrameLayout < FrameLayout <n FrameLayout < FrameLayout < FrameLayout < FrameLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
             '@TextView[index=parent.childCount.minus(1)] <n View < View <n View - [id="reward-popup-lottie"] <n View < View < View < View <n View < View < View < View < View < WebView < WebView < FrameLayout < FrameLayout <n FrameLayout < FrameLayout < FrameLayout < FrameLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
             '@TextView[index=parent.childCount.minus(1)] <n View <n View <n View <n View - [id="reward-popup-lottie"] <n View < View < View < View <n View < View < View < View < View < WebView < WebView < FrameLayout < FrameLayout <n FrameLayout < FrameLayout < FrameLayout < FrameLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
           ],
@@ -1102,9 +1130,10 @@ export default defineGkdApp({
         {
           key: 0,
           name: '*|*秒后可领取奖励|看*秒可直接拿奖励',
+          action: 'clickCenter',
           anyMatches: [
+            '@[text~=".*免看.*广告|点击下载.*|点击跳转.*|.*拿奖励.*|.*再试一次.*"] < ViewGroup[clickable=true] <n ViewGroup < ViewGroup <n ViewGroup <n ViewGroup <n ViewGroup < ViewGroup < ViewGroup < ViewGroup < FrameLayout < FrameLayout <n FrameLayout <n [id="android:id/content"]',
             '@[text~=".*免看.*广告|点击下载.*|点击跳转.*|.*拿奖励.*|.*再试一次.*"][clickable=true] < ViewGroup <n ViewGroup < ViewGroup < ViewGroup <n ViewGroup < ViewGroup < ViewGroup < FrameLayout < FrameLayout <n FrameLayout <n [id="android:id/content"]',
-            '[text~=".*免看.*广告|点击下载.*|点击跳转.*|.*拿奖励.*|.*再试一次.*"] < @ViewGroup[clickable=true] <n ViewGroup < ViewGroup <n ViewGroup <n ViewGroup <n ViewGroup < ViewGroup < ViewGroup < ViewGroup < FrameLayout < FrameLayout <n FrameLayout <n [id="android:id/content"]',
             '@[text~=".*免看.*广告|点击下载.*|点击跳转.*|.*拿奖励.*|.*再试一次.*"][clickable=true] <n ViewGroup <n ViewGroup <n ViewGroup <n ViewGroup < ViewGroup < ViewGroup < ViewGroup <n ViewGroup < ViewGroup < ViewGroup < ViewGroup < FrameLayout < FrameLayout <n FrameLayout <n [id="android:id/content"]',
           ],
           excludeMatches: [
@@ -1147,9 +1176,10 @@ export default defineGkdApp({
           name: '跳过',
           actionDelay: 2000,
           anyMatches: [
-            '@[text="跳过"][clickable=true] < ViewGroup < [desc="skip_button"] <n ViewGroup <n ViewGroup < ViewGroup <n ViewGroup < FrameLayout < FrameLayout <n FrameLayout < [id="android:id/content"]',
-            '@[text="跳过"][clickable=true] < ViewGroup < [desc="skip_button"] <n ViewGroup <n ViewGroup < ViewGroup <n ViewGroup < ViewGroup < ViewGroup < FrameLayout < FrameLayout <n FrameLayout < [id="android:id/content"]',
-            '@[text="跳过"][clickable=true] < ViewGroup < [desc="skip_button"] <n ViewGroup <n ViewGroup < ViewGroup < ViewGroup <n ViewGroup <n ViewGroup < ViewGroup < ViewGroup < FrameLayout < FrameLayout <n FrameLayout < [id="android:id/content"]',
+            '@[text="跳过"][clickable=true] < ViewGroup < ViewGroup <n ViewGroup <n ViewGroup < ViewGroup <n ViewGroup < FrameLayout < FrameLayout <n FrameLayout < [id="android:id/content"]',
+            '@[text="跳过"][clickable=true] < ViewGroup < ViewGroup <n ViewGroup <n ViewGroup < ViewGroup <n ViewGroup < ViewGroup < ViewGroup < FrameLayout < FrameLayout <n FrameLayout < [id="android:id/content"]',
+            '@[text="跳过"][clickable=true] <n ViewGroup <n ViewGroup <n ViewGroup < ViewGroup < ViewGroup <n ViewGroup < ViewGroup < ViewGroup < ViewGroup < FrameLayout < FrameLayout <n FrameLayout < [id="android:id/content"]',
+            '@[text="跳过"][clickable=true] < ViewGroup < ViewGroup <n ViewGroup <n ViewGroup < ViewGroup < ViewGroup <n ViewGroup <n ViewGroup < ViewGroup < ViewGroup < FrameLayout < FrameLayout <n FrameLayout < [id="android:id/content"]',
           ],
           excludeMatches: [
             '@[text~=".*秒后可领取奖励|看.*秒可直接拿奖励"] <n ViewGroup[clickable=true] < ViewGroup <n ViewGroup < ViewGroup < ViewGroup <n ViewGroup <n ViewGroup < ViewGroup < ViewGroup < FrameLayout < FrameLayout <n FrameLayout <n [id="android:id/content"]',
