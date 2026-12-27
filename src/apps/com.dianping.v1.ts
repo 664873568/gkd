@@ -56,7 +56,7 @@ export default defineGkdApp({
           ],
         },
         {
-          proKeys: [0],
+          preKeys: [0],
           key: 1,
           name: '首页-得金币',
           action: 'clickCenter',
