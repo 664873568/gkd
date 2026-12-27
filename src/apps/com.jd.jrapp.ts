@@ -234,15 +234,7 @@ export default defineGkdApp({
       forcedTime: 60000,
       matchRoot: true,
       resetMatch: 'activity',
-      activityIds: [
-        '.bm.common.container.ui.BaseContainerActivity',
-        '.bm.common.web.ui.WebActivity',
-        '.bm.common.web.ui.WebFreeSizeActivity',
-        '.bm.common.web.ui.landscape.WebLandscapeActivity',
-        '.bm.jrv8.JRCustomDyPageActivity',
-        '.bm.sh.jm.video.ui.VibratoActivity',
-        '.bm.mainbox.main.finance.ui.WealthV3SingleChannelActivity',
-      ],
+      activityIds: ['.bm.common.web.ui.WebActivity'],
       rules: [
         {
           preKeys: [20, 30, 35, 40, 50, 70, 90, 120, 200, 210, 220],
@@ -259,8 +251,8 @@ export default defineGkdApp({
             'TextView - @TextView[clickable=true] < View <n View < [id="joyai-root"] < View < WebView < * < [vid="webview"]', //逛测财运智能体
             '[text="03e6058058b35dde"] < @View[clickable=true] < View <n View < View < View < WebView < * < [vid="webview"]', //天天来提额
             '@ImageView[width=height][clickable=true] < ViewGroup < ViewGroup < ViewGroup <n ViewGroup < ViewGroup <n SlideFrameLayout < [id="android:id/content"]', //看社区达人
-            'TextView - @TextView[clickable=true] < View < View < View < View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < * < [vid="webview"]', //京东图书
-            'TextView[clickable=true] - @TextView[clickable=true] < View < View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < * < [vid="webview"]', //逛家电家居频道
+            'TextView - @TextView[clickable=true] < View < View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < * < [vid="webview"]', //逛家电家居频道
+            'TextView - @TextView[clickable=true] < View < View < View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < * < [vid="webview"]', //京东图书|自营二手 低价捡漏
             '@ImageView[width=height] < ViewGroup[clickable=true] < ViewGroup < ViewGroup <n ViewGroup < ViewGroup < ViewGroup <n ViewGroup < ViewGroup < FrameLayout < [vid="fragment_container"]', //逛逛理财频道领黄金豆
           ],
           excludeMatches: [
