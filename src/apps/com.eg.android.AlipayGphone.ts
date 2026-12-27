@@ -162,7 +162,7 @@ export default defineGkdApp({
       ],
       rules: [
         {
-          preKeys: [20, 71, 402, 403, 404, 405, 406, 407, 408, 409, 410],
+          preKeys: [20, 71],
           key: 0,
           name: '半屏广告-×',
           anyMatches: [
@@ -171,7 +171,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0, 1, 20, 402, 403, 404, 405, 406, 407, 408, 409, 410],
+          preKeys: [0, 1, 20],
           key: 1,
           name: '浏览*秒得工分-任务完成 返回领奖>',
           action: 'back',
@@ -193,7 +193,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0, 3, 140, 402, 403, 404, 405, 406, 407, 408, 409, 410],
+          preKeys: [0, 3, 140],
           key: 3,
           name: '浏览*秒得抽奖次数-任务完成 返回领奖>',
           action: 'back',
@@ -203,7 +203,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0, 4, 62, 402, 403, 404, 405, 406, 407, 408, 409, 410],
+          preKeys: [0, 4, 62],
           key: 4,
           name: '玩游戏*秒 得芝麻粒|任务已完成 返回领奖励',
           action: 'back',
@@ -213,9 +213,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [
-            0, 5, 50, 60, 61, 402, 403, 404, 405, 406, 407, 408, 409, 410,
-          ],
+          preKeys: [0, 5, 50, 60, 61],
           key: 5,
           name: '浏览*s后 完成|已浏览完成 返回>',
           action: 'back',
@@ -227,7 +225,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0, 6, 40, 402, 403, 404, 405, 406, 407, 408, 409, 410],
+          preKeys: [0, 6, 40],
           key: 6,
           name: '任务完成 返回领奖>',
           action: 'back',
@@ -236,7 +234,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0, 7, 18, 402, 403, 404, 405, 406, 407, 408, 409, 410],
+          preKeys: [0, 7, 18],
           key: 7,
           name: '奖励已发放 立即去抽奖',
           action: 'back',
@@ -245,7 +243,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0, 8, 71, 402, 403, 404, 405, 406, 407, 408, 409, 410],
+          preKeys: [0, 8, 71],
           key: 8,
           name: '奖励 已发放',
           action: 'back',
@@ -254,7 +252,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0, 9, 220, 402, 403, 404, 405, 406, 407, 408, 409, 410],
+          preKeys: [0, 9, 220],
           key: 9,
           name: '浏览*秒 得肥料|肥料奖励 已发放',
           action: 'back',
@@ -266,7 +264,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0, 10, 80, 402, 403, 404, 405, 406, 407, 408, 409, 410],
+          preKeys: [0, 10, 80],
           key: 10,
           name: '浏览*秒得奖励-任务完成 返回领奖>',
           action: 'back',
@@ -275,7 +273,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0, 11, 90, 402, 403, 404, 405, 406, 407, 408, 409, 410],
+          preKeys: [0, 11, 90],
           key: 11,
           name: '滑动浏览*秒-返回领积分',
           action: 'back',
@@ -284,7 +282,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0, 12, 30, 402, 403, 404, 405, 406, 407, 408, 409, 410],
+          preKeys: [0, 12, 30],
           key: 12,
           name: '逛一逛*秒得奖励-任务已完成',
           action: 'back',
@@ -1162,6 +1160,7 @@ export default defineGkdApp({
             '@[desc~="去完成|去领取|去访问|去抽签|去添加"] < View - [getChild(0).text!~=".*(玩|完成|个|订单|提升|消耗|合成|消除|级|次|只|组|关|充值|开|笔|元|兑换).*"] <n View <n View +n [text="更多任务，敬请期待"] <n View <n View < View <n View < WebView < WebView <n FrameLayout <n [id="com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container"]',
           ],
           excludeMatches: [
+            'View <n @View < View < View < WebView < WebView <n [desc*="180020570000060569"] < FrameLayout <n [id="android:id/content"]',
             '@Image[id*="js_tiny_video"] < View < View < View < View <n WebView < WebView <n FrameLayout <n [id="com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container"]',
             '@Image[id*="js_tiny_video"] < View < View < View < View <n View < WebView < WebView <n FrameLayout <n [id="com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container"]',
             '@[desc="立即前往"] -n [desc="关闭"] < View < View < View < View < View <n View < WebView < WebView <n FrameLayout <n [id="com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container"]',
@@ -2252,7 +2251,7 @@ export default defineGkdApp({
           name: '去完成',
           actionDelay: 2000,
           matches: [
-            '@[desc="去完成"][clickable=true] < View - [getChild(0).getChild(0).text!~=".*(玩|个|关|充值|合种|次|件).*"] < View <n View <n View < View < View <n View < WebView < WebView <n FrameLayout <n [id="com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container"]',
+            '@[desc~="去完成|去逛逛"][clickable=true] < View - [getChild(0).getChild(0).text!~=".*(玩|个|关|充值|合种|庄园|森林|攒|次|件|点).*"] < View <n View <n View < View < View <n View < WebView < WebView <n FrameLayout <n [id="com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container"]',
           ],
           excludeMatches: [
             '@[desc="领取"][clickable=true] <n View <n View <n View <n View < View < View <n View < WebView < WebView <n FrameLayout <n [id="com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container"]',
@@ -2285,7 +2284,7 @@ export default defineGkdApp({
           ],
           excludeMatches: [
             '@[text="关闭"][clickable=true] <n View < View < View < View <n View < WebView < WebView <n FrameLayout <n [id="com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container"]',
-            '@[desc="去完成"][clickable=true] < View - [getChild(0).getChild(0).text!~=".*(玩|个|关|充值|合种|次|件).*"] < View <n View <n View < View < View <n View < WebView < WebView <n FrameLayout <n [id="com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container"]',
+            '@[desc~="去完成|去逛逛"][clickable=true] < View - [getChild(0).getChild(0).text!~=".*(玩|个|关|充值|合种|庄园|森林|攒|次|件|点).*"] < View <n View <n View < View < View <n View < WebView < WebView <n FrameLayout <n [id="com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container"]',
             '@[text="领取" || desc="领取"][clickable=true] <n View <n View <n View <n View < View < View <n View < WebView < WebView <n FrameLayout <n [id="com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container"]',
           ],
         },
@@ -2417,6 +2416,7 @@ export default defineGkdApp({
         {
           key: 0,
           name: '做完任务领奖励-去完成',
+          actionMaximum: 1,
           matches: [
             '@[text~="点击【去完成】按钮，看.*条视频"] <n View < View <n View <n View < View <n WebView < WebView <n FrameLayout <n [id="com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container"]',
             '@[text="去完成"] < View <n View <n View < View <n WebView < WebView <n FrameLayout <n [id="com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container"]',
@@ -2546,7 +2546,7 @@ export default defineGkdApp({
           name: '恭喜完成任务-⊙',
           matches: [
             '@[text~="点击下方广告，并浏览.*秒"] <n View < View <n View <n View < View <n WebView < WebView <n FrameLayout <n [id="com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container"]',
-            '@[text="已完成"] < View <n View <n View < View <n WebView < WebView <n FrameLayout <n [id="com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container"]',
+            '@[getChild(0).text="返回领奖"] -n [getChild(0).text="恭喜完成任务"] < View < View < View < View <n View <n View < View <n WebView < WebView <n FrameLayout <n [id="com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container"]',
             '@[desc="关闭"][clickable=true] <n RelativeLayout < RelativeLayout <n LinearLayout < FrameLayout <n RelativeLayout <n LinearLayout <n RelativeLayout <n FrameLayout <n [id="android:id/content"]',
           ],
         },
@@ -2962,13 +2962,11 @@ export default defineGkdApp({
         {
           key: 404,
           actionDelay: 3000,
-          anyMatches: [
+          matches: [
             '@[text="拒绝"][clickable=true] < LinearLayout <n LinearLayout < ScrollView < FrameLayout < [id="android:id/content"]',
-            '@[text="拒绝"][clickable=true] <n View < View < View < WebView < WebView <n FrameLayout < [id="com.alipay.multiplatform.phone.xriver_integration:id/h5_trans_progress_rl"]',
           ],
           activityIds: [
             'com.alipay.mobile.nebulax.xriver.activity.XRiverActivity',
-            'com.alipay.mobile.nebulax.xriver.activity.XRiverTransActivity$Main',
           ],
         },
       ],
@@ -3080,6 +3078,29 @@ export default defineGkdApp({
       ],
     },
     //首页广告类
+    {
+      key: 500,
+      name: '首页广告-跳过',
+      forcedTime: 60000,
+      matchRoot: true,
+      actionMaximum: 1,
+      resetMatch: 'activity',
+      rules: [
+        {
+          name: '广告-跳过-*秒',
+          position: {
+            left: 'width * 0.25',
+            top: 'height * 0.5',
+          },
+          matches: [
+            '@View[index=parent.childCount.minus(1)] < ViewGroup + View[index=parent.childCount.minus(1)] <n ViewGroup < ViewGroup < LinearLayout[clickable=true] < RelativeLayout < [id="android:id/content"]',
+          ],
+          activityIds: [
+            'com.alipay.mobile.nebulax.xriver.activity.XRiverActivity',
+          ],
+        },
+      ],
+    },
     {
       key: 501,
       name: '弹窗广告-×',
