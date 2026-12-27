@@ -64,7 +64,7 @@ export default defineGkdApp({
     {
       scopeKeys: [
         10, 30, 40, 50, 60, 61, 62, 71, 80, 100, 121, 140, 200, 220, 402, 403,
-        404, 405, 406,
+        404, 405, 406, 407, 408, 409, 410,
       ],
       key: 1,
       name: '通用-返回-其他',
@@ -82,7 +82,7 @@ export default defineGkdApp({
         {
           preKeys: [
             0, 10, 30, 40, 50, 60, 61, 62, 71, 80, 100, 121, 140, 200, 220, 402,
-            403, 404, 405, 406,
+            403, 404, 405, 406, 407, 408, 409, 410,
           ],
           key: 0,
           name: '返回-<',
@@ -145,7 +145,7 @@ export default defineGkdApp({
     {
       scopeKeys: [
         10, 18, 20, 30, 40, 50, 60, 61, 62, 71, 80, 90, 120, 140, 220, 402, 403,
-        404, 405, 406,
+        404, 405, 406, 407, 408, 409, 410,
       ],
       key: 2,
       name: '通用-返回-scopeKeys',
@@ -162,7 +162,7 @@ export default defineGkdApp({
       ],
       rules: [
         {
-          preKeys: [20, 71, 402, 403, 404, 405, 406],
+          preKeys: [20, 71, 402, 403, 404, 405, 406, 407, 408, 409, 410],
           key: 0,
           name: '半屏广告-×',
           anyMatches: [
@@ -171,7 +171,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0, 1, 20, 402, 403, 404, 405, 406],
+          preKeys: [0, 1, 20, 402, 403, 404, 405, 406, 407, 408, 409, 410],
           key: 1,
           name: '浏览*秒得工分-任务完成 返回领奖>',
           action: 'back',
@@ -183,7 +183,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0, 2, 120, 402, 403, 404, 405, 406],
+          preKeys: [0, 2, 120, 402, 403, 404, 405, 406, 407, 408, 409, 410],
           key: 2,
           name: '*秒 浏览得能量-已完成 立即返回>',
           action: 'back',
@@ -193,7 +193,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0, 3, 140, 402, 403, 404, 405, 406],
+          preKeys: [0, 3, 140, 402, 403, 404, 405, 406, 407, 408, 409, 410],
           key: 3,
           name: '浏览*秒得抽奖次数-任务完成 返回领奖>',
           action: 'back',
@@ -203,7 +203,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0, 4, 62, 402, 403, 404, 405, 406],
+          preKeys: [0, 4, 62, 402, 403, 404, 405, 406, 407, 408, 409, 410],
           key: 4,
           name: '玩游戏*秒 得芝麻粒|任务已完成 返回领奖励',
           action: 'back',
@@ -213,7 +213,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0, 5, 50, 60, 61, 402, 403, 404, 405, 406],
+          preKeys: [0, 5, 50, 60, 61, 402, 403, 404, 405, 406, 407, 408, 409, 410],
           key: 5,
           name: '浏览*s后 完成|已浏览完成 返回>',
           action: 'back',
@@ -225,7 +225,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0, 6, 40, 402, 403, 404, 405, 406],
+          preKeys: [0, 6, 40, 402, 403, 404, 405, 406, 407, 408, 409, 410],
           key: 6,
           name: '任务完成 返回领奖>',
           action: 'back',
@@ -234,7 +234,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0, 7, 18, 402, 403, 404, 405, 406],
+          preKeys: [0, 7, 18, 402, 403, 404, 405, 406, 407, 408, 409, 410],
           key: 7,
           name: '奖励已发放 立即去抽奖',
           action: 'back',
@@ -243,7 +243,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0, 8, 71, 402, 403, 404, 405, 406],
+          preKeys: [0, 8, 71, 402, 403, 404, 405, 406, 407, 408, 409, 410],
           key: 8,
           name: '奖励 已发放',
           action: 'back',
@@ -252,7 +252,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0, 9, 220, 402, 403, 404, 405, 406],
+          preKeys: [0, 9, 220, 402, 403, 404, 405, 406, 407, 408, 409, 410],
           key: 9,
           name: '浏览*秒 得肥料|肥料奖励 已发放',
           action: 'back',
@@ -264,7 +264,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0, 10, 80, 402, 403, 404, 405, 406],
+          preKeys: [0, 10, 80, 402, 403, 404, 405, 406, 407, 408, 409, 410],
           key: 10,
           name: '浏览*秒得奖励-任务完成 返回领奖>',
           action: 'back',
@@ -273,7 +273,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0, 11, 90, 402, 403, 404, 405, 406],
+          preKeys: [0, 11, 90, 402, 403, 404, 405, 406, 407, 408, 409, 410],
           key: 11,
           name: '滑动浏览*秒-返回领积分',
           action: 'back',
@@ -282,7 +282,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0, 12, 30, 402, 403, 404, 405, 406],
+          preKeys: [0, 12, 30, 402, 403, 404, 405, 406, 407, 408, 409, 410],
           key: 12,
           name: '逛一逛*秒得奖励-任务已完成',
           action: 'back',
@@ -1050,6 +1050,14 @@ export default defineGkdApp({
         },
         {
           key: 11,
+          name: '玩任意游戏30s-得芝麻粒-已完成',
+          action: 'back',
+          matches: [
+            '@[text="已完成"] - [text="得芝麻粒"] - [text="玩任意游戏30s"] <n View < View <n View < View < WebView < WebView <n FrameLayout <n [id="com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container"]'
+          ],
+        },
+        {
+          key: 12,
           name: '一键收取',
           matches: [
             '@[text="一键收取"] <n View < View <n View < View <n View < View <n View < WebView < WebView <n FrameLayout <n [id="com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container"]',
@@ -3035,7 +3043,7 @@ export default defineGkdApp({
     },
     {
       key: 409,
-      name: '发送以下消息-取消',
+      name: '发送*以下消息-取消',
       forcedTime: 60000,
       matchRoot: true,
       actionMaximum: 1,
@@ -3043,7 +3051,7 @@ export default defineGkdApp({
       rules: [
         {
           matches: [
-            '@[text="取消"][clickable=true] < LinearLayout -n [text="发送以下消息"] <n LinearLayout < FrameLayout < LinearLayout < ScrollView < FrameLayout < [id="android:id/content"]',
+            '@[text="取消"][clickable=true] < LinearLayout -n [text~="发送.*以下消息"] <n LinearLayout < FrameLayout < LinearLayout < ScrollView < FrameLayout < [id="android:id/content"]',
           ],
           activityIds: [
             'com.alipay.android.phone.mbox.biz.legacy.sbs.v2.MBoxSubscribeHostActivity',
