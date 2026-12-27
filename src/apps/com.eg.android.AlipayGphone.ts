@@ -213,7 +213,9 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0, 5, 50, 60, 61, 402, 403, 404, 405, 406, 407, 408, 409, 410],
+          preKeys: [
+            0, 5, 50, 60, 61, 402, 403, 404, 405, 406, 407, 408, 409, 410,
+          ],
           key: 5,
           name: '浏览*s后 完成|已浏览完成 返回>',
           action: 'back',
@@ -1053,7 +1055,7 @@ export default defineGkdApp({
           name: '玩任意游戏30s-得芝麻粒-已完成',
           action: 'back',
           matches: [
-            '@[text="已完成"] - [text="得芝麻粒"] - [text="玩任意游戏30s"] <n View < View <n View < View < WebView < WebView <n FrameLayout <n [id="com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container"]'
+            '@[text="已完成"] - [text="得芝麻粒"] - [text="玩任意游戏30s"] <n View < View <n View < View < WebView < WebView <n FrameLayout <n [id="com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container"]',
           ],
         },
         {
