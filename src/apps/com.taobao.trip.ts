@@ -586,7 +586,7 @@ export default defineGkdApp({
         },
       ],
     },
-    //看视频-com.byazt.ff.Stub_Standard_Portrait_Activity
+    //看视频-com.byazt.*.Stub_Standard_Portrait_Activity
     {
       key: 60,
       name: '看视频-跳过-byazt',
@@ -595,8 +595,12 @@ export default defineGkdApp({
       matchDelay: 1000,
       resetMatch: 'activity',
       activityIds: [
+        'com.byazt.dg.Stub_Standard_Portrait_Activity',
+        'com.byazt.dg.Stub_Standard_Activity',
         'com.byazt.ff.Stub_Standard_Portrait_Activity',
         'com.byazt.ff.Stub_Standard_Activity',
+        'com.byazt.gd.Stub_Standard_Portrait_Activity',
+        'com.byazt.gd.Stub_Standard_Activity',
         'com.byazt.mw.Stub_Standard_Portrait_Activity',
         'com.byazt.mw.Stub_Standard_Activity',
         'com.byazt.sr.Stub_Standard_Portrait_Activity',
