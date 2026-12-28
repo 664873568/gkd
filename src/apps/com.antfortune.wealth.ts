@@ -17,7 +17,9 @@ export default defineGkdApp({
           matches: [
             '@[text="立即签到"] < View <n View < View < View < WebView < WebView <n FrameLayout < [id="com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container"]',
           ],
-          activityIds: ['com.alipay.mobile.nebulax.xriver.activity.XRiverActivity'],
+          activityIds: [
+            'com.alipay.mobile.nebulax.xriver.activity.XRiverActivity',
+          ],
         },
       ],
     },
@@ -30,12 +32,14 @@ export default defineGkdApp({
       resetMatch: 'activity',
       rules: [
         {
-        name: '去完成',
-        actionDelay: 2000,
+          name: '去完成',
+          actionDelay: 2000,
           matches: [
             '@[text="去完成"] <n View < View < View <n View < View < View < WebView < WebView <n FrameLayout < [id="com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container"]',
           ],
-          activityIds: ['com.alipay.mobile.nebulax.xriver.activity.XRiverActivity'],
+          activityIds: [
+            'com.alipay.mobile.nebulax.xriver.activity.XRiverActivity',
+          ],
         },
       ],
     },
