@@ -102,7 +102,7 @@ export default defineGkdApp({
           ],
         },
         {
-          key: 10,
+          key: 12,
           name: '恭喜你获得-去查看-×',
           actionDelay: 2000,
           anyMatches: [
