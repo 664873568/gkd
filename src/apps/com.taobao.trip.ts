@@ -15,26 +15,10 @@ export default defineGkdApp({
       rules: [
         {
           key: 0,
+          action: 'back',
           actionDelay: 2000,
           matches: [
             '[text=""] < FrameLayout < @LinearLayout[clickable=true] < LinearLayout < FrameLayout < [vid="fliggyx_navigation_bar_left"]',
-          ],
-          excludeMatches: [
-            '[text="正在打开支付宝应用"] < WebView < * <n WebView <n [vid="trip_pull_container"] <n * [text=""]',
-          ],
-        },
-        {
-          key: 1,
-          actionDelay: 10000,
-          matches: [
-            '[text="正在打开支付宝应用"] < WebView < * <n WebView <n [vid="trip_pull_container"] <n * [text=""] < FrameLayout < @LinearLayout[clickable=true] < LinearLayout < FrameLayout < [vid="fliggyx_navigation_bar_left"]',
-          ],
-        },
-        {
-          key: 2,
-          actionDelay: 5000,
-          matches: [
-            '@[text=""][clickable=true] - [text=""] < View < View < View < View < WebView < * <n WebView <n [vid="trip_pull_container"]',
           ],
         },
       ],
@@ -73,7 +57,7 @@ export default defineGkdApp({
           action: 'clickCenter',
           actionDelay: 2000,
           matches: [
-            '@Button[text$="元"][clickable=true] <n View <n View < View <n View < View < View <n View < [id="pcraft-container"] < View < WebView < * <n WebView <n [vid="trip_pull_container"]',
+            '@Button[text~=".*(元|能量)"][clickable=true] -n [text!~=".*微信.*"] - Image < View <n View < View <n View < View < View <n View < [id="pcraft-container"] < View < WebView < * <n WebView <n [vid="trip_pull_container"]',
           ],
           excludeMatches: [
             'ImageView[width=height][index=parent.childCount.minus(1)] < @FrameLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
@@ -128,7 +112,7 @@ export default defineGkdApp({
           action: 'clickCenter',
           actionDelay: 2000,
           matches: [
-            '@Button[text$="元"][clickable=true] <n View <n View < View <n View < View < View <n View < [id="pcraft-container"] < View < WebView < * <n WebView <n [vid="trip_pull_container"]',
+            '@Button[text~=".*(元|能量)"][clickable=true] -n [text!~=".*微信.*"] - Image < View <n View < View <n View < View < View <n View < [id="pcraft-container"] < View < WebView < * <n WebView <n [vid="trip_pull_container"]',
           ],
           excludeMatches: [
             'ImageView[width=height][index=parent.childCount.minus(1)] < @FrameLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
@@ -149,16 +133,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0],
           key: 2,
-          actionDelay: 11000,
-          matches: [
-            'View - @ImageView[clickable=true] - TextView < FrameLayout < FrameLayout < FrameLayout <n LinearLayout < [id="android:id/content"]',
-          ],
-          activityIds: ['com.qq.e.ads.ADActivity'],
-        },
-        {
-          key: 3,
           matches: [
             '@Button[text="领取奖励"][clickable=true] <n View <n View < View <n View < View < View <n View < [id="pcraft-container"] < View < WebView < * <n WebView <n [vid="trip_pull_container"]',
           ],
@@ -183,7 +158,7 @@ export default defineGkdApp({
           ],
           excludeMatches: [
             '@Button[clickable=true] - Image < View < View <n View < View <n View < [id="pcraft-container"] < View < WebView < * <n WebView <n [vid="trip_pull_container"]',
-            '@Button[text~=".*元|领取奖励"][clickable=true] <n View <n View < View <n View < View < View <n View < [id="pcraft-container"] < View < WebView < * <n WebView <n [vid="trip_pull_container"]',
+            '@Button[text~=".*(元|能量)|领取奖励"][clickable=true] -n [text!~=".*微信.*"] - Image < View <n View < View <n View < View < View <n View < [id="pcraft-container"] < View < WebView < * <n WebView <n [vid="trip_pull_container"]',
           ],
         },
         {
@@ -206,6 +181,14 @@ export default defineGkdApp({
           action: 'back',
           matches: [
             '[text="飞猪订酒店 真划算"] < View -n @TextView[clickable=true] - TextView < View < View < [id="pcraft-container"] < View < WebView < * <n WebView <n [vid="trip_pull_container"]',
+          ],
+        },
+        {
+          key: 3,
+          action: 'back',
+          actionDelay: 5000,
+          matches: [
+            '@[text=""][clickable=true] - [text=""] < View < View < View < View < WebView < * <n WebView <n [vid="trip_pull_container"]',
           ],
         },
       ],
@@ -1091,7 +1074,7 @@ export default defineGkdApp({
         {
           key: 5,
           name: '二级广告页-×',
-          actionDelay: 5000,
+          actionDelay: 11000,
           anyMatches: [
             'View - @ImageView[clickable=true] - TextView < FrameLayout < FrameLayout < FrameLayout <n LinearLayout < [id="android:id/content"]',
             'View - ProgressBar - @ImageView[clickable=true] - TextView < FrameLayout < LinearLayout < FrameLayout < FrameLayout < LinearLayout < [id="android:id/content"]',
@@ -1293,8 +1276,8 @@ export default defineGkdApp({
       rules: [
         {
           key: 0,
-          name: '(浏览|试玩|再玩)*秒领取奖励',
-          matches: [
+          name: '(浏览|试玩|再玩)*秒(领取奖励|提前领奖)',
+            '[text="aperture"] - TextView < @View[clickable=true] <n View < View < View <n View < View < WebView < WebView < FrameLayout <n FrameLayout < RelativeLayout < [id="android:id/content"]',
             '[text="aperture"] - TextView < @View[clickable=true] <n View < View < View <n View < View < View < WebView < WebView < FrameLayout <n FrameLayout < RelativeLayout < [id="android:id/content"]',
           ],
           excludeMatches: [
@@ -1394,6 +1377,7 @@ export default defineGkdApp({
             '@[id="close_btn"][clickable=true] <n View <n View <n View < View < View < WebView < WebView < FrameLayout <n FrameLayout < RelativeLayout < [id="android:id/content"]',
           ],
           excludeMatches: [
+            '[text$="跳过"][id="close_btn"] - [text~="浏览.*秒提前领奖"] <n View < View < View < WebView < WebView < FrameLayout <n FrameLayout < RelativeLayout < [id="android:id/content"]',
             '[text="跳过"] -n [text~="[0-9]+"] < @[id="close_btn"][clickable=true] <n View < View < View < View < WebView < WebView < FrameLayout <n FrameLayout < RelativeLayout < [id="android:id/content"]',
           ],
         },
