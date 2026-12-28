@@ -45,7 +45,7 @@ export default defineGkdApp({
           key: 1,
           name: '签到成功-立即使用-×',
           matches: [
-            '@[name*="Image"][desc="关闭 按钮"][width=height] <n View < View < View < View <n View < WebView < WebView < [vid="page_running_vg_webViewFrame"]',
+            '@[name*="Image"][desc="关闭 按钮"][width=height] <n View < View < View <n View <n View < WebView < WebView < [vid="page_running_vg_webViewFrame"]',
           ],
         },
         {
@@ -56,7 +56,7 @@ export default defineGkdApp({
             'TextView[index=parent.childCount.minus(1)] < @View[clickable=true] -n [desc="签到有礼楼层"] < View <n View <n View < WebView < WebView < [vid="page_running_vg_webViewFrame"]',
           ],
           excludeMatches: [
-            '@[name*="Image"][desc="关闭 按钮"][width=height] <n View < View < View < View <n View < WebView < WebView < [vid="page_running_vg_webViewFrame"]',
+            '@[name*="Image"][desc="关闭 按钮"][width=height] <n View < View < View <n View <n View < WebView < WebView < [vid="page_running_vg_webViewFrame"]',
             '@[name*="Image"][desc="关闭 按钮"][width=height] < View < View < View <n View <n View <n View < WebView < WebView < [vid="page_running_vg_webViewFrame"]',
           ],
         },
@@ -186,13 +186,22 @@ export default defineGkdApp({
       matchRoot: true,
       matchDelay: 1000,
       resetMatch: 'activity',
+      activityIds: [
+        'com.nantian.iBank.ui.activity.container.ProgramSingleWindowActivity',
+      ],
       rules: [
         {
+          key: 0,
+          name: '弹窗-×',
           matches: [
             '[name*="Image"][width=height][index=parent.childCount.minus(1)] < @View[clickable=true] <n View < View < View <n View < WebView < WebView < [vid="page_running_vg_webViewFrame"]',
           ],
-          activityIds: [
-            'com.nantian.iBank.ui.activity.container.ProgramSingleWindowActivity',
+        },
+        {
+          key: 1,
+          name: '系统公告-我已知晓',
+          matches: [
+            '@[text="我已知晓"][clickable=true] < View -n [text="系统公告"] < View < View < View < View <n View < WebView < WebView < [vid="page_running_vg_webViewFrame"]',
           ],
         },
       ],
