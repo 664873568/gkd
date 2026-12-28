@@ -2483,7 +2483,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [11,12],
+          preKeys: [11, 12],
           key: 12,
           name: '鹅宝AI-<',
           actionDelay: 5000,
