@@ -117,7 +117,7 @@ export default defineGkdApp({
       ],
     },
     {
-      scopeKeys: [20, 40, 50, 80, 81, 150,160, 170, 320],
+      scopeKeys: [20, 40, 50, 80, 81, 150, 160, 170, 320],
       key: 7,
       name: '通用-返回-其他',
       forcedTime: 60000,
@@ -460,8 +460,8 @@ export default defineGkdApp({
     },
     {
       scopeKeys: [
-        10, 20, 30, 40, 50, 60, 80, 81, 90, 140, 160, 170, 180, 190, 200,
-        300, 320, 330,
+        10, 20, 30, 40, 50, 60, 80, 81, 90, 140, 160, 170, 180, 190, 200, 300,
+        320, 330,
       ],
       key: 11,
       name: '通用-返回-频道页',
@@ -476,9 +476,7 @@ export default defineGkdApp({
       ],
       rules: [
         {
-          preKeys: [
-            0, 10, 20, 30, 40, 60, 90, 140, 180, 190, 300, 320, 330,
-          ],
+          preKeys: [0, 10, 20, 30, 40, 60, 90, 140, 180, 190, 300, 320, 330],
           key: 0,
           name: '频道页-<-6s',
           action: 'back',
@@ -651,7 +649,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0, 1, 2, 3,4],
+          preKeys: [0, 1, 2, 3, 4],
           key: 4,
           action: 'back',
           anyMatches: [
@@ -904,7 +902,7 @@ export default defineGkdApp({
       ],
     },
     {
-      scopeKeys: [30,70, 80, 110, 140, 150, 160, 170, 300, 313],
+      scopeKeys: [30, 70, 80, 110, 140, 150, 160, 170, 300, 313],
       key: 17,
       name: '通用-返回-看直播',
       forcedTime: 60000,
