@@ -211,7 +211,10 @@ export default defineGkdApp({
       matchRoot: true,
       matchDelay: 1000,
       resetMatch: 'activity',
-      activityIds: ['com.taobao.tao.welcome.Welcome'],
+      activityIds: [
+        'com.taobao.tao.welcome.Welcome',
+        'com.taobao.themis.container.app.TMSActivity',
+      ],
       rules: [
         {
           key: 0,
