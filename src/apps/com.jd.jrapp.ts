@@ -237,27 +237,42 @@ export default defineGkdApp({
       activityIds: ['.bm.common.web.ui.WebActivity'],
       rules: [
         {
-          preKeys: [20, 30, 35, 40, 50, 70, 90, 120, 200, 210, 220],
-          key: 5,
+          preKeys: [30, 35, 40, 50, 70, 90, 120, 210, 220],
+          key: 0,
           action: 'back',
           actionDelay: 5000,
           anyMatches: [
             '@TextView[clickable=true] < View -n View < WebView < * < [vid="webview"]', //黄金频道页
             'View - @TextView[clickable=true] < View <n View < View < View < WebView < * < [vid="webview"]', //彩票频道
             'TextView - @TextView[clickable=true] < View < View < View < WebView < * < [vid="webview"]', //对口令赢苹果18Pro
-            'TextView - @TextView < View < View < View < View <n View < WebView < * < [vid="webview"]', //浏览基金圈 结交同路人
-            'TextView - @TextView < View <n View < View < View < View <n View < WebView < * < [vid="webview"]', //浏览基金圈 结交同路人
             'TextView - @Button[clickable=true] < View < View < [id="root"] < WebView < * < [vid="webview"]', //现金抽抽乐
             'TextView - @TextView[clickable=true] < View <n View < [id="joyai-root"] < View < WebView < * < [vid="webview"]', //逛测财运智能体
             '[text="03e6058058b35dde"] < @View[clickable=true] < View <n View < View < View < WebView < * < [vid="webview"]', //天天来提额
             '@ImageView[width=height][clickable=true] < ViewGroup < ViewGroup < ViewGroup <n ViewGroup < ViewGroup <n SlideFrameLayout < [id="android:id/content"]', //看社区达人
             'TextView - @TextView[clickable=true] < View < View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < * < [vid="webview"]', //逛家电家居频道
             'TextView - @TextView[clickable=true] < View < View < View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < * < [vid="webview"]', //京东图书|自营二手 低价捡漏
+          ],
+          excludeMatches: [
+            'TextView[text~="浏览完成|正在浏览|浏览页面.*完成任务|浏览.*秒|.*返回.*|京东验证"]',
+            '@Button[clickable=true] < [vid="common_webview_navbar_left"]',
+          ],
+        },
+        {
+          preKeys: [20, 200],
+          key: 1,
+          action: 'back',
+          actionDelay: 5000,
+          anyMatches: [
+            'TextView - @TextView < View <n View < View < View < View <n View < WebView < * < [vid="webview"]', //浏览基金圈 结交同路人
             '@ImageView[width=height] < ViewGroup[clickable=true] < ViewGroup < ViewGroup <n ViewGroup < ViewGroup < ViewGroup <n ViewGroup < ViewGroup < FrameLayout < [vid="fragment_container"]', //逛逛理财频道领黄金豆
           ],
           excludeMatches: [
             'TextView[text~="浏览完成|正在浏览|浏览页面.*完成任务|浏览.*秒|.*返回.*|京东验证"]',
             '@Button[clickable=true] < [vid="common_webview_navbar_left"]',
+          ],
+          activityIds: [
+            '.bm.common.container.ui.BaseContainerActivity',
+            '.bm.mainbox.main.finance.ui.WealthV3SingleChannelActivity',
           ],
         },
       ],
@@ -2468,7 +2483,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [11],
+          preKeys: [11,12],
           key: 12,
           name: '鹅宝AI-<',
           actionDelay: 5000,
@@ -2886,7 +2901,7 @@ export default defineGkdApp({
         {
           preKeys: [20],
           key: 240,
-          actionDelay: 6000,
+          actionDelay: 5000,
           matches: [
             '[id="GameCanvas"] < [id="Cocos3dGameContainer"] < [id="GameDiv"] < View < WebView < * < [vid="webview"]',
           ],
@@ -2894,6 +2909,37 @@ export default defineGkdApp({
             'TextView[text~="浏览完成|正在浏览|浏览页面.*完成任务|浏览.*秒|.*返回.*|京东验证"]',
           ],
           activityIds: ['.bm.common.web.ui.WebActivity'],
+        },
+      ],
+    },
+    //25.12.15-26.12.30 竞猜瓜分京豆
+    //https://show.jd.com/m/0LXdKEpV3ZopyQP5/?pageKey=0LXdKEpV3ZopyQP5
+    {
+      key: 250,
+      name: '竞猜瓜分京豆-立即抽奖',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      activityIds: ['.bm.common.web.ui.WebActivity'],
+      rules: [
+        {
+          key: 0,
+          name: '立即抽奖',
+          actionDelay: 2000,
+          matches: [
+            '[text~="当日剩余 [1-9] 次"] < View < View - @[text="立即抽奖"] <n View <n View <n View <n View <n View < View < WebView < * < [vid="webview"]',
+          ],
+          excludeMatches: [
+            '@TextView[width=height][index=parent.childCount.minus(1)] <n [id="lotteryBox"] < View <n WebView < * < [vid="webview"]',
+          ],
+        },
+        {
+          key: 1,
+          name: '恭喜您获得-×',
+          matches: [
+            '@TextView[width=height][index=parent.childCount.minus(1)] <n [id="lotteryBox"] < View <n WebView < * < [vid="webview"]',
+          ],
         },
       ],
     },
