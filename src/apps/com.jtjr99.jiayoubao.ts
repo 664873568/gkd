@@ -15,7 +15,7 @@ export default defineGkdApp({
       rules: [
         {
           matches: [
-            '@[text="我知道了"][clickable=true] - [text$="积分"] - [text*="签到成功"] <n View < View < WebView < WebView < [vid="frameLayout"]',
+            '@[text="我知道了"][clickable=true] - [text$="积分"] - [text*="签到成功"] <n View < View <n View <n View < View < WebView < WebView < [vid="frameLayout"]',
           ],
           activityIds: ['.base.BrowserFullScreen'],
         },
@@ -38,8 +38,7 @@ export default defineGkdApp({
             '@[text="去完成"][clickable=true] - [text=" 赚3积分"] - [text^="评论3条"] <n View < View < WebView < WebView < [vid="frameLayout"]',
           ],
           excludeMatches: [
-            '@[text="我知道了"][clickable=true] - [text$="积分"] - [text*="签到成功"] <n View < View < WebView < WebView < [vid="frameLayout"]',
-            '@[text="待领取"][clickable=true] - [text=" 赚3积分"] - [text^="评论3条"] <n View < View < WebView < WebView < [vid="frameLayout"]',
+            '@[text="我知道了"][clickable=true] - [text$="积分"] - [text*="签到成功"] <n View < View <n View <n View < View < WebView < WebView < [vid="frameLayout"]',
           ],
         },
         {
