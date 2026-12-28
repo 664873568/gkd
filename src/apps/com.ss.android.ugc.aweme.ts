@@ -127,22 +127,33 @@ export default defineGkdApp({
     //26.07.20-26.08.20 理财-发财金
     {
       key: 20,
-      name: '理财-弹窗广告-×',
+      name: '理财-弹窗广告',
       forcedTime: 60000,
       matchRoot: true,
       matchDelay: 1000,
       resetMatch: 'activity',
+      activityIds: [
+        '.bullet.ui.BulletContainerActivity',
+        'com.tt.miniapphost.placeholder.MiniAppHostStackActivity',
+        'com.bytedance.kmp.open_platform.kmp_miniapp_business_impl.process.container.MiniAppHostStackActivity',
+        'com.bytedance.kmp.open_platform.kmp_miniapp_business_impl.process.container.MiniAppChildProcessMultiInsActivity',
+      ],
       rules: [
         {
+          key: 0,
+          name: '弹窗-×',
           anyMatches: [
             '@ImageView[width=height] - ImageView < ViewGroup - ScrollView < ViewGroup <n FrameLayout < FrameLayout',
             'ViewGroup[index=parent.childCount.minus(1)] - ViewGroup - ViewGroup - @ImageView[width=height] < ViewGroup - ScrollView < ViewGroup <n FrameLayout < FrameLayout',
+            'ImageView[width=height][index=parent.childCount.minus(1)] - ViewGroup < ViewGroup - ScrollView < ViewGroup <n FrameLayout < FrameLayout < ViewFactoryHolder < View < View < View < View < View < View < View < View < ComposeView < [id="android:id/content"]',
           ],
-          activityIds: [
-            '.bullet.ui.BulletContainerActivity',
-            'com.tt.miniapphost.placeholder.MiniAppHostStackActivity',
-            'com.bytedance.kmp.open_platform.kmp_miniapp_business_impl.process.container.MiniAppHostStackActivity',
-            'com.bytedance.kmp.open_platform.kmp_miniapp_business_impl.process.container.MiniAppChildProcessMultiInsActivity',
+        },
+        {
+          key: 1,
+          name: '发财金-签到领-更多 >',
+          actionDelay: 2000,
+          matches: [
+            'ImageView -n @ImageView[width=height] < ViewGroup <n LinearLayout < HorizontalScrollView < ScrollView <n ViewGroup <n LinearLayout < HorizontalScrollView < ScrollView < FrameLayout < FrameLayout < ViewFactoryHolder < View < View < View < View < View < View < View < View < ComposeView < [id="android:id/content"]',
           ],
         },
       ],
@@ -162,12 +173,13 @@ export default defineGkdApp({
           key: 0,
           name: '立即签到',
           position: {
-            left: 'width * 0',
-            top: 'height * 0',
+            left: 'width * 0.5',
+            top: 'height * 0.43',
           },
           actionDelay: 2000,
+          actionMaximum: 1,
           matches: [
-            '@ImageView -n ImageView - ViewGroup < LinearLayout < HorizontalScrollView < ScrollView < FrameLayout < FrameLayout < FrameLayout <n LinearLayout < FrameLayout < [id="android:id/content"]',
+            'ImageView -n ImageView - ViewGroup < @LinearLayout < HorizontalScrollView < ScrollView < FrameLayout < FrameLayout < FrameLayout <n LinearLayout < FrameLayout < [id="android:id/content"]',
           ],
           excludeMatches: [
             'ViewGroup <n @ViewGroup < ViewGroup <n ViewGroup <n FrameLayout < FrameLayout < FrameLayout <n LinearLayout < FrameLayout < [id="android:id/content"]',
@@ -224,7 +236,7 @@ export default defineGkdApp({
           key: 2,
           name: '浏览投资日历20秒',
           matches: [
-            'ImageView < FrameLayout - [id*="cj_plugin"] < FrameLayout < FrameLayout - * @[desc="返回按钮"] <n View < View < [id="app"]',
+            'ImageView < FrameLayout - [id*="cj_plugin"] < FrameLayout < FrameLayout - * @[desc="返回按钮"] <n View < View < View',
           ],
           activityIds: ['.bullet.ui.BulletContainerActivity'],
         },
@@ -232,7 +244,7 @@ export default defineGkdApp({
           key: 3,
           name: '浏览投资日历-一键添加自选-×',
           matches: [
-            '[text="一键添加自选"] <n View -n @[desc="关闭"][clickable=true] < View <n View -n [id="app"]',
+            '[text="一键添加自选"] <n View -n @[desc="关闭"][clickable=true] < View <n View -n View',
           ],
           activityIds: ['.bullet.ui.BulletContainerActivity'],
         },
@@ -240,7 +252,7 @@ export default defineGkdApp({
           key: 4,
           name: '浏览抖音保险15秒',
           matches: [
-            'ImageView < FrameLayout - [id*="cj_plugin"] < FrameLayout < FrameLayout - * @[desc="关闭页面"][clickable=true] <n View <n View < View < [id="root"] < WebView < WebView < FrameLayout < FrameLayout <n LinearLayout < FrameLayout < [id="android:id/content"]',
+            'ImageView < FrameLayout - [id*="cj_plugin"] < FrameLayout < FrameLayout - * @[desc="关闭页面"][clickable=true] <n View <n View < View < View < WebView < WebView < FrameLayout < FrameLayout <n LinearLayout < FrameLayout < [id="android:id/content"]',
           ],
           activityIds: [
             'com.bytedance.android.anniex.container.AnnieXHostActivity',
@@ -329,7 +341,8 @@ export default defineGkdApp({
         {
           key: 2,
           name: '弹窗-×',
-          matches: [
+          anyMatches: [
+            '@[desc="关闭"] <n AlertDialog < WebView < WebView < FrameLayout < FrameLayout < FrameLayout < FrameLayout < FrameLayout < LinearLayout < LinearLayout < FrameLayout < [id="android:id/content"]',
             '@[desc="关闭"] <n AlertDialog < View <n View <n View < WebView < WebView < FrameLayout < FrameLayout < FrameLayout < FrameLayout < FrameLayout < LinearLayout < LinearLayout < FrameLayout < [id="android:id/content"]',
           ],
           excludeMatches: [
@@ -356,6 +369,7 @@ export default defineGkdApp({
             '@[text="去完成"] <n View <n ListView <n View <n View <n View < View < View < View < WebView < WebView < FrameLayout < FrameLayout < FrameLayout < FrameLayout < FrameLayout < LinearLayout < LinearLayout < FrameLayout < [id="android:id/content"]',
           ],
           excludeMatches: [
+            '@[desc="关闭"] <n AlertDialog < WebView < WebView < FrameLayout < FrameLayout < FrameLayout < FrameLayout < FrameLayout < LinearLayout < LinearLayout < FrameLayout < [id="android:id/content"]',
             '@[desc="关闭"] <n AlertDialog < View <n View <n View < WebView < WebView < FrameLayout < FrameLayout < FrameLayout < FrameLayout < FrameLayout < LinearLayout < LinearLayout < FrameLayout < [id="android:id/content"]',
             '@[text="去领奖"][clickable=true] <n View < View < View <n View < View < View < WebView < WebView < FrameLayout < FrameLayout < FrameLayout < FrameLayout < FrameLayout < LinearLayout < LinearLayout < FrameLayout < [id="android:id/content"]',
             '@[desc="关闭弹窗"] <n View < View <n View < View < View < View < WebView < WebView < FrameLayout < FrameLayout < FrameLayout < FrameLayout < FrameLayout < LinearLayout < LinearLayout < FrameLayout < [id="android:id/content"]',
@@ -380,62 +394,6 @@ export default defineGkdApp({
     {
       scopeKeys: [31],
       key: 32,
-      name: '福利中心-去完成-搜索「抖音保险」',
-      forcedTime: 60000,
-      matchRoot: true,
-      matchDelay: 1000,
-      resetMatch: 'activity',
-      activityIds: ['.search.activity.SearchResultActivity'],
-      rules: [
-        {
-          preKeys: [0, 31],
-          key: 0,
-          swipeArg: {
-            start: {
-              x: 'screenWidth*0.5',
-              y: 'screenHeight*0.75',
-            },
-            end: {
-              x: 'screenWidth*0.5',
-              y: 'screenHeight*0.25',
-            },
-            duration: 1000,
-          },
-          actionCd: 1000,
-          actionDelay: 2000,
-          matches: [
-            'ViewGroup - ScrollView - ScrollView - ViewGroup < FrameLayout - FrameLayout[width=height] < FrameLayout < LinearLayout < LinearLayout < @RecyclerView',
-          ],
-        },
-        {
-          preKeys: [0, 31],
-          key: 1,
-          actionDelay: 1000,
-          matches: [
-            'ViewGroup - ViewGroup - @ViewGroup - ViewGroup - [desc="12期免息按钮"] < FrameLayout - FrameLayout[width=height] < FrameLayout < LinearLayout < LinearLayout <n RecyclerView',
-          ],
-        },
-        {
-          preKeys: [1],
-          key: 2,
-          actionDelay: 1000,
-          anyMatches: [
-            '@[desc="关闭页面"][clickable=true] <n View <n View < View < WebView < WebView < FrameLayout < FrameLayout <n LinearLayout < [id="android:id/content"]',
-          ],
-        },
-        {
-          preKeys: [2, 3],
-          key: 3,
-          action: 'back',
-          matches: [
-            '@[desc="返回"][clickable=true] < FrameLayout <n RelativeLayout <n RelativeLayout < LinearLayout <n FrameLayout < FrameLayout <n FrameLayout < [id="android:id/content"]',
-          ],
-        },
-      ],
-    },
-    {
-      scopeKeys: [31],
-      key: 33,
       name: '福利中心-去完成-从钱包进入(保险页面|「看病报销」)',
       forcedTime: 60000,
       matchRoot: true,
@@ -456,7 +414,7 @@ export default defineGkdApp({
     },
     {
       scopeKeys: [31],
-      key: 34,
+      key: 33,
       name: '福利中心-去完成-体验抽奖',
       forcedTime: 60000,
       matchRoot: true,
@@ -477,7 +435,7 @@ export default defineGkdApp({
     },
     {
       scopeKeys: [31],
-      key: 35,
+      key: 34,
       name: '福利中心-去完成-浏览(看病保频道|保险产品)',
       forcedTime: 60000,
       matchRoot: true,
@@ -490,7 +448,7 @@ export default defineGkdApp({
         {
           preKeys: [31],
           key: 0,
-          action: 'back',
+          action: 'clickCenter',
           actionDelay: 1000,
           anyMatches: [
             '@[desc="关闭页面"][clickable=true] <n View <n View < View - [getChild(0).text="恭喜完成任务"] < View < WebView < WebView < FrameLayout < FrameLayout <n LinearLayout < FrameLayout < [id="android:id/content"]',
@@ -501,7 +459,7 @@ export default defineGkdApp({
     },
     {
       scopeKeys: [31],
-      key: 36,
+      key: 35,
       name: '福利中心-去完成-搜索(看病保进入频道|「抖音保险」)',
       forcedTime: 60000,
       matchRoot: true,
@@ -510,7 +468,14 @@ export default defineGkdApp({
       activityIds: ['.search.activity.SearchResultActivity'],
       rules: [
         {
-          preKeys: [0, 31],
+          preKeys: [31],
+          key: 0,
+          anyMatches: [
+            '@[desc="关闭页面"][clickable=true] <n View <n View < View < WebView < WebView < FrameLayout < FrameLayout <n LinearLayout < [id="android:id/content"]',
+          ],
+        },
+        {
+          preKeys: [0,1, 31],
           key: 0,
           action: 'back',
           actionDelay: 5000,
@@ -519,8 +484,8 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0, 1],
-          key: 1,
+          preKeys: [1, 2],
+          key: 2,
           action: 'back',
           matches: [
             '@[desc="返回"][clickable=true] < FrameLayout <n RelativeLayout <n RelativeLayout < LinearLayout <n FrameLayout < FrameLayout <n FrameLayout < [id="android:id/content"]',
@@ -529,7 +494,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 37,
+      key: 36,
       name: '福利中心-查看账单',
       forcedTime: 60000,
       matchRoot: true,
@@ -538,7 +503,7 @@ export default defineGkdApp({
       activityIds: ['.cjpay.hostimpl.container.CJLiveDummyActivity'],
       rules: [
         {
-          preKeys: [31],
+          preKeys: [1,31],
           key: 0,
           name: '弹窗-×',
           matches: [
@@ -557,7 +522,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 38,
+      key: 37,
       name: '福利中心-看电费账单',
       forcedTime: 60000,
       matchRoot: true,
@@ -568,11 +533,12 @@ export default defineGkdApp({
       ],
       rules: [
         {
-          preKeys: [31],
+          preKeys: [1,31],
           key: 0,
           name: '弹窗-×',
           anyMatches: [
             '@[desc="关闭"][clickable=true] <n View < View < View < WebView < WebView < FrameLayout < FrameLayout < FrameLayout < LinearLayout < FrameLayout < [id="android:id/content"]',
+            '@[desc="关闭"][clickable=true] <n View <n View < WebView < WebView < FrameLayout < FrameLayout <n LinearLayout <n FrameLayout < RelativeLayout < FrameLayout <n ViewGroup < FrameLayout < [id="android:id/content"]',
           ],
         },
         {
@@ -587,7 +553,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 39,
+      key: 38,
       name: '福利中心-逛理财福利',
       forcedTime: 60000,
       matchRoot: true,
@@ -621,27 +587,50 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 40,
+      key: 39,
       name: '福利中心-逛充值中心',
       forcedTime: 60000,
       matchRoot: true,
       matchDelay: 1000,
       resetMatch: 'activity',
-      activityIds: ['.main.MainActivity'],
+      activityIds: [
+        '.main.MainActivity',
+        '.live.LiveDummyActivity',
+      ],
       rules: [
         {
           preKeys: [31],
           key: 0,
           action: 'back',
-          actionDelay: 5000,
           matches: [
-            '@ImageView <n ViewGroup < ViewGroup < ViewGroup < ViewGroup <n FrameLayout < FrameLayout < FrameLayout < LinearLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
+            '@ViewGroup[index=parent.childCount.minus(1)] < ViewGroup < ViewGroup < ViewGroup <n FrameLayout < FrameLayout < FrameLayout < LinearLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
+          ],
+        },
+        {
+          preKeys: [0],
+          key: 1,
+          matches: [
+            '@[text="我"] < RelativeLayout < RelativeLayout < RelativeLayout <n FrameLayout < FrameLayout <n [vid="root_view"]',
+          ],
+        },
+        {
+          preKeys: [1],
+          key: 2,
+          matches: [
+            '@[desc="我的钱包"][clickable=true] <n View < View < ComposeView < HorizontalScrollView < ViewGroup <n LinearLayout <n ViewGroup < [vid="scroll_layout"]',
+          ],
+        },
+        {
+          preKeys: [2],
+          key: 3,
+          matches: [
+            '@[desc="保险  按钮"] <n ViewGroup < ViewGroup <n LinearLayout < HorizontalScrollView < ScrollView <n ViewGroup <n FrameLayout < FrameLayout < FrameLayout < LinearLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
           ],
         },
       ],
     },
     {
-      key: 41,
+      key: 40,
       name: '福利中心-去懂车帝',
       forcedTime: 60000,
       matchRoot: true,
@@ -947,6 +936,24 @@ export default defineGkdApp({
           name: '提前缴燃气费-点击收下-×',
           matches: [
             '@[desc="close"][width=height] <n View < View < AlertDialog < View < WebView < WebView < FrameLayout < FrameLayout <n LinearLayout <n FrameLayout < RelativeLayout < FrameLayout <n ViewGroup < FrameLayout < [id="android:id/content"]',
+          ],
+        },
+      ],
+    },
+    {
+      key: 99,
+      name: '抖音支付-半屏弹窗',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      activityIds: ['.cjpay.DyPayRooterActivity'],
+      rules: [
+        {
+          key: 0,
+          name: '推荐开通小额免密支付-×',
+          matches: [
+            '@ImageView[width=height][index=parent.childCount.minus(1)] < ViewGroup +n [desc="同意协议并安全开通"] <n ViewGroup < ViewGroup <n LinearLayout < HorizontalScrollView < ScrollView < FrameLayout < FrameLayout < FrameLayout < [id="android:id/content"]',
           ],
         },
       ],
