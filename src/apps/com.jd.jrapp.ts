@@ -2941,6 +2941,18 @@ export default defineGkdApp({
             '@TextView[width=height][index=parent.childCount.minus(1)] <n [id="lotteryBox"] < View <n WebView < * < [vid="webview"]',
           ],
         },
+        {
+          key: 2,
+          action: 'back',
+          actionDelay: 5000,
+          matches: [
+            '@Button[clickable=true] < [vid="common_webview_navbar_left"] + 竞猜瓜分京豆',
+          ],
+          excludeMatches: [
+            '[text~="当日剩余 [1-9] 次"] < View < View - @[text="立即抽奖"] <n View <n View <n View <n View <n View < View < WebView < * < [vid="webview"]',
+            '@TextView[width=height][index=parent.childCount.minus(1)] <n [id="lotteryBox"] < View <n WebView < * < [vid="webview"]',
+          ],
+        },
       ],
     },
     //功能应用类
