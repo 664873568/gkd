@@ -76,6 +76,7 @@ export default defineGkdApp({
           activityIds: [
             'com.yxcorp.gifshow.HomeActivity',
             'com.yxcorp.gifshow.webview.KwaiYodaWebViewActivity',
+            'com.yxcorp.gifshow.minigame.sogame.home.SoGameNewListActivity',
           ],
         },
       ],
