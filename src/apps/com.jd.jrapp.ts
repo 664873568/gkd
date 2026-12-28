@@ -2946,7 +2946,7 @@ export default defineGkdApp({
           action: 'back',
           actionDelay: 5000,
           matches: [
-            '@Button[clickable=true] < [vid="common_webview_navbar_left"] + 竞猜瓜分京豆',
+            '@Button[clickable=true] < [vid="common_webview_navbar_left"] + [text="竞猜瓜分京豆"]',
           ],
           excludeMatches: [
             '[text~="当日剩余 [1-9] 次"] < View < View - @[text="立即抽奖"] <n View <n View <n View <n View <n View < View < WebView < * < [vid="webview"]',
