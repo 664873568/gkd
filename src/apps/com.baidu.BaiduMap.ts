@@ -873,13 +873,6 @@ export default defineGkdApp({
         },
         {
           key: 5,
-          name: '弹窗-×-恭喜获得金币奖励 已膨胀*金币',
-          matches: [
-            '@TextView - [getChild(0).text~=".*领[0-9]{1,2}金币"] <n View < View < AlertDialog <n View <n WebView < WebView < [vid="frameLayout1"]',
-          ],
-        },
-        {
-          key: 6,
           name: '弹窗-×-恭喜获得宝箱奖励-开心收下',
           matches: [
             '@TextView[index=parent.childCount.minus(1)] -n [getChild(0).text="恭喜获得宝箱奖励"] < View < View < AlertDialog <n View <n WebView < WebView < [vid="frameLayout1"]',
