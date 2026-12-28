@@ -73,10 +73,8 @@ export default defineGkdApp({
       rules: [
         {
           actionDelay: 2000,
-          anyMatches: [
-            '[desc="发送"] <n @View[clickable=true] <n View < View <n View < View < View < View < View < View < View < ComposeView < [id="android:id/content"]',
-            '[desc="发送"] <n @View[clickable=true] <n View < View < View <n View < View < View < View < View < View < View < ComposeView < [id="android:id/content"]',
-            '[desc="发送"] <n @View[clickable=true] <n View < View < View <n View <n View < View < View < View < View < View < View < ComposeView < [id="android:id/content"]',
+          matches: [
+            '[desc="发送"] <n @View[clickable=true] -n ViewFactoryHolder > LinearLayout > [vid="inputEditorText"]',
           ],
         },
       ],
@@ -189,8 +187,7 @@ export default defineGkdApp({
             '[desc="领积分"] < @View[clickable=true] < View <n View < View <n View < View < View < View < View < View < ComposeView < [id="android:id/content"]',
           ],
           excludeMatches: [
-            '[desc="发送"] < @View[clickable=true] <n View < View <n View < View < View < View < View < View < View < ComposeView < [id="android:id/content"]',
-            '[desc="发送"] < @View[clickable=true] <n View < View < View <n View < View < View < View < View < View < View < ComposeView < [id="android:id/content"]',
+            '[desc="发送"] <n @View[clickable=true] -n ViewFactoryHolder > LinearLayout > [vid="inputEditorText"]',
           ],
           activityIds: ['.MainActivity'],
         },
