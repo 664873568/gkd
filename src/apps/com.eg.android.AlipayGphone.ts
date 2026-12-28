@@ -2264,6 +2264,23 @@ export default defineGkdApp({
             '@[text="领取" || desc="领取"][clickable=true] <n View <n View <n View <n View < View < View <n View < WebView < WebView <n FrameLayout <n [id="com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container"]',
           ],
         },
+        {
+          key: 12,
+          name: '玩游戏 领奖励-领取',
+          matches: [
+            '@[text="领取"][clickable=true] <n View <n View < View <n View < View < View < View < View < View < View < View < View <n View < WebView < WebView <n FrameLayout <n [id="com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container"]',
+          ],
+        },
+        {
+          key: 13,
+          name: '玩游戏 领奖励-×',
+          matches: [
+            '@TextView[index=parent.childCount.minus(1)] -n [text="活动剩余时间"] <n View < View < View < View < View < View < View < View < View <n View < WebView < WebView <n FrameLayout <n [id="com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container"]',
+          ],
+          excludeMatches: [
+            '@[text="领取"][clickable=true] <n View <n View < View <n View < View < View < View < View < View < View < View < View <n View < WebView < WebView <n FrameLayout <n [id="com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container"]',
+          ],
+        },
       ],
     },
     {
