@@ -744,7 +744,7 @@ export default defineGkdApp({
           key: 12,
           name: '去支付宝小程序领现金|体验一刻相册',
           matches: [
-            '[text~="飞猪|福利来袭X-永久无限空间限时抢"][vid="middle_title_text"] -n @[vid="left_button"][clickable=true] < [vid="title_bar_root_view"]',
+            '[text~="飞猪|福利来袭X-永久无限空间限时抢|支付宝"][vid="middle_title_text"] -n @[vid="left_button"][clickable=true] < [vid="title_bar_root_view"]',
           ],
         },
         {
@@ -917,7 +917,7 @@ export default defineGkdApp({
       ],
     },
     {
-      scopeKeys: [30, 403, 500],
+      scopeKeys: [30, 403,404, 500],
       key: 32,
       name: '最新AI功能-云一朵文件智能整理',
       forcedTime: 60000,
@@ -927,8 +927,9 @@ export default defineGkdApp({
       activityIds: ['.ui.MainActivity', '.aigc.ui.activity.AigcChatActivity'],
       rules: [
         {
-          preKeys: [30, 403, 500],
+          preKeys: [30, 403,404, 500],
           key: 0,
+          name: '点击勾选文件-提示',
           action: 'clickCenter',
           actionDelay: 3000,
           matches: [
@@ -938,24 +939,29 @@ export default defineGkdApp({
         {
           preKeys: [0],
           key: 1,
+          name: '点击智能整理-提示',
           action: 'clickCenter',
           matches: [
-            '@[vid="view_anchor"] - [vid="iv_close"] -n [text="点击智能整理"][vid="tv_tip"] < ViewGroup < FrameLayout - [vid="fl_main_container"] < [id="android:id/content"]',
+            '@[vid="view_anchor"] - [vid="iv_close"] -n [text=""][vid="tv_tip"] < ViewGroup < FrameLayout - [vid="fl_main_container"] < [id="android:id/content"]',
           ],
         },
         {
-          preKeys: [30, 403, 500],
+          preKeys: [30, 403,404, 500],
           key: 2,
+          name: '点击勾选文件',
           action: 'clickCenter',
           matches: [
             '@[name*="Image"][clickable=true] < LinearLayout < [vid="item_right"] -n [text="Z 侏罗纪：重生"] <n RelativeLayout < RelativeLayout <n RecyclerView < FrameLayout <n [vid="root"] < FrameLayout < FrameLayout <n ViewGroup < ViewGroup < [vid="content"] <n [vid="root"] < FrameLayout < LinearLayout < FrameLayout <n [vid="content_view"]',
+          ],
+          excludeMatches: [
+            '@[vid="view_anchor"] -n [text="点击勾选文件"][vid="tv_tip"] - [vid="iv_close"] < ViewGroup < FrameLayout - [vid="fl_main_container"] < [id="android:id/content"]',
           ],
         },
         {
           preKeys: [2],
           key: 3,
+          name: '点击智能整理',
           action: 'clickCenter',
-          actionDelay: 3000,
           matches: [
             '[text="智能整理"] <n @RelativeLayout[clickable=true] <n GridView <n FrameLayout < LinearLayout < LinearLayout < FrameLayout <n [vid="root"] < FrameLayout < FrameLayout <n ViewGroup < ViewGroup < [vid="content"] <n [vid="root"] < FrameLayout < LinearLayout < FrameLayout <n [vid="content_view"]',
           ],
@@ -963,6 +969,7 @@ export default defineGkdApp({
         {
           preKeys: [1, 3],
           key: 4,
+          name: '任务完成',
           matches: [
             '[text="任务完成"][vid="tv_title"] <n [vid="layout_content"] <n @[vid="layout_drag"][clickable=true]',
           ],
@@ -999,6 +1006,7 @@ export default defineGkdApp({
         {
           preKeys: [1],
           key: 2,
+          name: '任务完成',
           matches: [
             '[text="任务完成"][vid="tv_title"] <n [vid="layout_content"] <n @[vid="layout_drag"][clickable=true]',
           ],
