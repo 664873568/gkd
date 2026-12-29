@@ -6,7 +6,7 @@ export default defineGkdApp({
   groups: [
     //功能应用类
     {
-      key: 41,
+      key: 40,
       name: '开启推送通知-暂不',
       forcedTime: 600000,
       matchRoot: true,
@@ -18,12 +18,15 @@ export default defineGkdApp({
           matches: [
             '@[text="暂不"][vid="tvLeft"][clickable=true] < LinearLayout -n [text="开启推送通知"][vid="tvMainTitle"] < LinearLayout - [vid="iv_close"]',
           ],
-          activityIds: ['.recharge.activity.RechargeResultActivity'],
+          activityIds: [
+            '.activity.MainActivity',
+            '.recharge.activity.RechargeResultActivity',
+          ],
         },
       ],
     },
     {
-      key: 40,
+      key: 41,
       name: '软件升级-取消升级',
       forcedTime: 600000,
       matchRoot: true,
@@ -51,9 +54,12 @@ export default defineGkdApp({
       rules: [
         {
           matches: [
-            '@[text^="跳过"][vid="btSkip"][clickable=true] <n RelativeLayout < [id="android:id/content"]',
+            '@[text^="跳过"][clickable=true] <n RelativeLayout < [id="android:id/content"]',
           ],
-          activityIds: ['.activity.SplashActivity'],
+          activityIds: [
+            '.activity.SplashActivity',
+            '.activity.UserGuideActivity',
+          ],
         },
       ],
     },
