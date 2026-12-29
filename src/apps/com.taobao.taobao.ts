@@ -14,58 +14,81 @@ export default defineGkdApp({
       matchRoot: true,
       matchDelay: 1000,
       resetMatch: 'activity',
-      activityIds: ['com.taobao.themis.container.app.TMSActivity'],
+      activityIds: [
+        'com.taobao.themis.container.app.TMSActivity',
+        'com.taobao.android.tbabilitykit.pop.StdPopContainerActivity',
+      ],
       rules: [
         {
           key: 0,
+          name: '去签到',
+          actionDelay: 2000,
+          anyMatches: [
+            '@[text="去签到"] <n View <n View <n View <n View <n View < WebView < * <n WebView < FrameLayout < FrameLayout < [id="android:id/content"]',
+            '@[text="去签到"] <n View <n View <n View <n View <n View < WebView < * <n WebView < RelativeLayout < FrameLayout < ViewPager < RelativeLayout < [vid="tms_tab_content_view"]',
+          ],
+          activityIds: ['com.taobao.tao.TBMainActivity'],
+        },
+        {
+          key: 1,
           name: '领任务',
           actionDelay: 2000,
-          matches: [
+          anyMatches: [
+            '@[text="领任务"] - [text~="分享.*"] <n View[clickable=true] <n View <n View <n View < View <n View < WebView < * <n WebView < FrameLayout < FrameLayout < [id="android:id/content"]',
             '@[text="领任务"] - [text~="分享.*"] <n View[clickable=true] <n View <n View <n View < View <n View < WebView < * <n WebView < RelativeLayout < RelativeLayout < ViewGroup <n [id="android:id/content"]',
           ],
           excludeMatches: [
+            '@[text="领奖励"] <n View[clickable=true] <n View <n View <n View < View <n View < WebView < * <n WebView < FrameLayout < FrameLayout < [id="android:id/content"]',
             '@[text="领奖励"] <n View[clickable=true] <n View <n View <n View < View <n View < WebView < * <n WebView < RelativeLayout < RelativeLayout < ViewGroup <n [id="android:id/content"]',
           ],
         },
         {
-          preKeys: [0],
-          key: 1,
+          preKeys: [1],
+          key: 2,
           name: '任务已完成 快去领奖励',
+          action: 'back',
           matches: [
             '[text="快去领奖励"] -n [text="任务已完成"] <n @[desc="任务已完成 快去领奖励"][clickable=true] <n View <n View < WebView < * <n WebView < RelativeLayout < RelativeLayout < ViewGroup <n [id="android:id/content"]',
           ],
         },
         {
-          key: 2,
+          key: 3,
           name: '领奖励',
-          matches: [
+          anyMatches: [
+            '@[text="领奖励"] <n View[clickable=true] <n View <n View <n View < View <n View < WebView < * <n WebView < FrameLayout < FrameLayout < [id="android:id/content"]',
             '@[text="领奖励"] <n View[clickable=true] <n View <n View <n View < View <n View < WebView < * <n WebView < RelativeLayout < RelativeLayout < ViewGroup <n [id="android:id/content"]',
           ],
         },
         {
-          key: 3,
+          key: 4,
           name: '赚好运金 兑好礼-×',
-          matches: [
+          anyMatches: [
+            '@Image[width=height][clickable=true] - [text="赚好运金 兑好礼"] < View < View <n View < View <n View < WebView < * <n WebView < FrameLayout < FrameLayout < [id="android:id/content"]',
             '@Image[width=height][clickable=true] - [text="赚好运金 兑好礼"] < View < View <n View < View <n View < WebView < * <n WebView < RelativeLayout < RelativeLayout < ViewGroup <n [id="android:id/content"]',
           ],
           excludeMatches: [
+            '@[text~="领任务|领奖励"] - [text~="分享.*"] <n View[clickable=true] <n View <n View <n View < View <n View < WebView < * <n WebView < FrameLayout < FrameLayout < [id="android:id/content"]',
             '@[text~="领任务|领奖励"] - [text~="分享.*"] <n View[clickable=true] <n View <n View <n View < View <n View < WebView < * <n WebView < RelativeLayout < RelativeLayout < ViewGroup <n [id="android:id/content"]',
           ],
         },
         {
-          key: 4,
+          key: 5,
           name: '去补签',
-          matches: [
+          actionMaximum: 1,
+          anyMatches: [
+            '@Image <n View[clickable=true] - [text="赚好运金"] <n View <n View <n View <n View < View < WebView < * <n WebView < FrameLayout < FrameLayout < [id="android:id/content"]',
             '@Image <n View[clickable=true] - [text="赚好运金"] <n View <n View <n View <n View <n View < WebView < * <n WebView < RelativeLayout < RelativeLayout < ViewGroup <n [id="android:id/content"]',
           ],
           excludeMatches: [
+            '@[text="立即补签"][clickable=true] <n View <n View <n View <n View < View <n View <n View <n View < WebView < * <n WebView < FrameLayout < FrameLayout < [id="android:id/content"]',
             '@[text="立即补签"][clickable=true] <n View <n View <n View <n View < View <n View <n View <n View < WebView < * <n WebView < RelativeLayout < RelativeLayout < ViewGroup <n [id="android:id/content"]',
           ],
         },
         {
-          key: 5,
+          key: 6,
           name: '立即补签',
-          matches: [
+          anyMatches: [
+            '@[text="立即补签"][clickable=true] <n View <n View <n View <n View < View <n View <n View <n View < WebView < * <n WebView < FrameLayout < FrameLayout < [id="android:id/content"]',
             '@[text="立即补签"][clickable=true] <n View <n View <n View <n View < View <n View <n View <n View < WebView < * <n WebView < RelativeLayout < RelativeLayout < ViewGroup <n [id="android:id/content"]',
           ],
         },
@@ -422,6 +445,8 @@ export default defineGkdApp({
           fastQuery: true,
           matches: [
             '@[desc="关闭按钮"][clickable=true] - [vid="poplayer_native_state_id"] < FrameLayout < [vid="poplayer_inner_view"]',
+            '@Image[clickable=true] < View <n View < View <n [id="mayfly-modal-wrapper"] <n View <n View < WebView < * <n WebView < RelativeLayout < [vid="tms_tab_content_view"]',
+            '@Image[clickable=true] < View <n View < View <n [id="mayfly-modal-wrapper"] <n View < View <n View < WebView < * <n WebView < RelativeLayout < FrameLayout < ViewPager < RelativeLayout < [vid="tms_tab_content_view"]',
           ],
           activityIds: [
             'com.taobao.tao.welcome.Welcome',
