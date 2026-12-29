@@ -475,7 +475,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0,1, 31],
+          preKeys: [0, 1, 31],
           key: 1,
           action: 'back',
           actionDelay: 5000,
@@ -503,7 +503,7 @@ export default defineGkdApp({
       activityIds: ['.cjpay.hostimpl.container.CJLiveDummyActivity'],
       rules: [
         {
-          preKeys: [1,31],
+          preKeys: [1, 31],
           key: 0,
           name: '弹窗-×',
           matches: [
@@ -533,7 +533,7 @@ export default defineGkdApp({
       ],
       rules: [
         {
-          preKeys: [1,31],
+          preKeys: [1, 31],
           key: 0,
           name: '弹窗-×',
           anyMatches: [
@@ -593,10 +593,7 @@ export default defineGkdApp({
       matchRoot: true,
       matchDelay: 1000,
       resetMatch: 'activity',
-      activityIds: [
-        '.main.MainActivity',
-        '.live.LiveDummyActivity',
-      ],
+      activityIds: ['.main.MainActivity', '.live.LiveDummyActivity'],
       rules: [
         {
           preKeys: [31],
