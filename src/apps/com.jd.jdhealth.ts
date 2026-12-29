@@ -22,6 +22,7 @@ export default defineGkdApp({
           actionDelay: 6000,
           anyMatches: [
             '@ImageView[id$="ivBack"][width=height][clickable=true] < ViewGroup <n ViewGroup <n ViewGroup < FrameLayout <n ViewGroup < [id="android:id/content"]',
+            '@[text="返回"][clickable=true] < View < View < View < WebView < WebView < FrameLayout < FrameLayout < LinearLayout <n ViewGroup < FrameLayout <n ViewGroup < [id="android:id/content"]',
             '@TextView[width=height][clickable=true] < NavigationView < View < View < View < View < View < View < WebView < WebView < FrameLayout < FrameLayout < LinearLayout <n ViewGroup < FrameLayout <n ViewGroup < [id="android:id/content"]',
             '@TextView[width=height][clickable=true] < View < View < View < View < View < View <n View < View < View <n WebView < WebView < FrameLayout < FrameLayout < LinearLayout <n ViewGroup < FrameLayout <n ViewGroup < [id="android:id/content"]',
           ],
@@ -126,6 +127,17 @@ export default defineGkdApp({
           name: '去浏览',
           actionDelay: 2000,
           matches: [
+            '@[text="去浏览"][clickable=true] <n View <n View <n View <n View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < WebView < FrameLayout < FrameLayout < LinearLayout <n ViewGroup < FrameLayout <n ViewGroup < [id="android:id/content"]',
+          ],
+        },
+        {
+          key: 11,
+          name: '去抽奖',
+          actionDelay: 2000,
+          matches: [
+            '@[text="去抽奖"][clickable=true] <n View <n View < View < View <n View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < WebView < FrameLayout < FrameLayout < LinearLayout <n ViewGroup < FrameLayout <n ViewGroup < [id="android:id/content"]',
+          ],
+          excludeMatches: [
             '@[text="去浏览"][clickable=true] <n View <n View <n View <n View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < WebView < FrameLayout < FrameLayout < LinearLayout <n ViewGroup < FrameLayout <n ViewGroup < [id="android:id/content"]',
           ],
         },
