@@ -2398,7 +2398,7 @@ export default defineGkdApp({
     },
     {
       key: 294,
-      name: '广告-滑动浏览得抽奖机会',
+      name: '广告-点击或滑动浏览得肥料',
       forcedTime: 60000,
       matchRoot: true,
       matchDelay: 1000,
@@ -2407,7 +2407,7 @@ export default defineGkdApp({
       rules: [
         {
           key: 0,
-          name: '滑动浏览得抽奖机会',
+          name: '点击或滑动浏览得肥料',
           swipeArg: {
             start: {
               x: 'screenWidth*0.5',
