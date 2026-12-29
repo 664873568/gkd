@@ -917,7 +917,7 @@ export default defineGkdApp({
       ],
     },
     {
-      scopeKeys: [30, 403,404, 500],
+      scopeKeys: [30, 403, 404, 500],
       key: 32,
       name: '最新AI功能-云一朵文件智能整理',
       forcedTime: 60000,
@@ -927,7 +927,7 @@ export default defineGkdApp({
       activityIds: ['.ui.MainActivity', '.aigc.ui.activity.AigcChatActivity'],
       rules: [
         {
-          preKeys: [30, 403,404, 500],
+          preKeys: [30, 403, 404, 500],
           key: 0,
           name: '点击勾选文件-提示',
           action: 'clickCenter',
@@ -946,7 +946,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [30, 403,404, 500],
+          preKeys: [30, 403, 404, 500],
           key: 2,
           name: '点击勾选文件',
           action: 'clickCenter',
