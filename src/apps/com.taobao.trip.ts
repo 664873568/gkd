@@ -1777,7 +1777,7 @@ export default defineGkdApp({
         {
           anyMatches: [
             '@[id$="ms_skipView"] < [id$="ms_skipView_container"]',
-            '@[vid="splash_biz_skip_ad"] >n [text="跳过广告"][vid="splash_skip_hint_tv"]',
+            '@[text="跳过广告"][vid="splash_skip_hint_tv"] <n LinearLayout < [vid="splash_biz_skip_ad"][clickable=true]',
           ],
           activityIds: [
             '.splash.ui.ImageSplashActivity',
@@ -1789,17 +1789,21 @@ export default defineGkdApp({
     },
     {
       key: 501,
-      name: '首页广告-×',
+      name: '弹窗广告-×',
       forcedTime: 60000,
       matchRoot: true,
-      matchTime: 20000,
-      resetMatch: 'app',
+      resetMatch: 'activity',
       rules: [
         {
           matches: [
-            '@[text^="O1CN01TD5wn71Ptmtb9GAxE_"] <<n [vid="poplayer_penetrate_view_id"]',
+            '@[vid="tv_btn_cancle"][clickable=true] <n LinearLayout < [vid="fragment_container"]',
+            '@[name*="Image"][width=height][clickable=true] <n View < View < View <n WebView < WebView < WebView < [vid="poplayer_penetrate_view_id"]',
           ],
-          activityIds: ['.home.HomeActivity', '.splash.ui.ImageSplashActivity'],
+          activityIds: [
+            '.home.HomeActivity',
+            '.splash.ui.ImageSplashActivity',
+            '.share.ui.ShowPasswordActivity',
+          ],
         },
       ],
     },
@@ -1812,7 +1816,7 @@ export default defineGkdApp({
       rules: [
         {
           matches: [
-            'RecyclerView > FrameLayout > LinearLayout > LinearLayout > @FrameLayout[clickable=true] > [text="能量红包"]',
+            '[text="能量红包"] <n @FrameLayout[clickable=true] <n LinearLayout <n LinearLayout <n FrameLayout < RecyclerView < ViewPager < FrameLayout <n RecyclerView < RecyclerView < FrameLayout < FrameLayout < RecyclerView < ViewPager <n ViewGroup <n FrameLayout <n FrameLayout < RecyclerView < [vid="fliggy_container"]',
           ],
           activityIds: ['.home.HomeActivity'],
         },
