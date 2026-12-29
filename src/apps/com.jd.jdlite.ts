@@ -91,6 +91,7 @@ export default defineGkdApp({
             '[name~=".*Button|TextView"] - @[name*="Image"] < View <n View <n [id^="bab_aid"] < WebView < *',
             '@Button[text~=".*京豆"] < View <n View < View <n View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
             '@TextView[index=parent.childCount.minus(1)] < View < View < View < View < View < View < View <n View < View < View <n [id^="bab_aid"] < WebView < *',
+            '@[desc="关闭弹窗"] <n View < View <n [id^="bab_aid"] < WebView < *',
             '@[text="关闭弹窗"] <n View < View < View <n [id^="bab_aid"] < WebView < *',
             '@[text="关闭"] <n View < View < View < View <n [id^="bab_aid"] < WebView < *',
           ],
@@ -98,7 +99,8 @@ export default defineGkdApp({
         {
           key: 12,
           name: '7天限时礼包-*奖励*',
-          matches: [
+          anyMatches: [
+            '@[text~=".*奖励.*"] <n View - [desc="7天限时礼包"] < View < View < View <n [id^="bab_aid"] < WebView < *',
             '@[text~=".*奖励.*"] <n View - [text="7天限时礼包"] < View < View < View < View <n [id^="bab_aid"] < WebView < *',
           ],
         },
@@ -112,10 +114,12 @@ export default defineGkdApp({
         {
           key: 14,
           name: '关闭弹窗-×',
-          matches: [
+          anyMatches: [
+            '@[desc="关闭弹窗"] <n View < View <n [id^="bab_aid"] < WebView < *',
             '@[text="关闭弹窗"] <n View < View < View <n [id^="bab_aid"] < WebView < *',
           ],
           excludeMatches: [
+            '@[text~=".*奖励.*"] <n View - [desc="7天限时礼包"] < View < View < View <n [id^="bab_aid"] < WebView < *',
             '@[text~=".*奖励.*"] <n View - [text="7天限时礼包"] < View < View < View < View <n [id^="bab_aid"] < WebView < *',
           ],
         },
