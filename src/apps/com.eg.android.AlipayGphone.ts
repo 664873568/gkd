@@ -2378,7 +2378,7 @@ export default defineGkdApp({
           matches: [
             '@[text="关闭" || desc="关闭"][clickable=true] <n [name$="Dialog"] <n View <n View < WebView < WebView <n FrameLayout <n [id="com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container"]',
           ],
-        }
+        },
         {
           key: 2,
           name: '恭喜获得游戏奖励-立即砸蛋得肥料',
