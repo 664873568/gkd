@@ -2356,8 +2356,8 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 221,
-      name: '芭芭农场-弹窗',
+      key: 222,
+      name: '芭芭农场-金豆乐园',
       forcedTime: 60000,
       matchRoot: true,
       matchDelay: 1000,
