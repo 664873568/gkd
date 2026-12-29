@@ -36,7 +36,7 @@ export default defineGkdApp({
       rules: [
         {
           matches: [
-            '@[text="取消升级"][vid="tvNo"][clickable=true] < LinearLayout <n RelativeLayout <n RelativeLayout < [id="android:id/content"]',
+            '@[text="取消升级"][vid="tvNo"][clickable=true] < LinearLayout -n [text="软件升级"][vid="tvTitle"] < LinearLayout <n RelativeLayout < [id="android:id/content"]',
           ],
           activityIds: ['.common.ConfirmDialogActivity'],
         },
@@ -69,10 +69,10 @@ export default defineGkdApp({
       forcedTime: 600000,
       matchRoot: true,
       actionMaximum: 1,
-      matchTime: 10000,
-      resetMatch: 'app',
+      resetMatch: 'activity',
       rules: [
         {
+          action: 'clickCenter',
           matches: [
             '@[desc="关闭"][vid="close"][clickable=true] <n RelativeLayout < RelativeLayout < [id="android:id/content"]',
           ],
