@@ -312,16 +312,19 @@ export default defineGkdApp({
           ],
           excludeMatches: [
             '@[text="已投100"] < View <n View <n View <n View < View < View < WebView < WebView < [vid="frameLayout1"]',
+            '@[text="免费投币"][clickable=true] <n View <n View <n View < View < View < WebView < WebView < [vid="frameLayout1"]',
             '@[text="免费投币"] < View[clickable=true] <n View - TextView < View <n View <n View < View < WebView < WebView < [vid="frameLayout1"]',
           ],
         },
         {
           key: 2,
           name: '投币报名-免费投币',
-          matches: [
+          anyMatches: [
+            '@[text="免费投币"][clickable=true] <n View <n View <n View < View < View < WebView < WebView < [vid="frameLayout1"]',
             '@[text="免费投币"] < View[clickable=true] <n View - TextView < View <n View <n View < View < WebView < WebView < [vid="frameLayout1"]',
           ],
           excludeMatches: [
+            '@[text$="已投100"] <n View <n View <n View < View < View < WebView < WebView < [vid="frameLayout1"]',
             '@[text="已投100"] < View <n View <n View <n View < View < View < WebView < WebView < [vid="frameLayout1"]',
           ],
         },
@@ -331,6 +334,15 @@ export default defineGkdApp({
           matches: [
             '@[text="已投100"] < View <n View <n View <n View < View < View < WebView < WebView < [vid="frameLayout1"]',
             '[text="免费投币"] < View <n View - @TextView[clickable=true] < View <n View <n View < View < WebView < WebView < [vid="frameLayout1"]',
+          ],
+        },
+        {
+          key: 4,
+          name: '瓜分百亿金币-<',
+          action: 'back',
+          actionDelay: 5000,
+          matches: [
+            '[text="瓜分百亿金币"] - @TextView[clickable=true] < View < View  < View < View < WebView < WebView < [vid="frameLayout1"]',
           ],
         },
       ],
@@ -1274,9 +1286,6 @@ export default defineGkdApp({
           name: '×',
           matches: [
             'ImageView[width=height][index=parent.childCount.minus(1)] < @RelativeLayout[clickable=true] < LinearLayout <n RelativeLayout < FrameLayout < [id="android:id/content"]',
-          ],
-          excludeMatches: [
-            '[text~="点击浏览.*秒"][id="time-tips"] <n @View < View < WebView < WebView < RelativeLayout <n RelativeLayout < FrameLayout < [id="android:id/content"]',
           ],
         },
       ],
