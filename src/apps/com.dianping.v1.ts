@@ -83,7 +83,7 @@ export default defineGkdApp({
           action: 'clickCenter',
           actionDelay: 2000,
           matches: [
-            '@FrameLayout[clickable=true] > FrameLayout > [text!~="今日.*餐奖励"] < FrameLayout - FrameLayout > FrameLayout > [text="必得"]',
+            '@FrameLayout[clickable=true] > FrameLayout > [text!~="今日.*餐奖励|明日从小组件进"] < FrameLayout - FrameLayout > FrameLayout > [text="必得"]',
           ],
           excludeMatches: [
             '@ImageView[width=height][clickable=true] <n FrameLayout <n FrameLayout <n FrameLayout < [vid="picasso_view"]',
@@ -205,7 +205,7 @@ export default defineGkdApp({
             '[desc="back"] < @FrameLayout[clickable=true] <n FrameLayout <n FrameLayout <n FrameLayout < [vid="picasso_view"]',
           ],
           excludeMatches: [
-            '@FrameLayout[clickable=true] > FrameLayout > [text!~="今日.*餐奖励"] < FrameLayout - FrameLayout > FrameLayout > [text="必得" || text="可领"]',
+            '@FrameLayout[clickable=true] > FrameLayout > [text!~="今日.*餐奖励|明日从小组件进"] < FrameLayout - FrameLayout > FrameLayout > [text="必得" || text="可领"]',
             '@ImageView[width=height][clickable=true] <n FrameLayout <n FrameLayout <n FrameLayout < [vid="picasso_view"]',
           ],
         },
