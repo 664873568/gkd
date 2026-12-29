@@ -299,9 +299,9 @@ export default defineGkdApp({
       rules: [
         {
           key: 0,
-          name: '再来一轮',
+          name: '再来一轮-×',
           matches: [
-            '@[text="再来一轮"][clickable=true] <n View < View <n View <n View < View < WebView < WebView < [vid="frameLayout1"]',
+            '[text="再来一轮"] <n View + @TextView[clickable=true] <n View <n View <n View < View < WebView < WebView < [vid="frameLayout1"]',
           ],
         },
         {
@@ -324,6 +324,7 @@ export default defineGkdApp({
             '@[text="免费投币"] < View[clickable=true] <n View - TextView < View <n View <n View < View < WebView < WebView < [vid="frameLayout1"]',
           ],
           excludeMatches: [
+            '[text="再来一轮"] <n View + @TextView[clickable=true] <n View <n View <n View < View < WebView < WebView < [vid="frameLayout1"]',
             '@[text$="已投100"] <n View <n View <n View < View < View < WebView < WebView < [vid="frameLayout1"]',
             '@[text="已投100"] < View <n View <n View <n View < View < View < WebView < WebView < [vid="frameLayout1"]',
           ],
