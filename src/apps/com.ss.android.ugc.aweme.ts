@@ -476,7 +476,7 @@ export default defineGkdApp({
         },
         {
           preKeys: [0,1, 31],
-          key: 0,
+          key: 1,
           action: 'back',
           actionDelay: 5000,
           matches: [
