@@ -263,6 +263,7 @@ export default defineGkdApp({
           anyMatches: [
             'TextView - @TextView < View <n View < View < View < View <n View < WebView < * < [vid="webview"]', //浏览基金圈 结交同路人
             'TextView - @TextView[clickable=true] < View <n View < [id="joyai-root"] < View < WebView < * < [vid="webview"]', //逛测财运智能体
+            'TextView - @TextView[clickable=true] < View < View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < * < [vid="webview"]', //京东频道
             'TextView - @TextView[clickable=true] < View < View < View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < * < [vid="webview"]', //京东频道
             '@ImageView[width=height] < ViewGroup[clickable=true] < ViewGroup < ViewGroup <n ViewGroup < ViewGroup < ViewGroup <n ViewGroup < ViewGroup < FrameLayout < [vid="fragment_container"]', //逛逛理财频道领黄金豆
           ],
@@ -1200,11 +1201,13 @@ export default defineGkdApp({
           name: '去完成',
           actionDelay: 2000,
           anyMatches: [
+            '[text="去完成"] < @View[clickable=true] -n [text!~="打.*|体验.*|完成.*|通过.*|去看.*|购券.*|添加.*"] - TextView < View <n View < View <n View < View < View < View < View <n View <n View < View < View < View < WebView < * < [vid="webview"]',
             '[text="去完成"] < @View[clickable=true] -n [text!~="打.*|体验.*|完成.*|通过.*|去看.*|购券.*|添加.*"] - TextView < View <n View < View <n View < View < View < View < View < View <n View <n View < View < View < View < WebView < * < [vid="webview"]',
           ],
           excludeMatches: [
             '[text="+3"] -n [text="44df241fb2dec3cc"] < @View[clickable=true] < View <n View < WebView < * < [vid="webview"]',
             '[text="+3"] -n [text="44df241fb2dec3cc"] < @View[clickable=true] < View < View <n View < WebView < * < [vid="webview"]',
+            '[text="领奖"] < @View[clickable=true] <n View <n View < View <n View < View < View < View < View <n View <n View < View < View < View < WebView < * < [vid="webview"]',
             '[text="领奖"] < @View[clickable=true] <n View <n View < View <n View < View < View < View < View < View <n View <n View < View < View < View < WebView < * < [vid="webview"]',
             'TextView - @TextView[clickable=true] -n [text="从京东信誉分频道 进游戏"] < View < View < View < View <n View < View < View < WebView < * < [vid="webview"]',
             '@[desc="Close modal"][index=parent.childCount.minus(1)][clickable=true] <n [name$="Dialog"] < View <n View < View < View < WebView < * < [vid="webview"]',
@@ -1214,6 +1217,7 @@ export default defineGkdApp({
           key: 11,
           name: '领奖',
           anyMatches: [
+            '[text="领奖"] < @View[clickable=true] <n View <n View < View <n View < View < View < View < View <n View <n View < View < View < View < WebView < * < [vid="webview"]',
             '[text="领奖"] < @View[clickable=true] <n View <n View < View <n View < View < View < View < View < View <n View <n View < View < View < View < WebView < * < [vid="webview"]',
           ],
         },
@@ -1313,10 +1317,12 @@ export default defineGkdApp({
           key: 0,
           name: '做任务 赚鹅粮-×',
           actionDelay: 5000,
-          matches: [
+          anyMatches: [
+            '@View[index=parent.childCount.minus(1)][clickable=true] - View - Image < View < View < View < View < View <n View <n View < View < View < View < WebView < * < [vid="webview"]',
             '@View[index=parent.childCount.minus(1)][clickable=true] - View - Image < View < View < View < View < View < View <n View <n View < View < View < View < WebView < * < [vid="webview"]',
           ],
           excludeMatches: [
+            '[text~="领奖|去完成"] < @View[clickable=true] -n [text!~="打.*|体验.*|完成.*|通过.*|去看.*|购券.*|添加.*"] - TextView < View <n View < View <n View < View < View < View < View <n View <n View < View < View < View < WebView < * < [vid="webview"]',
             '[text~="领奖|去完成"] < @View[clickable=true] -n [text!~="打.*|体验.*|完成.*|通过.*|去看.*|购券.*|添加.*"] - TextView < View <n View < View <n View < View < View < View < View < View <n View <n View < View < View < View < WebView < * < [vid="webview"]',
           ],
         },
