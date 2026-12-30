@@ -31,7 +31,10 @@ export default defineGkdApp({
       matchRoot: true,
       matchDelay: 1000,
       resetMatch: 'activity',
-      activityIds: ['fliggyx.android.unicorn.ActWebviewActivity'],
+      activityIds: [
+        '.home.HomeActivity',
+        'fliggyx.android.unicorn.ActWebviewActivity',
+      ],
       rules: [
         {
           matches: [
@@ -48,8 +51,8 @@ export default defineGkdApp({
       matchDelay: 1000,
       resetMatch: 'activity',
       activityIds: [
+        '.home.HomeActivity',
         'fliggyx.android.unicorn.ActWebviewActivity',
-        'com.qq.e.ads.DialogActivity',
       ],
       rules: [
         {
@@ -57,7 +60,7 @@ export default defineGkdApp({
           action: 'clickCenter',
           actionDelay: 2000,
           matches: [
-            '@Button[text~=".*(元|能量)"][clickable=true] -n [text!~=".*微信.*"] - Image < View <n View < View <n View < View < View <n View < [id="pcraft-container"] < View < WebView < * <n WebView <n [vid="trip_pull_container"]',
+            '@Button[text~=".*(元|能量)"][clickable=true] -2 [text!~=".*微信.*"] <n View <n View < View <n View < View < View <n View < [id="pcraft-container"] < View < WebView < * <n WebView <n [vid="trip_pull_container"]',
           ],
           excludeMatches: [
             'ImageView[width=height][index=parent.childCount.minus(1)] < @FrameLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
@@ -105,14 +108,17 @@ export default defineGkdApp({
       matchRoot: true,
       matchDelay: 1000,
       resetMatch: 'activity',
-      activityIds: ['fliggyx.android.unicorn.ActWebviewActivity'],
+      activityIds: [
+        '.home.HomeActivity',
+        'fliggyx.android.unicorn.ActWebviewActivity',
+      ],
       rules: [
         {
           key: 0,
           action: 'clickCenter',
           actionDelay: 2000,
           matches: [
-            '@Button[text~=".*(元|能量)"][clickable=true] -n [text!~=".*微信.*"] - Image < View <n View < View <n View < View < View <n View < [id="pcraft-container"] < View < WebView < * <n WebView <n [vid="trip_pull_container"]',
+            '@Button[text~=".*元"][clickable=true] -2 [text!~=".*微信.*"] <n View <n View < View <n View < View < View <n View < [id="pcraft-container"] < View < WebView < * <n WebView <n [vid="trip_pull_container"]',
           ],
           excludeMatches: [
             'ImageView[width=height][index=parent.childCount.minus(1)] < @FrameLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
@@ -147,18 +153,21 @@ export default defineGkdApp({
       matchRoot: true,
       matchDelay: 1000,
       resetMatch: 'activity',
-      activityIds: ['fliggyx.android.unicorn.ActWebviewActivity'],
+      activityIds: [
+        '.home.HomeActivity',
+        'fliggyx.android.unicorn.ActWebviewActivity',
+      ],
       rules: [
         {
           key: 0,
-          actionDelay: 3000,
+          actionDelay: 2000,
           actionMaximum: 3,
           matches: [
             '@Button[text!~=".*逛中国移动|.*读.*领奖励|.*去支付宝领福利|.*许愿星|.*抽奖券|.*猜对价格领奖励"][clickable=true] < View <n View -n Image < View < View < View <n View < [id="pcraft-container"] < View < WebView < * <n WebView <n [vid="trip_pull_container"]',
           ],
           excludeMatches: [
             '@Button[clickable=true] - Image < View < View <n View < View <n View < [id="pcraft-container"] < View < WebView < * <n WebView <n [vid="trip_pull_container"]',
-            '@Button[text~=".*(元|能量)|领取奖励"][clickable=true] -n [text!~=".*微信.*"] - Image < View <n View < View <n View < View < View <n View < [id="pcraft-container"] < View < WebView < * <n WebView <n [vid="trip_pull_container"]',
+            '@Button[text~=".*元|领取奖励"][clickable=true] -2 [text!~=".*微信.*"] <n View <n View < View <n View < View < View <n View < [id="pcraft-container"] < View < WebView < * <n WebView <n [vid="trip_pull_container"]',
           ],
         },
         {
@@ -186,9 +195,22 @@ export default defineGkdApp({
         {
           key: 3,
           action: 'back',
-          actionDelay: 5000,
           matches: [
+            '@Button[text="已完成"][clickable=true] -2 [text~="看.*篇小红书得奖励"] <n View <n View < View <n View < View < View <n View < [id="pcraft-container"] < View < WebView < * <n WebView <n [vid="trip_pull_container"]',
             '@[text=""][clickable=true] - [text=""] < View < View < View < View < WebView < * <n WebView <n [vid="trip_pull_container"]',
+          ],
+        },
+        {
+          key: 4,
+          action: 'back',
+          actionDelay: 6000,
+          matches: [
+            '@Button[text~=".*看视频赚钱"][clickable=true] < View < View <n View < View < View <n View < [id="pcraft-container"] < View < WebView < * <n WebView <n [vid="trip_pull_container"]',
+            '@[text=""][clickable=true] - [text=""] < View < View < View < View < WebView < * <n WebView <n [vid="trip_pull_container"]',
+          ],
+          excludeMatches: [
+            '@Button[clickable=true] - Image < View < View <n View < View <n View < [id="pcraft-container"] < View < WebView < * <n WebView <n [vid="trip_pull_container"]',
+            '@Button[text~=".*元|领取奖励"][clickable=true] -2 [text!~=".*微信.*"] <n View <n View < View <n View < View < View <n View < [id="pcraft-container"] < View < WebView < * <n WebView <n [vid="trip_pull_container"]',
           ],
         },
       ],
@@ -224,12 +246,12 @@ export default defineGkdApp({
       rules: [
         {
           name: '赚更多能量',
-          actionDelay: 5000,
           matches: [
             'View[index=parent.childCount.minus(1)] - @Button[clickable=true] <n View < View < View <n View < [id="pcraft-container"] < View < WebView < * <n WebView <n [vid="trip_pull_container"]',
           ],
           excludeMatches: [
-            '@Button[text!~=".*逛中国移动|.*读.*领奖励|.*猜对价格领奖励"][clickable=true] < View <n View -n Image < View < View < View <n View < [id="pcraft-container"] < View < WebView < * <n WebView <n [vid="trip_pull_container"]',
+            '@Button[clickable=true] - Image < View < View <n View < View <n View < [id="pcraft-container"] < View < WebView < * <n WebView <n [vid="trip_pull_container"]',
+            '@Button[text~=".*元|领取奖励"][clickable=true] -2 [text!~=".*微信.*"] <n View <n View < View <n View < View < View <n View < [id="pcraft-container"] < View < WebView < * <n WebView <n [vid="trip_pull_container"]',
             '[getChild(1).text="做任务赚能量"] - @Button[clickable=true] <n View <n View <n View < View <n View < [id="pcraft-container"] < View < WebView < * <n WebView <n [vid="trip_pull_container"]',
           ],
         },
@@ -249,10 +271,12 @@ export default defineGkdApp({
           actionDelay: 2000,
           matches: [
             '@[text~=".*能量"][clickable=true] -2 [text!~="逛中国移动|去微信阅读文章领奖励|去猜价格并返回猜价页"] <n View <n View < View < View <n View <n View <n View <n View < View <n View < [id="pcraft-container"] < View < WebView < * <n WebView <n [vid="trip_pull_container"]',
+            '@Button[text~=".*能量"][clickable=true] -n [text!~=".*微信.*"] <n View <n View < View <n View < View < View <n View < [id="pcraft-container"] < View < WebView < * <n WebView <n [vid="trip_pull_container"]',
           ],
           excludeMatches: [
             '@Button[text!~=".*逛中国移动|.*读.*领奖励|.*猜对价格领奖励"][clickable=true] < View <n View -n Image < View < View < View <n View < [id="pcraft-container"] < View < WebView < * <n WebView <n [vid="trip_pull_container"]',
             '@[text="领取奖励"][clickable=true] <n View <n View < View < View <n View <n View <n View <n View < View <n View < [id="pcraft-container"] < View < WebView < * <n WebView <n [vid="trip_pull_container"]',
+            '@[text="领取奖励"][clickable=true] -n [text!~=".*微信.*"] <n View <n View < View <n View < View < View <n View < [id="pcraft-container"] < View < WebView < * <n WebView <n [vid="trip_pull_container"]',
           ],
         },
         {
@@ -1736,18 +1760,17 @@ export default defineGkdApp({
     },
     {
       key: 401,
-      name: '下载并安装-×',
+      name: '开启直播悬浮窗-暂不',
       forcedTime: 60000,
       matchRoot: true,
-      actionMaximum: 1,
-      matchTime: 10000,
-      resetMatch: 'app',
+      matchDelay: 1000,
+      resetMatch: 'activity',
       rules: [
         {
           matches: [
-            '@[vid="fliggy_update_cancel_btn"] <<n * [text="下载并安装"][vid="fliggy_update_ok_tv"]',
+            '@[text="暂不"][vid="positive"] < LinearLayout -n [text="开启直播悬浮窗"][vid="title"] < LinearLayout < [id="android:id/content"]',
           ],
-          activityIds: ['fliggyx.android.unicorn.ActWebviewActivity'],
+          activityIds: ['com.taobao.taolive.sdk.permisson.PermissionActivity'],
         },
       ],
     },
