@@ -593,7 +593,11 @@ export default defineGkdApp({
       matchRoot: true,
       matchDelay: 1000,
       resetMatch: 'activity',
-      activityIds: ['.main.MainActivity', '.live.LiveDummyActivity'],
+      activityIds: [
+        '.main.MainActivity',
+        '.live.LiveDummyActivity',
+        '.cjpay.hostimpl.container.CJLiveDummyActivity',
+      ],
       rules: [
         {
           preKeys: [31],
@@ -621,7 +625,7 @@ export default defineGkdApp({
           preKeys: [2],
           key: 3,
           matches: [
-            '@[desc="保险  按钮"] <n ViewGroup < ViewGroup <n LinearLayout < HorizontalScrollView < ScrollView <n ViewGroup <n FrameLayout < FrameLayout < FrameLayout < LinearLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
+            '@[desc^="保险"] <n ViewGroup < ViewGroup <n LinearLayout < HorizontalScrollView < ScrollView <n ViewGroup <n FrameLayout < FrameLayout < FrameLayout < LinearLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
           ],
         },
       ],
