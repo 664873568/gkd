@@ -494,6 +494,7 @@ export default defineGkdApp({
           key: 0,
           name: '看视频',
           actionDelay: 2000,
+          actionMaximum: 2,
           matches: [
             '@[text="看视频"][clickable=true] - [text~=".*(?<![0-9])([0-9]|1[0-9]|2[0-4])/25.*"] <n View <n View <n View < [id="root"] < View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
           ],
