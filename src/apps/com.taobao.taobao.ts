@@ -203,7 +203,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [3, 4, 5,6,7],
+          preKeys: [3, 4, 5, 6, 7],
           key: 2,
           matches: [
             '@[desc="返回，按钮"][clickable=true] < FrameLayout < LinearLayout < FrameLayout < LinearLayout < [vid="actionbar_layout"]',
