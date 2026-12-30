@@ -236,7 +236,7 @@ export default defineGkdApp({
       resetMatch: 'activity',
       rules: [
         {
-          preKeys: [30, 35, 50, 70, 90, 210],
+          preKeys: [50, 70, 90, 210],
           key: 0,
           action: 'back',
           actionDelay: 5000,
@@ -256,7 +256,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [20, 40, 120, 200, 220],
+          preKeys: [20, 30,35,40, 120, 200, 220],
           key: 1,
           action: 'back',
           actionDelay: 5000,
