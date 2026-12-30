@@ -5,23 +5,6 @@ export default defineGkdApp({
   name: '闲鱼',
   groups: [
     {
-      key: 0,
-      name: '搜索有福利-<',
-      forcedTime: 60000,
-      matchRoot: true,
-      matchDelay: 1000,
-      resetMatch: 'activity',
-      rules: [
-        {
-          actionDelay: 5000,
-          matches: [
-            'Image[width=height] < @[id="btnback"][clickable=true] - [text="搜索有福利"] <n View < [text="淘宝精选"] < * <n [desc="WVUCWebView"] < [vid="webview_layout"]',
-          ],
-          activityIds: ['com.mpaas.mriver.xriver.activity.XRiverActivity'],
-        },
-      ],
-    },
-    {
       key: 10,
       name: '搜索有福利-<',
       forcedTime: 60000,
