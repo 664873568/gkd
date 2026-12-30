@@ -147,21 +147,6 @@ export default defineGkdApp({
             '[text="签到奖励"] <n View[index=parent.childCount.minus(1)] < @[id="feedBubble"][clickable=true] <n View <n View < View < WebView < * <n WebView < FrameLayout < RelativeLayout < RelativeLayout < ViewGroup < [vid="tms_fragment_container"]',
           ],
         },
-        {
-          key: 4,
-          name: '商品点击',
-          action: 'clickCenter',
-          actionDelay: 2000,
-          matches: [
-            '[text="商品点击"] <n View < @View[clickable=true] <n View <n View < View < WebView < * <n WebView < FrameLayout < RelativeLayout < RelativeLayout < ViewGroup < [vid="tms_fragment_container"]',
-          ],
-          excludeMatches: [
-            'TextView < @View[clickable=true] - TextView - TextView < View <n View <n View < View < WebView < * <n WebView < FrameLayout < RelativeLayout < RelativeLayout < ViewGroup < [vid="tms_fragment_container"]',
-            '@[text="立即领取"][clickable=true] <n View < View <n View <n View < WebView < * <n WebView < FrameLayout < RelativeLayout < RelativeLayout < ViewGroup < [vid="tms_fragment_container"]',
-            '[text="签到奖励"] <n View[index=parent.childCount.minus(1)] < @[id="feedBubble"][clickable=true] <n View <n View < View < WebView < * <n WebView < FrameLayout < RelativeLayout < RelativeLayout < ViewGroup < [vid="tms_fragment_container"]',
-            '[text="装满啦"] <n @View[clickable=true] < View <n View <n View < View < WebView < * <n WebView < FrameLayout < RelativeLayout < RelativeLayout < ViewGroup < [vid="tms_fragment_container"]',
-          ],
-        },
       ],
     },
     {
@@ -177,48 +162,71 @@ export default defineGkdApp({
       ],
       rules: [
         {
-          preKeys: [1, 2, 3, 4, 5],
           key: 0,
+          name: '商品点击',
+          action: 'clickCenter',
+          actionDelay: 2000,
+          matches: [
+            '[text="商品点击"] <n View < @View[clickable=true] <n View <n View < View < WebView < * <n WebView < FrameLayout < RelativeLayout < RelativeLayout < ViewGroup < [vid="tms_fragment_container"]',
+          ],
+          excludeMatches: [
+            'TextView < @View[clickable=true] - TextView - TextView < View <n View <n View < View < WebView < * <n WebView < FrameLayout < RelativeLayout < RelativeLayout < ViewGroup < [vid="tms_fragment_container"]',
+            '@[text="立即领取"][clickable=true] <n View < View <n View <n View < WebView < * <n WebView < FrameLayout < RelativeLayout < RelativeLayout < ViewGroup < [vid="tms_fragment_container"]',
+            '[text="签到奖励"] <n View[index=parent.childCount.minus(1)] < @[id="feedBubble"][clickable=true] <n View <n View < View < WebView < * <n WebView < FrameLayout < RelativeLayout < RelativeLayout < ViewGroup < [vid="tms_fragment_container"]',
+            '[text="装满啦"] <n @View[clickable=true] < View <n View <n View < View < WebView < * <n WebView < FrameLayout < RelativeLayout < RelativeLayout < ViewGroup < [vid="tms_fragment_container"]',
+            '@[text="立即领取"][clickable=true] -n [text~="浏览推荐商品领.*g饲料"] <n View <n View <n View < WebView < * <n WebView < FrameLayout < RelativeLayout < RelativeLayout < ViewGroup < [vid="tms_fragment_container"]',
+          ],
+        },
+        {
+          key: 1,
+          name: '浏览推荐商品领*g饲料-立即领取',
+          matches: [
+            '@[text="立即领取"][clickable=true] -n [text~="浏览推荐商品领.*g饲料"] <n View <n View <n View < WebView < * <n WebView < FrameLayout < RelativeLayout < RelativeLayout < ViewGroup < [vid="tms_fragment_container"]',
+          ],
+        },
+        {
+          preKeys: [1, 2, 3, 4, 5],
+          key: 2,
           matches: [
             '[vid="actionbar_layout"] >n [text="ꁽ"][desc="返回，按钮"]',
           ],
         },
         {
-          key: 1,
+          preKeys: [2],
+          key: 3,
           matches: [
             '[id="shopping-waterfall"] > [id="tabsId"] + View >4 View[index=0] > View[index=0]',
           ],
         },
         {
-          preKeys: [0],
-          key: 2,
+          preKeys: [2],
+          key: 4,
           matches: [
             '[id="shopping-waterfall"] > [id="tabsId"] + View >4 View[index=1] > View[index=0]',
           ],
         },
         {
-          preKeys: [0],
-          key: 3,
+          preKeys: [2],
+          key: 5,
           matches: [
             '[id="shopping-waterfall"] > [id="tabsId"] + View >4 View[index=0] > View[index=1]',
           ],
         },
         {
-          preKeys: [0],
-          key: 4,
+          preKeys: [2],
+          key: 6,
           matches: [
             '[id="shopping-waterfall"] > [id="tabsId"] + View >4 View[index=1] > View[index=1]',
           ],
         },
         {
-          preKeys: [0],
-          key: 5,
+          preKeys: [2],
+          key: 7,
           matches: [
             '[id="shopping-waterfall"] > [id="tabsId"] + View >4 View[index=0] > View[index=2]',
           ],
         },
         {
-          preKeys: [0],
           key: 6,
           matches: [
             '[text="任务已完成，500饲料已到账"] -n * [id="feedBubble"] +2 View',
@@ -315,7 +323,6 @@ export default defineGkdApp({
           key: 5,
           name: '淘金币-返回-<',
           action: 'back',
-          actionDelay: 2000,
           matches: [
             '[text="返回"] < @View[clickable=true] < View < View < View <n View <n WebView < * <n WebView < RelativeLayout < RelativeLayout < ViewGroup <n [id="android:id/content"]',
           ],
