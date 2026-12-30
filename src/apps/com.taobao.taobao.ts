@@ -110,40 +110,51 @@ export default defineGkdApp({
         {
           key: 0,
           name: '待领',
-          matches: [
+          actionMaximum: 1,
+          anyMatches: [
+            'TextView < @View[clickable=true] - TextView - TextView < View <n View <n View < View < WebView < * <n WebView < RelativeLayout < RelativeLayout < ViewGroup <n [id="android:id/content"]',
             'TextView < @View[clickable=true] - TextView - TextView < View <n View <n View < View < WebView < * <n WebView < FrameLayout < RelativeLayout < RelativeLayout < ViewGroup < [vid="tms_fragment_container"]',
           ],
           excludeMatches: [
+            '@[text="立即领取"][clickable=true] <n View < View <n View <n View < WebView < * <n WebView < RelativeLayout < RelativeLayout < ViewGroup <n [id="android:id/content"]',
             '@[text="立即领取"][clickable=true] <n View < View <n View <n View < WebView < * <n WebView < FrameLayout < RelativeLayout < RelativeLayout < ViewGroup < [vid="tms_fragment_container"]',
           ],
         },
         {
           key: 1,
           name: '每日签到-立即领取',
-          matches: [
+          anyMatches: [
+            '@[text="立即领取"][clickable=true] <n View < View <n View <n View < WebView < * <n WebView < RelativeLayout < RelativeLayout < ViewGroup <n [id="android:id/content"]',
             '@[text="立即领取"][clickable=true] <n View < View <n View <n View < WebView < * <n WebView < FrameLayout < RelativeLayout < RelativeLayout < ViewGroup < [vid="tms_fragment_container"]',
           ],
         },
         {
           key: 2,
           name: '签到奖励',
-          matches: [
+          anyMatches: [
+            '[text="签到奖励"] <n View[index=parent.childCount.minus(1)] < @[id="feedBubble"][clickable=true] <n View <n View < View < WebView < * <n WebView < RelativeLayout < RelativeLayout < ViewGroup <n [id="android:id/content"]',
             '[text="签到奖励"] <n View[index=parent.childCount.minus(1)] < @[id="feedBubble"][clickable=true] <n View <n View < View < WebView < * <n WebView < FrameLayout < RelativeLayout < RelativeLayout < ViewGroup < [vid="tms_fragment_container"]',
           ],
           excludeMatches: [
+            'TextView < @View[clickable=true] - TextView - TextView < View <n View <n View < View < WebView < * <n WebView < RelativeLayout < RelativeLayout < ViewGroup <n [id="android:id/content"]',
             'TextView < @View[clickable=true] - TextView - TextView < View <n View <n View < View < WebView < * <n WebView < FrameLayout < RelativeLayout < RelativeLayout < ViewGroup < [vid="tms_fragment_container"]',
+            '@[text="立即领取"][clickable=true] <n View < View <n View <n View < WebView < * <n WebView < RelativeLayout < RelativeLayout < ViewGroup <n [id="android:id/content"]',
             '@[text="立即领取"][clickable=true] <n View < View <n View <n View < WebView < * <n WebView < FrameLayout < RelativeLayout < RelativeLayout < ViewGroup < [vid="tms_fragment_container"]',
           ],
         },
         {
           key: 3,
           name: '产粮机',
-          matches: [
+          anyMatches: [
+            '[text="装满啦"] <n @View[clickable=true] < View <n View <n View < View < WebView < * <n WebView < RelativeLayout < RelativeLayout < ViewGroup <n [id="android:id/content"]',
             '[text="装满啦"] <n @View[clickable=true] < View <n View <n View < View < WebView < * <n WebView < FrameLayout < RelativeLayout < RelativeLayout < ViewGroup < [vid="tms_fragment_container"]',
           ],
           excludeMatches: [
+            'TextView < @View[clickable=true] - TextView - TextView < View <n View <n View < View < WebView < * <n WebView < RelativeLayout < RelativeLayout < ViewGroup <n [id="android:id/content"]',
             'TextView < @View[clickable=true] - TextView - TextView < View <n View <n View < View < WebView < * <n WebView < FrameLayout < RelativeLayout < RelativeLayout < ViewGroup < [vid="tms_fragment_container"]',
+            '@[text="立即领取"][clickable=true] <n View < View <n View <n View < WebView < * <n WebView < RelativeLayout < RelativeLayout < ViewGroup <n [id="android:id/content"]',
             '@[text="立即领取"][clickable=true] <n View < View <n View <n View < WebView < * <n WebView < FrameLayout < RelativeLayout < RelativeLayout < ViewGroup < [vid="tms_fragment_container"]',
+            '[text="签到奖励"] <n View[index=parent.childCount.minus(1)] < @[id="feedBubble"][clickable=true] <n View <n View < View < WebView < * <n WebView < RelativeLayout < RelativeLayout < ViewGroup <n [id="android:id/content"]',
             '[text="签到奖励"] <n View[index=parent.childCount.minus(1)] < @[id="feedBubble"][clickable=true] <n View <n View < View < WebView < * <n WebView < FrameLayout < RelativeLayout < RelativeLayout < ViewGroup < [vid="tms_fragment_container"]',
           ],
         },
@@ -166,70 +177,78 @@ export default defineGkdApp({
           name: '商品点击',
           action: 'clickCenter',
           actionDelay: 2000,
-          matches: [
+          anyMatches: [
+            '[text="商品点击"] <n View < @View[clickable=true] <n View <n View < View < WebView < * <n WebView < RelativeLayout < RelativeLayout < ViewGroup <n [id="android:id/content"]',
             '[text="商品点击"] <n View < @View[clickable=true] <n View <n View < View < WebView < * <n WebView < FrameLayout < RelativeLayout < RelativeLayout < ViewGroup < [vid="tms_fragment_container"]',
           ],
           excludeMatches: [
+            'TextView < @View[clickable=true] - TextView - TextView < View <n View <n View < View < WebView < * <n WebView < RelativeLayout < RelativeLayout < ViewGroup <n [id="android:id/content"]',
             'TextView < @View[clickable=true] - TextView - TextView < View <n View <n View < View < WebView < * <n WebView < FrameLayout < RelativeLayout < RelativeLayout < ViewGroup < [vid="tms_fragment_container"]',
+            '@[text="立即领取"][clickable=true] <n View < View <n View <n View < WebView < * <n WebView < RelativeLayout < RelativeLayout < ViewGroup <n [id="android:id/content"]',
             '@[text="立即领取"][clickable=true] <n View < View <n View <n View < WebView < * <n WebView < FrameLayout < RelativeLayout < RelativeLayout < ViewGroup < [vid="tms_fragment_container"]',
+            '[text="签到奖励"] <n View[index=parent.childCount.minus(1)] < @[id="feedBubble"][clickable=true] <n View <n View < View < WebView < * <n WebView < RelativeLayout < RelativeLayout < ViewGroup <n [id="android:id/content"]',
             '[text="签到奖励"] <n View[index=parent.childCount.minus(1)] < @[id="feedBubble"][clickable=true] <n View <n View < View < WebView < * <n WebView < FrameLayout < RelativeLayout < RelativeLayout < ViewGroup < [vid="tms_fragment_container"]',
+            '[text="装满啦"] <n @View[clickable=true] < View <n View <n View < View < WebView < * <n WebView < RelativeLayout < RelativeLayout < ViewGroup <n [id="android:id/content"]',
             '[text="装满啦"] <n @View[clickable=true] < View <n View <n View < View < WebView < * <n WebView < FrameLayout < RelativeLayout < RelativeLayout < ViewGroup < [vid="tms_fragment_container"]',
-            '@[text="立即领取"][clickable=true] -n [text~="浏览推荐商品领.*g饲料"] <n View <n View <n View < WebView < * <n WebView < FrameLayout < RelativeLayout < RelativeLayout < ViewGroup < [vid="tms_fragment_container"]',
+            '@[text="立即领取"][clickable=true] <n View <n View <n View < WebView < * <n WebView < RelativeLayout < RelativeLayout < ViewGroup <n [id="android:id/content"]',
+            '@[text="立即领取"][clickable=true] <n View <n View <n View < WebView < * <n WebView < FrameLayout < RelativeLayout < RelativeLayout < ViewGroup < [vid="tms_fragment_container"]',
           ],
         },
         {
           key: 1,
           name: '浏览推荐商品领*g饲料-立即领取',
-          matches: [
-            '@[text="立即领取"][clickable=true] -n [text~="浏览推荐商品领.*g饲料"] <n View <n View <n View < WebView < * <n WebView < FrameLayout < RelativeLayout < RelativeLayout < ViewGroup < [vid="tms_fragment_container"]',
+          anyMatches: [
+            '@[text="立即领取"][clickable=true] <n View <n View <n View < WebView < * <n WebView < RelativeLayout < RelativeLayout < ViewGroup <n [id="android:id/content"]',
+            '@[text="立即领取"][clickable=true] <n View <n View <n View < WebView < * <n WebView < FrameLayout < RelativeLayout < RelativeLayout < ViewGroup < [vid="tms_fragment_container"]',
           ],
         },
         {
-          preKeys: [1, 2, 3, 4, 5],
+          preKeys: [3, 4, 5,6,7],
           key: 2,
           matches: [
-            '[vid="actionbar_layout"] >n [text="ꁽ"][desc="返回，按钮"]',
+            '@[desc="返回，按钮"][clickable=true] < FrameLayout < LinearLayout < FrameLayout < LinearLayout < [vid="actionbar_layout"]',
           ],
         },
         {
           preKeys: [2],
           key: 3,
           matches: [
-            '[id="shopping-waterfall"] > [id="tabsId"] + View >4 View[index=0] > View[index=0]',
+            '@View[index=0] < View[index=0] < View < View < View < View <n View <n View <n View < View < WebView < * <n WebView < RelativeLayout < RelativeLayout < ViewGroup <n [id="android:id/content"]',
           ],
         },
         {
           preKeys: [2],
           key: 4,
           matches: [
-            '[id="shopping-waterfall"] > [id="tabsId"] + View >4 View[index=1] > View[index=0]',
+            '@View[index=0] < View[index=1] < View < View < View < View <n View <n View <n View < View < WebView < * <n WebView < RelativeLayout < RelativeLayout < ViewGroup <n [id="android:id/content"]',
           ],
         },
         {
           preKeys: [2],
           key: 5,
           matches: [
-            '[id="shopping-waterfall"] > [id="tabsId"] + View >4 View[index=0] > View[index=1]',
+            '@View[index=1] < View[index=0] < View < View < View < View <n View <n View <n View < View < WebView < * <n WebView < RelativeLayout < RelativeLayout < ViewGroup <n [id="android:id/content"]',
           ],
         },
         {
           preKeys: [2],
           key: 6,
           matches: [
-            '[id="shopping-waterfall"] > [id="tabsId"] + View >4 View[index=1] > View[index=1]',
+            '@View[index=1] < View[index=1] < View < View < View < View <n View <n View <n View < View < WebView < * <n WebView < RelativeLayout < RelativeLayout < ViewGroup <n [id="android:id/content"]',
           ],
         },
         {
           preKeys: [2],
           key: 7,
           matches: [
-            '[id="shopping-waterfall"] > [id="tabsId"] + View >4 View[index=0] > View[index=2]',
+            '@View[index=2] < View[index=0] < View < View < View < View <n View <n View <n View < View < WebView < * <n WebView < RelativeLayout < RelativeLayout < ViewGroup <n [id="android:id/content"]',
           ],
         },
         {
-          key: 6,
-          matches: [
-            '[text="任务已完成，500饲料已到账"] -n * [id="feedBubble"] +2 View',
+          key: 8,
+          anyMatches: [
+            '[text="任务已完成"] < @View[clickable=true] <n View <n View <n View < View < WebView < * <n WebView < RelativeLayout < RelativeLayout < ViewGroup <n [id="android:id/content"]',
+            '[text="任务已完成"] < @View[clickable=true] <n View <n View <n View < View < WebView < * <n WebView < FrameLayout < RelativeLayout < RelativeLayout < ViewGroup < [vid="tms_fragment_container"]',
           ],
         },
       ],
