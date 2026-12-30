@@ -2115,24 +2115,6 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 102,
-      name: '互动游戏-每日赚京豆',
-      forcedTime: 60000,
-      matchRoot: true,
-      matchDelay: 1000,
-      resetMatch: 'activity',
-      activityIds: ['.bm.common.web.ui.WebActivity'],
-      rules: [
-        {
-          key: 0,
-          name: '领取',
-          matches: [
-            '@[text="领取"] <n View[clickable=true] <n View < View < View <n View < View < View < View <n View < [id="pageGameCenter"] < View < WebView < * < [vid="webview"]',
-          ],
-        },
-      ],
-    },
-    {
       scopeKeys: [20],
       key: 109,
       name: '互动游戏-<',
