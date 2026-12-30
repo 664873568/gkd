@@ -116,12 +116,14 @@ export default defineGkdApp({
       rules: [
         {
           key: 0,
+          actionDelay: 1000,
           matches: [
-            '[text="立即领取"] < @View[clickable=true] <n View < View < View - TextView[clickable=true]',
+            '@[text="立即领取"] < View[clickable=true] <n View < View < View - TextView[clickable=true]',
           ],
         },
         {
           key: 1,
+          actionDelay: 1000,
           matches: [
             '[text="去看视频"] < View < View[clickable=true] <n View <n View - @TextView[clickable=true]',
           ],
@@ -162,7 +164,7 @@ export default defineGkdApp({
       name: '搜有红包-×',
       forcedTime: 60000,
       matchRoot: true,
-      actionMaximum: 1,
+      matchDelay: 1000,
       resetMatch: 'activity',
       rules: [
         {
@@ -178,7 +180,7 @@ export default defineGkdApp({
       name: '明星列表-完成并进入',
       forcedTime: 60000,
       matchRoot: true,
-      actionMaximum: 1,
+      matchDelay: 1000,
       resetMatch: 'activity',
       rules: [
         {
