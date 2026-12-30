@@ -2929,7 +2929,6 @@ export default defineGkdApp({
         {
           key: 0,
           name: '去浏览',
-          actionDelay: 2000,
           matches: [
             '@[text~="去浏览|去领取|继续去浏览|确定"][clickable=true] < LinearLayout <n LinearLayout < [id="android:id/content"]',
           ],
@@ -2949,7 +2948,6 @@ export default defineGkdApp({
         {
           key: 2,
           name: '一键领取优惠',
-          actionDelay: 2000,
           anyMatches: [
             '@TextView - [id$="One-coupons-boom-container"] < View <n View < [id="J_u_root"] < View < WebView < WebView <n FrameLayout <n FrameLayout <n FrameLayout <n [id="com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container"]',
             '@TextView - [id$="One-coupons-boom-container"] < View <n View < [id="J_u_root"] < View < WebView < WebView <n FrameLayout < FrameLayout < FrameLayout <n FrameLayout <n [id="com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container"]',
@@ -2964,7 +2962,6 @@ export default defineGkdApp({
         {
           key: 3,
           name: '领取',
-          actionDelay: 2000,
           anyMatches: [
             '@TextView < View < [id$="One-coupons-boom-container"] < View <n View < [id="J_u_root"] < View < WebView < WebView <n FrameLayout <n FrameLayout <n FrameLayout <n [id="com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container"]',
             '@TextView < View < [id$="One-coupons-boom-container"] < View <n View < [id="J_u_root"] < View < WebView < WebView <n FrameLayout < FrameLayout < FrameLayout <n FrameLayout <n [id="com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container"]',
@@ -2983,9 +2980,9 @@ export default defineGkdApp({
         {
           key: 4,
           name: '去购买',
-          actionDelay: 2000,
-          matches: [
+          anyMatches: [
             '[text="更多精选商品推荐"] - @TextView <n View < [id="J_u_root"] < View < WebView < WebView <n FrameLayout <n FrameLayout <n FrameLayout <n [id="com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container"]',
+            '[text="更多精选商品推荐"] < View - @TextView <n View < [id="J_u_root"] < View < WebView < WebView <n FrameLayout <n FrameLayout <n FrameLayout <n [id="com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container"]',
           ],
           excludeMatches: [
             '@[text="任务已完成"][clickable=true] < FrameLayout < LinearLayout < LinearLayout < LinearLayout < RelativeLayout < RelativeLayout <n LinearLayout <n RelativeLayout <n FrameLayout < [id="android:id/content"]',
