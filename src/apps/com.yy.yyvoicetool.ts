@@ -16,6 +16,7 @@ export default defineGkdApp({
         {
           key: 0,
           name: '提现',
+          actionMaximum: 1,
           matches: [
             '@[text="提现"][clickable=true] -n [text="20元"] < View -n [text="20元"] <n View < [id="root"] < View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
           ],
