@@ -933,7 +933,7 @@ export default defineGkdApp({
           action: 'clickCenter',
           actionDelay: 3000,
           matches: [
-            '@[vid="view_anchor"] -n [text="点击勾选文件"][vid="tv_tip"] - [vid="iv_close"] < ViewGroup < FrameLayout - [vid="fl_main_container"] < [id="android:id/content"]',
+            '@[vid="view_anchor"] -n [text="点击勾选文件"][vid="tv_tip"] <n ViewGroup < FrameLayout - [vid="fl_main_container"] < [id="android:id/content"]',
           ],
         },
         {
@@ -942,7 +942,7 @@ export default defineGkdApp({
           name: '点击智能整理-提示',
           action: 'clickCenter',
           matches: [
-            '@[vid="view_anchor"] - [vid="iv_close"] -n [text=""][vid="tv_tip"] < ViewGroup < FrameLayout - [vid="fl_main_container"] < [id="android:id/content"]',
+            '@[vid="view_anchor"] -n [text="点击智能整理"][vid="tv_tip"] < ViewGroup < FrameLayout - [vid="fl_main_container"] < [id="android:id/content"]',
           ],
         },
         {
