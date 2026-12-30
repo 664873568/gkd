@@ -407,7 +407,7 @@ export default defineGkdApp({
           action: 'back',
           actionDelay: 5000,
           matches: [
-            '@[desc="保险  按钮"] <n ViewGroup < ViewGroup <n LinearLayout < HorizontalScrollView < ScrollView <n ViewGroup <n FrameLayout < FrameLayout < FrameLayout < LinearLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
+            '@[desc^="保险"] <n ViewGroup < ViewGroup <n LinearLayout < HorizontalScrollView < ScrollView <n ViewGroup <n FrameLayout < FrameLayout < FrameLayout < LinearLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
           ],
         },
       ],
@@ -494,6 +494,7 @@ export default defineGkdApp({
       ],
     },
     {
+      scopeKeys: [31],
       key: 36,
       name: '福利中心-查看账单',
       forcedTime: 60000,
@@ -522,6 +523,7 @@ export default defineGkdApp({
       ],
     },
     {
+      scopeKeys: [31],
       key: 37,
       name: '福利中心-看电费账单',
       forcedTime: 60000,
@@ -553,6 +555,7 @@ export default defineGkdApp({
       ],
     },
     {
+      scopeKeys: [31],
       key: 38,
       name: '福利中心-逛理财福利',
       forcedTime: 60000,
@@ -587,6 +590,7 @@ export default defineGkdApp({
       ],
     },
     {
+      scopeKeys: [31],
       key: 39,
       name: '福利中心-逛充值中心',
       forcedTime: 60000,
