@@ -8,7 +8,7 @@ export default defineGkdApp({
     //签到*天得*金币[id="J-sign-card"]
     {
       key: 0,
-      name: '金币任务中心-签到日历-立即签到',
+      name: '金币任务中心-弹窗-×',
       forcedTime: 60000,
       matchRoot: true,
       resetMatch: 'activity',
@@ -106,15 +106,18 @@ export default defineGkdApp({
         },
         {
           key: 1,
-          name: '弹窗-×-恭喜获得*奖励',
+          name: '恭喜获得*奖励-×',
           anyMatches: [
             '@TextView[index=parent.childCount.minus(1)] -n [text="恭喜获得金币奖励"] < View < View < AlertDialog <n View <n WebView < WebView < [vid="frameLayout1"]',
-            '@TextView[index=parent.childCount.minus(1)] -n [getChild(0).text="恭喜获得任务奖励"] < View < View < AlertDialog <n View <n WebView < WebView < [vid="frameLayout1"]',
+            '@TextView[index=parent.childCount.minus(1)] -n [getChild(0).text~="恭喜获得.*奖励"] < View < View < AlertDialog <n View <n WebView < WebView < [vid="frameLayout1"]',
+          ],
+          excludeMatches: [
+            '@TextView - [getChild(0).text~=".*领[0-9]{3,}金币"] <n View < View < AlertDialog <n View <n WebView < WebView < [vid="frameLayout1"]',
           ],
         },
         {
           key: 2,
-          name: '弹窗-*金币已到账',
+          name: '*金币已到账-×',
           matches: [
             '@TextView[index=parent.childCount.minus(1)] -n [text~=".*金币已到账"] <n View < View < AlertDialog <n View <n WebView < WebView < [vid="frameLayout1"]',
           ],
@@ -168,7 +171,7 @@ export default defineGkdApp({
         },
         {
           key: 2,
-          name: '弹窗-×-我知道了',
+          name: '我知道了-×',
           matches: [
             '[text="我知道了"] < @View <n View <n View <n View <n View < View <n WebView < WebView < [vid="frameLayout1"]',
           ],
@@ -858,37 +861,23 @@ export default defineGkdApp({
         },
         {
           key: 1,
-          name: '弹窗-×-恭喜获得*金币-(*领|膨胀到)*金币',
+          name: '恭喜获得*金币-(*领|膨胀到)*金币-×',
           matches: [
             '@[text~="(.*领|膨胀到)[0-9]{3,}金币"] < View <n View < View < AlertDialog <n View <n WebView < WebView < [vid="frameLayout1"]',
           ],
         },
         {
           key: 2,
-          name: '弹窗-×-恭喜获得金币奖励 已膨胀*金币-开心收下',
+          name: '恭喜获得金币奖励 已膨胀*金币-开心收下',
           matches: [
             '@[text="开心收下"] < View <n View < View < AlertDialog <n View <n WebView < WebView < [vid="frameLayout1"]',
           ],
         },
         {
           key: 3,
-          name: '弹窗-×-恭喜获得金币奖励 已膨胀*金币-*领*金币',
+          name: '恭喜获得金币奖励 已膨胀*金币-*领*金币-×',
           matches: [
             '@TextView - [getChild(0).text~=".*领[0-9]{3,}金币"] <n View < View < AlertDialog <n View <n WebView < WebView < [vid="frameLayout1"]',
-          ],
-        },
-        {
-          key: 4,
-          name: '弹窗-×-恭喜获得金币奖励 已膨胀*金币',
-          matches: [
-            '@TextView - [getChild(0).text~=".*领[0-9]{1,2}金币"] <n View < View < AlertDialog <n View <n WebView < WebView < [vid="frameLayout1"]',
-          ],
-        },
-        {
-          key: 5,
-          name: '弹窗-×-恭喜获得宝箱奖励-开心收下',
-          matches: [
-            '@TextView[index=parent.childCount.minus(1)] -n [getChild(0).text="恭喜获得宝箱奖励"] < View < View < AlertDialog <n View <n WebView < WebView < [vid="frameLayout1"]',
           ],
         },
       ],
