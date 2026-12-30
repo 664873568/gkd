@@ -3675,6 +3675,64 @@ export default defineGkdApp({
         },
       ],
     },
+    //25.01.01-36.12.31 能源工坊
+    //https://pro.m.jd.com/mall/active/3Fmevc3fZKGpTw1NGDvTcZptpQjh/index.html
+    {
+      key: 230,
+      name: '能源工坊-去完成',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      activityIds: [
+        '.WebActivity',
+        'com.jd.lib.ttt.page.TTTMultiPageActivity',
+        'com.jd.lib.babel.view.activity.BabelActivity',
+      ],
+      rules: [
+        {
+          key: 220,
+          name: '去完成',
+          actionDelay: 2000,
+          matches: [
+            '@TextView[clickable=true] - View -4 [text!~="(邀请|参加).*"] <n View <n View - [text="X"] < View <n View <n View <n View < View < View < View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
+          ],
+          excludeMatches: [
+            '@[text="X"][clickable=true] < View <n View <n View <n View < View < View < View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
+          ],
+        },
+        {
+          key: 11,
+          name: '做任务 赚能源|京豆-×',
+          actionDelay: 5000,
+          matches: [
+            '@[text="X"][clickable=true] < View <n View <n View <n View < View < View < View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
+          ],
+        },
+      ],
+    },
+    {
+      key: 231,
+      name: '能源工坊-签到',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      activityIds: [
+        '.WebActivity',
+        'com.jd.lib.ttt.page.TTTMultiPageActivity',
+        'com.jd.lib.babel.view.activity.BabelActivity',
+      ],
+      rules: [
+        {
+          key: 220,
+          name: '签到',
+          matches: [
+            '@TextView[clickable=true] - [text="第7天"] <n View <n View < View < View < View < View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
+          ],
+        },
+      ],
+    },
     //26.10.12-26.11.11 京享红包
     //https://u.jd.com/FDT8Var
     {
