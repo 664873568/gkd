@@ -67,9 +67,41 @@ export default defineGkdApp({
         },
       ],
     },
-    //26.12.17-27.01.10 减重年终奖
+    //26.11.01-27.01.10 讲艾进行到底
+    //https://pro.m.jd.com/jdh/active/1dCT3W7ZNyYsCMr8QkRhU1dv8uF/index.html
     {
       key: 10,
+      name: '讲ai进行到底-去浏览',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      activityIds: ['com.jd.health.webplugin.web.WebActivity'],
+      rules: [
+        {
+          key: 10,
+          name: '去浏览',
+          actionDelay: 2000,
+          matches: [
+            '@[text="去浏览"][clickable=true] <n View <n View <n View <n View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < WebView < FrameLayout < FrameLayout < LinearLayout <n ViewGroup < FrameLayout <n ViewGroup < [id="android:id/content"]',
+          ],
+        },
+        {
+          key: 11,
+          name: '去抽奖',
+          actionDelay: 2000,
+          matches: [
+            '@[text="去抽奖"][clickable=true] <n View <n View <n View < View <n View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < WebView < FrameLayout < FrameLayout < LinearLayout <n ViewGroup < FrameLayout <n ViewGroup < [id="android:id/content"]',
+          ],
+          excludeMatches: [
+            '@[text="去浏览"][clickable=true] <n View <n View <n View <n View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < WebView < FrameLayout < FrameLayout < LinearLayout <n ViewGroup < FrameLayout <n ViewGroup < [id="android:id/content"]',
+          ],
+        },
+      ],
+    },
+    //26.12.17-27.01.10 减重年终奖
+    {
+      key: 20,
       name: '减重年终奖-去查看',
       forcedTime: 60000,
       matchRoot: true,
@@ -81,7 +113,7 @@ export default defineGkdApp({
       ],
       rules: [
         {
-          key: 10,
+          key: 20,
           name: '去查看',
           actionDelay: 2000,
           anyMatches: [
@@ -109,36 +141,6 @@ export default defineGkdApp({
           anyMatches: [
             '@[desc="关闭弹窗"][clickable=true] <n View <n AlertDialog < View <n View < View < View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < View < View < View <n View < View < View < WebView < WebView < FrameLayout < FrameLayout < LinearLayout <n ViewGroup < FrameLayout <n ViewGroup < [id="android:id/content"]',
             '@[desc="关闭弹窗"][clickable=true] <n View <n AlertDialog < View <n View < View < View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < WebView < FrameLayout < RelativeLayout <n RelativeLayout < FrameLayout < FrameLayout < LinearLayout <n ViewGroup <n ViewPager < FrameLayout < FrameLayout < RelativeLayout < DrawerLayout < [id="android:id/content"]',
-          ],
-        },
-      ],
-    },
-    {
-      key: 20,
-      name: '讲ai进行到底-去浏览',
-      forcedTime: 60000,
-      matchRoot: true,
-      matchDelay: 1000,
-      resetMatch: 'activity',
-      activityIds: ['com.jd.health.webplugin.web.WebActivity'],
-      rules: [
-        {
-          key: 20,
-          name: '去浏览',
-          actionDelay: 2000,
-          matches: [
-            '@[text="去浏览"][clickable=true] <n View <n View <n View <n View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < WebView < FrameLayout < FrameLayout < LinearLayout <n ViewGroup < FrameLayout <n ViewGroup < [id="android:id/content"]',
-          ],
-        },
-        {
-          key: 11,
-          name: '去抽奖',
-          actionDelay: 2000,
-          matches: [
-            '@[text="去抽奖"][clickable=true] <n View <n View < View < View <n View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < WebView < FrameLayout < FrameLayout < LinearLayout <n ViewGroup < FrameLayout <n ViewGroup < [id="android:id/content"]',
-          ],
-          excludeMatches: [
-            '@[text="去浏览"][clickable=true] <n View <n View <n View <n View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < WebView < FrameLayout < FrameLayout < LinearLayout <n ViewGroup < FrameLayout <n ViewGroup < [id="android:id/content"]',
           ],
         },
       ],
