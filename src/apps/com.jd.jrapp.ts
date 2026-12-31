@@ -245,7 +245,6 @@ export default defineGkdApp({
             'View - @TextView[clickable=true] < View <n View < View < View < WebView < * < [vid="webview"]', //彩票频道
             'TextView - @TextView[clickable=true] < View < View < View < WebView < * < [vid="webview"]', //对口令赢苹果18Pro
             'TextView - @Button[clickable=true] < View < View < [id="root"] < WebView < * < [vid="webview"]', //现金抽抽乐
-            '[text="03e6058058b35dde"] < @View[clickable=true] < View <n View < View < View < WebView < * < [vid="webview"]', //天天来提额
             '@ImageView[width=height][clickable=true] < ViewGroup < ViewGroup < ViewGroup <n ViewGroup < ViewGroup <n SlideFrameLayout < [id="android:id/content"]', //看社区达人
             'TextView - @TextView[clickable=true] < View < View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < * < [vid="webview"]', //逛家电家居频道
           ],
@@ -263,6 +262,8 @@ export default defineGkdApp({
           anyMatches: [
             'TextView - @TextView < View <n View < View < View < View <n View < WebView < * < [vid="webview"]', //浏览基金圈 结交同路人
             'TextView - @TextView[clickable=true] < View <n View < [id="joyai-root"] < View < WebView < * < [vid="webview"]', //逛测财运智能体
+            '[text="03e6058058b35dde"] < @View[clickable=true] < View <n View < View < View < WebView < * < [vid="webview"]', //天天来提额
+            '[text="03e6058058b35dde"] < @View[clickable=true] < View <n View < View <n View < View < View < View < WebView < * < [vid="webview"]', //天天来提额
             'TextView - @TextView[clickable=true] < View < View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < * < [vid="webview"]', //京东频道
             'TextView - @TextView[clickable=true] < View < View < View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < * < [vid="webview"]', //京东频道
             '@ImageView[width=height] < ViewGroup[clickable=true] < ViewGroup < ViewGroup <n ViewGroup < ViewGroup < ViewGroup <n ViewGroup < ViewGroup < FrameLayout < [vid="fragment_container"]', //逛逛理财频道领黄金豆
@@ -1297,7 +1298,7 @@ export default defineGkdApp({
           preKeys: [6],
           key: 7,
           name: '赚鹅粮-领',
-          matches: [
+          anyMatches: [
             '@[text="领"][clickable=true] <n View <n View <n View < View < View < WebView < * < [vid="webview"]',
             '@[text="领"][clickable=true] <n View <n View <n View < View <n View < View < View < View < WebView < * < [vid="webview"]',
           ],
@@ -2514,6 +2515,7 @@ export default defineGkdApp({
           preKeys: [11, 12],
           key: 12,
           name: '鹅宝AI-<',
+          action: 'back',
           actionDelay: 5000,
           anyMatches: [
             '@[desc="back"] < View[clickable=true] + [text="鹅宝AI"] <n View < View <n View <n View < View < View < WebView < * < [vid="webview"]',
