@@ -57,11 +57,10 @@ export default defineGkdApp({
           activityIds: ['.ui.activity.MainActivity'],
         },
         {
-          preKeys: [0],
           key: 1,
           name: '恭喜您领取成功-开心收下',
           matches: [
-            'ImageView[index=parent.childCount.minus(1)] < ViewGroup - @ViewGroup - [text="京豆"] - TextView - ImageView < ViewGroup < ViewGroup < ViewGroup < FrameLayout < [id="android:id/content"]',
+            'ImageView[index=parent.childCount.minus(1)] < ViewGroup - @ViewGroup - [text="京豆"] - [text~="[0-9]"] - ImageView < ViewGroup < ViewGroup < ViewGroup < FrameLayout < [id="android:id/content"]',
           ],
           activityIds: ['com.jd.health.react.JDReactMainActivity'],
         },
