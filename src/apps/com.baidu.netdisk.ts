@@ -902,6 +902,7 @@ export default defineGkdApp({
           preKeys: [30],
           key: 0,
           name: '领取奖励',
+          action: 'back',
           matches: [
             '[vid="tv_title"] - [vid="gif_lottie_view"] - [vid="iv_close"] < [vid="layout_content"] <n @[vid="layout_drag"][clickable=true]',
           ],
@@ -1273,6 +1274,7 @@ export default defineGkdApp({
           preKeys: [40],
           key: 11,
           name: '浏览书城小说30s',
+          action: 'back',
           matches: [
             '[vid="tv_title"] <n [vid="layout_content"] <n ViewGroup <n @[vid="layout_drag"][clickable=true]',
           ],
@@ -1284,6 +1286,7 @@ export default defineGkdApp({
           preKeys: [40],
           key: 12,
           name: '去逛逛游戏频道',
+          action: 'back',
           matches: [
             '@TextView[clickable=true] - TextView[clickable=true] < View <n WebView < * < [vid="content_webview"]',
           ],
@@ -1295,6 +1298,7 @@ export default defineGkdApp({
           preKeys: [40],
           key: 13,
           name: '浏览短剧30s',
+          action: 'back',
           matches: [
             '[text="任务完成"][vid="tv_title"] <n [vid="layout_content"] <n ViewGroup <n @[vid="layout_drag"][clickable=true]',
           ],
