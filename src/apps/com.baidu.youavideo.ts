@@ -75,6 +75,7 @@ export default defineGkdApp({
       rules: [
         {
           key: 0,
+          name: '立即签到',
           anyMatches: [
             '@[text="立即签到"][clickable=true] <n View < View <n WebView < WebView < [vid="fl_web_view"]',
             '@[text="立即签到"][clickable=true] <n View < View <n WebView < WebView < FrameLayout < [vid="fl_web_view"]',
@@ -82,6 +83,7 @@ export default defineGkdApp({
         },
         {
           key: 1,
+          name: '我知道了',
           anyMatches: [
             '@[text="我知道了"][clickable=true] <n View < View <n WebView < WebView < [vid="fl_web_view"]',
             '@[text="我知道了"][clickable=true] <n View < View <n WebView < WebView < FrameLayout < [vid="fl_web_view"]',
@@ -99,10 +101,11 @@ export default defineGkdApp({
       rules: [
         {
           key: 0,
+          name: '去完成',
           actionDelay: 2000,
           anyMatches: [
-            '[text="去完成"] -n [text!~=".*(邀请|购买|领云钻|相册|天天).*"] < @View < View <n WebView < WebView < [vid="fl_web_view"]',
-            '[text="去完成"] -n [text!~=".*(邀请|购买|领云钻|相册|天天).*"] < @View < View <n WebView < WebView < FrameLayout < [vid="fl_web_view"]',
+            '[text="去完成"] -n [text!~=".*(邀请|购买|相册|天天).*"] < @View < View <n WebView < WebView < [vid="fl_web_view"]',
+            '[text="去完成"] -n [text!~=".*(邀请|购买|相册|天天).*"] < @View < View <n WebView < WebView < FrameLayout < [vid="fl_web_view"]',
           ],
           excludeMatches: [
             '@TextView[clickable=true] < View < View <n WebView < WebView < [vid="fl_web_view"]',
@@ -112,7 +115,7 @@ export default defineGkdApp({
         },
         {
           key: 1,
-          name: '去苏宁易购领云钻',
+          name: '去苏宁易购领云钻-<',
           actionDelay: 3000,
           matches: [
             '[text="下载中间页 : 苏宁易购手机版"][vid="title_bar_tv"] - @[vid="title_bar_left_img"][clickable=true] < [vid="title_bar_normal_root"]',
@@ -122,7 +125,7 @@ export default defineGkdApp({
       ],
     },
     {
-      scopeKeys: [300, 301, 500, 501],
+      scopeKeys: [500, 501],
       key: 3,
       name: '福利中心-去完成-分享一个相册',
       forcedTime: 60000,
@@ -132,21 +135,23 @@ export default defineGkdApp({
       rules: [
         {
           key: 0,
+          name: '去完成',
           actionDelay: 2000,
           anyMatches: [
             '[text="去完成"] -n [text="分享一个相册"] < @View < View <n WebView < WebView < [vid="fl_web_view"]',
             '[text="去完成"] -n [text="分享一个相册"] < @View < View <n WebView < WebView < FrameLayout <  [vid="fl_web_view"]',
           ],
           excludeMatches: [
-            '[text="去完成"] -n [text!~=".*(邀请|购买|领云钻|相册|天天).*"] < @View < View <n WebView < WebView < [vid="fl_web_view"]',
-            '[text="去完成"] -n [text!~=".*(邀请|购买|领云钻|相册|天天).*"] < @View < View <n WebView < WebView < FrameLayout < [vid="fl_web_view"]',
+            '[text="去完成"] -n [text!~=".*(邀请|购买|相册|天天).*"] < @View < View <n WebView < WebView < [vid="fl_web_view"]',
+            '[text="去完成"] -n [text!~=".*(邀请|购买|相册|天天).*"] < @View < View <n WebView < WebView < FrameLayout < [vid="fl_web_view"]',
           ],
           activityIds: ['.operate.ui.view.activity.TaskCenterActivity'],
         },
         {
-          preKeys: [0, 300, 301, 500, 501],
+          preKeys: [0, 500, 501],
           key: 1,
-          actionDelay: 5000,
+          name: '相册-选择',
+          actionDelay: 3000,
           matches: [
             '[text="未命名"][vid="tv_album_name"] <n @ViewGroup[clickable=true] <n [vid="rv_album_list"] < FrameLayout <n ViewGroup < ViewGroup < FrameLayout <n LinearLayout < [vid="fl_content"]',
           ],
@@ -155,27 +160,34 @@ export default defineGkdApp({
         {
           preKeys: [1],
           key: 2,
-          matches: ['@[text="邀请共享"][vid="tv_invite"]'],
+          name: '相册-邀请共享',
+          matches: [
+            '@[text="邀请共享"][vid="tv_invite"] <n RelativeLayout < LinearLayout < FrameLayout < ViewGroup < ViewGroup < ViewGroup < [id="android:id/content"]',
+          ],
           activityIds: ['.cloudalbum.ui.activity.AlbumDetailActivity'],
         },
         {
           preKeys: [2],
           key: 3,
-          matches: ['@[text="微信"][vid="share_icon_weixin"]'],
+          name: '相册-分享-微信',
+          matches: [
+            '@[text="微信"][vid="share_icon_weixin"] < LinearLayout < HorizontalScrollView <n LinearLayout <n ViewGroup < [id="android:id/content"]',
+          ],
           activityIds: ['.share.ui.view.activity.ShareMediaActivity'],
         },
         {
           key: 4,
+          name: '相册-分享-×',
           actionDelay: 2000,
           matches: [
-            '@[vid="iv_close"] <n FrameLayout < [vid="ll_share"] <n [vid="root_view"] < [id="android:id/content"]',
+            '@[vid="iv_close"] <n FrameLayout < LinearLayout <n ViewGroup < [id="android:id/content"]',
           ],
           activityIds: ['.share.ui.view.activity.ShareMediaActivity'],
         },
         {
           preKeys: [4],
           key: 5,
-          actionDelay: 3000,
+          name: '相册-<',
           matches: [
             '@[vid="title_bar_left_img"][clickable=true] < ViewGroup <  LinearLayout < LinearLayout < FrameLayout < ViewGroup <n ViewGroup < ViewGroup < [id="android:id/content"]',
           ],
@@ -184,6 +196,7 @@ export default defineGkdApp({
         {
           preKeys: [5],
           key: 6,
+          name: '相册-福利中心',
           matches: [
             '@[vid="title_bar_pm_task_center"][clickable=true] <n ViewGroup <n LinearLayout < [vid="fl_content"]',
           ],
@@ -192,7 +205,7 @@ export default defineGkdApp({
       ],
     },
     {
-      scopeKeys: [300, 301, 500, 501],
+      scopeKeys: [500, 501],
       key: 4,
       name: '福利中心-去完成-创建一个新相册',
       forcedTime: 60000,
@@ -202,6 +215,7 @@ export default defineGkdApp({
       rules: [
         {
           key: 0,
+          name: '去完成',
           actionDelay: 2000,
           anyMatches: [
             '[text="去完成"] -n [text="创建一个新相册"] < @View < View <n WebView < WebView < [vid="fl_web_view"]',
@@ -214,9 +228,10 @@ export default defineGkdApp({
           activityIds: ['.operate.ui.view.activity.TaskCenterActivity'],
         },
         {
-          preKeys: [0, 300, 301, 500, 501],
+          preKeys: [0, 500, 501],
           key: 1,
-          actionDelay: 5000,
+          name: '新建',
+          actionDelay: 3000,
           matches: [
             '@[text="新建"][vid="tv_create_album"][clickable=true] <n LinearLayout <n LinearLayout < ViewGroup < ViewGroup < FrameLayout <n LinearLayout < [vid="fl_content"]',
           ],
@@ -225,14 +240,16 @@ export default defineGkdApp({
         {
           preKeys: [1],
           key: 2,
+          name: '立即创建',
           matches: [
-            '@[text="立即创建"][vid="tv_create_album"][clickable=true]',
+            '@[text="立即创建"][vid="tv_create_album"][clickable=true] <n ViewGroup < [id="android:id/content"]',
           ],
           activityIds: ['.cloudalbum.ui.activity.CreateAlbumActivity'],
         },
         {
           preKeys: [2],
           key: 3,
+          name: '相册-<',
           actionDelay: 3000,
           matches: [
             '@[vid="title_bar_left_img"][clickable=true] < ViewGroup <  LinearLayout < LinearLayout < FrameLayout < ViewGroup <n ViewGroup < ViewGroup < [id="android:id/content"]',
@@ -242,6 +259,7 @@ export default defineGkdApp({
         {
           preKeys: [3],
           key: 4,
+          name: '相册-福利中心',
           matches: [
             '@[vid="title_bar_pm_task_center"][clickable=true] <n ViewGroup <n LinearLayout < [vid="fl_content"]',
           ],
@@ -261,6 +279,7 @@ export default defineGkdApp({
         {
           preKeys: [0],
           key: 1,
+          name: '做同款',
           matches: [
             '[text="做同款"][vid="detail_black_icon_text"] - @[vid="detail_black_icon"][clickable=true] <n ViewGroup < [id="android:id/content"]',
           ],
@@ -493,6 +512,7 @@ export default defineGkdApp({
         {
           preKeys: [0],
           key: 1,
+          action: 'back',
           actionDelay: 5000,
           matches: [
             '[text="老照片一键修复"][vid="tv_title"] <n ViewGroup < [vid="scroll_content"] -n @[vid="detail_back"][clickable=true] < ViewGroup < [id="android:id/content"]',
@@ -513,6 +533,7 @@ export default defineGkdApp({
         {
           preKeys: [0],
           key: 1,
+          action: 'back',
           actionDelay: 6000,
           matches: [
             '[vid="taskFinishFloatView"] > @FrameLayout[clickable=true] >n [vid="buoy_close"] - [vid="buoy_container"] >n [vid="task_buoy_message"]',
@@ -571,7 +592,7 @@ export default defineGkdApp({
         },
       ],
     },
-    //看视频-com.bytedance.sdk.openadsdk.core.component.reward.activity.TTRewardVideoActivity
+    //看视频-com.byazt.*.Stub_Standard_Portrait_Activity
     {
       key: 20,
       name: '看视频-跳过',
@@ -580,114 +601,83 @@ export default defineGkdApp({
       matchDelay: 1000,
       resetMatch: 'activity',
       activityIds: [
-        'com.bytedance.sdk.openadsdk.core.component.reward.activity.TTRewardVideoActivity',
+        'com.byazt.dg.Stub_Standard_Portrait_Activity',
+        'com.byazt.dg.Stub_Standard_Activity',
+        'com.byazt.ff.Stub_Standard_Portrait_Activity',
+        'com.byazt.ff.Stub_Standard_Activity',
+        'com.byazt.gd.Stub_Standard_Portrait_Activity',
+        'com.byazt.gd.Stub_Standard_Activity',
+        'com.byazt.mw.Stub_Standard_Portrait_Activity',
+        'com.byazt.mw.Stub_Standard_Activity',
+        'com.byazt.sr.Stub_Standard_Portrait_Activity',
+        'com.byazt.sr.Stub_Standard_Activity',
+        'com.byazt.tj.Stub_Standard_Portrait_Activity',
+        'com.byazt.tj.Stub_Standard_Activity',
+        'com.byazt.xs.Stub_Standard_Portrait_Activity',
+        'com.byazt.xs.Stub_Standard_Activity',
+        'com.bytedance.sdk.openadsdk.stub.activity.Stub_Standard_Portrait_Activity',
         'com.bytedance.sdk.openadsdk.core.activity.base.TTWebPageActivity',
+        'com.bytedance.sdk.openadsdk.core.component.reward.activity.TTRewardVideoActivity',
         '.operate.ui.view.activity.TaskCenterActivity',
       ],
       rules: [
         {
           key: 0,
-          actionDelay: 1000,
           anyMatches: [
-            '@[text~="去体验|立即前往|立即前往加速|我要加速|我要立即领奖|我要直接拿奖励"] <<n * [text~="去体验[0-9]+秒可立即领奖"] +n [text$="跳过"]',
-            '@[text~="点击查看|立即领奖|我要加速领奖|我要直接拿奖励|恭喜获得神秘惊喜"] <<n * [text~="[0-9]+s"] + [text="｜跳过"]',
-            '@[text~="去体验[0-9]+秒立即领奖"] <<n * [text~="[0-9]s"] + [text="｜跳过"]',
-            '@[text~="我要立即领奖|我要减广告时长"] <<n * [text="svg%3e"] + [text~="再逛[0-9]+秒后可领奖"]',
-            '@View[clickable=true] - [text="reward_pop_get"] <<n * [text="svg%3e"] + [text~="再逛[0-9]+秒后可领奖"]',
+            'TextView - @TextView < View <n View < View - [id="reward-popup-lottie"] <n View < View < View < View <n View < View < View < View < View < WebView < WebView < FrameLayout < FrameLayout <n FrameLayout < FrameLayout < FrameLayout < FrameLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
+            'TextView - @TextView < View <n View < View < View - [id="reward-popup-lottie"] <n View < View < View < View <n View < View < View < View < View < WebView < WebView < FrameLayout < FrameLayout <n FrameLayout < FrameLayout < FrameLayout < FrameLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
+            '@TextView[index=parent.childCount.minus(1)] <n View < View <n View - [id="reward-popup-lottie"] <n View < View < View < View <n View < View < View < View < View < WebView < WebView < FrameLayout < FrameLayout <n FrameLayout < FrameLayout < FrameLayout < FrameLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
+            '@TextView[index=parent.childCount.minus(1)] <n View <n View <n View <n View - [id="reward-popup-lottie"] <n View < View < View < View <n View < View < View < View < View < WebView < WebView < FrameLayout < FrameLayout <n FrameLayout < FrameLayout < FrameLayout < FrameLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
+          ],
+          excludeMatches: [
+            '[text="跳过"] < @LinearLayout[clickable=true] -n [getChild(1).text="领取成功"] < LinearLayout <n LinearLayout < FrameLayout < FrameLayout < FrameLayout < FrameLayout < FrameLayout < FrameLayout < [id="android:id/content"]',
+            '@[text$="跳过"] -n [text="奖励已领取"] < View <n View < View <n View < View < View < View < View < WebView < WebView < FrameLayout < FrameLayout <n FrameLayout < FrameLayout < FrameLayout < FrameLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
           ],
         },
         {
           key: 1,
-          actionDelay: 15000,
-          anyMatches: [
-            '[text="已领取"] >n @[text="svg+xml;base64"]',
-            '@ImageView[clickable=true] < [getChild(1).text="应用详情"] +n [text="立即下载"]',
-            'LinearLayout > FrameLayout + FrameLayout > FrameLayout > WebView - FrameLayout > TextView + @ImageView[clickable=true] + View',
-            'LinearLayout > FrameLayout - LinearLayout > RelativeLayout > ImageView + @ImageView[clickable=true] + TextView + [text="反馈"]', //二级广告页
+          name: '再逛*秒后可领奖',
+          matches: [
+            'TextView[text~="可提前.*秒领奖"] <n @View <n View < View < View < View <n View < View < WebView < WebView < FrameLayout < FrameLayout < LinearLayout < FrameLayout < FrameLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
           ],
         },
         {
           key: 2,
-          action: 'back',
-          actionDelay: 15000,
-          matches: ['View - View - LinearLayout >n WebView > WebView > View'],
+          name: '去加速领奖',
+          matches: [
+            '@[text="去加速领奖"] <n View < View <n View < View <n View < View < WebView < WebView < FrameLayout < FrameLayout < LinearLayout < FrameLayout < FrameLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
+          ],
+          excludeMatches: [
+            'TextView[text~="可提前.*秒领奖"] <n @View -n [text!~="恭喜获得奖励"] < View < View < View < View <n View < View < WebView < WebView < FrameLayout < FrameLayout < LinearLayout < FrameLayout < FrameLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
+          ],
         },
         {
           key: 3,
-          actionDelay: 1000,
+          name: '二级广告页',
+          actionDelay: 15000,
           anyMatches: [
-            '@Image < * +n [text="限时奖励点击领取"]',
-            '@[getChild(0).text="3ca6ab446dec1c57"] + [getChild(0).text="恭喜获得优惠券"]',
-            '@[getChild(0).text="7b144c81c2cb181f"] -n [getChild(0).text="限时领取"]', //恭喜获得奖励-恭喜获得*元红包
-            '@[getChild(0).text="恭喜获得奖励"] + [getChild(1).getChild(1).text="以实际活动为准"]', //惊喜福利
-            '@TextView - [text="恭喜获得限时奖励"] < * + [getChild(1).getChild(1).text="以实际活动为准"]', //限时优惠权益
+            'View - @ImageView[width=height][clickable=true] - TextView < FrameLayout < FrameLayout < FrameLayout <n LinearLayout < [id="android:id/content"]',
+            '[text="反馈"] - TextView - @ImageView[width=height][clickable=true] - ImageView < RelativeLayout < LinearLayout < LinearLayout < [id="android:id/content"]',
           ],
         },
         {
           key: 4,
-          swipeArg: {
-            start: {
-              x: 'screenWidth*0.5',
-              y: 'screenHeight*0.75',
-            },
-            end: {
-              x: 'screenWidth*0.5',
-              y: 'screenHeight*0.25',
-            },
-            duration: 1000,
-          },
-          matches: [
-            '[getChild(0).text="需要下滑浏览更多才能领取奖励哦"] - [id="root"] > [id="app"] > @[id="_scrollView"][childCount>1]',
+          name: '弹窗广告',
+          anyMatches: [
+            '@Image < View <n View < View < View < View < View <n WebView < WebView < FrameLayout < FrameLayout < LinearLayout < FrameLayout < FrameLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
+            '[text="以实际活动为准"] - [text="限时优惠权益"] < View <n View - @[getChild(0).text~="恭喜获得.*奖励"] <n View < View < View < View < View <n View < View < View < View < View < WebView < WebView < FrameLayout < FrameLayout <n FrameLayout < FrameLayout < FrameLayout < FrameLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
+            '[text="以实际活动为准"] - [text="限时优惠权益"] < View <n View - @[getChild(0).text~="恭喜获得奖励"] < View < View + [getChild(0).text="具体情况以APP内为准"] <n View < View < View < View < View <n View < View < View < View < View < WebView < WebView < FrameLayout < FrameLayout <n FrameLayout < FrameLayout < FrameLayout < FrameLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
           ],
         },
         {
           key: 5,
           matches: [
-            '[getChild(0).text="需要下滑浏览更多才能领取奖励哦"] - [id="root"] > [id="app"] > [id="_scrollView"][childCount=1] >n @TextView',
+            '@[text="我知道了"] <n View < View <n View < View < WebView < WebView < FrameLayout < FrameLayout < LinearLayout < FrameLayout < FrameLayout <n FrameLayout <n FrameLayout < [id="android:id/content"]',
           ],
         },
         {
           key: 6,
-          actionDelay: 1000,
-          anyMatches: [
-            '@[text$="跳过"] -n [text="奖励已领取"]',
-            '@RelativeLayout[clickable=true] <<n * + * [text="svg%3e"] + [text="奖励已领取"]',
-          ],
-        },
-        {
-          key: 7,
-          excludeMatches: [
-            '[text~="再逛[0-9]+秒后可领奖"] - [text="svg%3e"]',
-            '[text~="[0-9]+秒"] - [text="Rkt+ZKm7ZwiYnxjnD71pWy80P5LJAAAAAElFTkSuQmCC"]',
-          ],
-          actionDelay: 1000,
-          matches: [
-            'FrameLayout - FrameLayout - FrameLayout >n @RelativeLayout[clickable=true]',
-          ],
-        },
-      ],
-    },
-    {
-      key: 21,
-      name: '看视频-下滑',
-      forcedTime: 60000,
-      matchRoot: true,
-      matchDelay: 1000,
-      resetMatch: 'activity',
-      activityIds: [
-        'com.bytedance.sdk.openadsdk.core.component.reward.activity.TTRewardVideoActivity',
-      ],
-      rules: [
-        {
-          key: 0,
-          anyMatches: [
-            '@[text="icon-close.e3e3211b"] -n [getChild(0).text="限时领取"]', //恭喜获得优惠券
-            '@[getChild(0).text="1301a2d542c5e480"] < * + [text="倒计时后将放弃优惠券"]',
-            '@[getChild(0).text="7b144c81c2cb181f"] -n [getChild(0).text="限时领取"]', //恭喜获得奖励-恭喜获得*元红包
-          ],
-        },
-        {
-          key: 1,
+          name: '下滑',
           swipeArg: {
             start: {
               x: 'screenWidth*0.5',
@@ -699,188 +689,62 @@ export default defineGkdApp({
             },
             duration: 1000,
           },
-          actionCd: 1000,
-          matches: [
-            '[text="需要下滑浏览更多才能领取奖励哦"] - [id="root"] > @[id="app"]',
-          ],
-        },
-        {
-          key: 2,
+          actionCd: 3000,
           anyMatches: [
-            '@[text="svg%3e"] <<n * +n * [text="已发放"]',
-            '@RelativeLayout[clickable=true] <<n * + * [text="已发放"]',
-            '[id="root"] > [id="app"] >n @[text="svg%3e"] +n [text="搜索"]',
+            '@[id*="scrollView"][childCount>1] <n View < View +n [getChild(0).text="需要下滑浏览更多才能领取奖励哦"] <n WebView < WebView < FrameLayout < FrameLayout < LinearLayout < FrameLayout < FrameLayout <n FrameLayout <n FrameLayout < [id="android:id/content"]',
+            '[text~=".*:.*"] <n View - @View <n View < View + [text="需要下滑浏览更多才能领取奖励哦"] <n WebView < WebView < FrameLayout < FrameLayout < LinearLayout < FrameLayout < FrameLayout <n FrameLayout <n FrameLayout < [id="android:id/content"]',
+          ],
+          excludeMatches: [
+            '@[text="我知道了"] <n View < View <n View < View < WebView < WebView < FrameLayout < FrameLayout < LinearLayout < FrameLayout < FrameLayout <n FrameLayout <n FrameLayout < [id="android:id/content"]',
           ],
         },
-      ],
-    },
-    {
-      key: 22,
-      name: '看视频-礼包',
-      forcedTime: 60000,
-      matchRoot: true,
-      actionMaximum: 1,
-      matchDelay: 1000,
-      resetMatch: 'activity',
-      rules: [
         {
+          key: 7,
+          name: '下滑-立即打开',
           matches: [
-            '[text="跳过"] < @LinearLayout[clickable=true] -n LinearLayout > ImageView + [text="领取成功"]',
-          ],
-          activityIds: [
-            'com.bytedance.sdk.openadsdk.core.component.reward.activity.TTRewardVideoActivity',
+            'TextView < @View <n View <n View <n View < [id="_scrollView"][childCount=1] <n View < View + [getChild(0).text="需要下滑浏览更多才能领取奖励哦"] <n WebView < WebView < FrameLayout < FrameLayout < LinearLayout < FrameLayout < FrameLayout <n FrameLayout <n FrameLayout < [id="android:id/content"]',
           ],
         },
-      ],
-    },
-    {
-      key: 23,
-      name: '看视频-礼包-恭喜提前获得奖励',
-      forcedTime: 60000,
-      matchRoot: true,
-      actionMaximum: 1,
-      matchDelay: 1000,
-      resetMatch: 'activity',
-      activityIds: [
-        'com.bytedance.sdk.openadsdk.core.component.reward.activity.TTRewardVideoActivity',
-      ],
-      rules: [
         {
-          key: 0,
-          matches: ['@[text="svg%3e"][text="广告"]'],
+          key: 8,
+          name: '跳过',
+          anyMatches: [
+            '[text="跳过"] < @LinearLayout[clickable=true] -n [getChild(1).text="领取成功"] < LinearLayout <n LinearLayout < FrameLayout < FrameLayout < FrameLayout < FrameLayout < FrameLayout < FrameLayout < [id="android:id/content"]',
+            '@[text$="跳过"] -n [text="奖励已领取"] < View <n View < View <n View < View < View < View < View < WebView < WebView < FrameLayout < FrameLayout <n FrameLayout < FrameLayout < FrameLayout < FrameLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
+          ],
         },
         {
-          preKeys: [0],
-          key: 1,
-          matches: ['@[text="｜跳过"] -n [text="奖励已领取"]'],
+          key: 9,
+          name: '跳过-试玩*秒获得奖励',
+          actionDelay: 5000,
+          anyMatches: [
+            '@[text$="跳过"] -n [text~="试玩.*秒获得奖励"] < View <n View < View <n View < View < View < View < View < WebView < WebView < FrameLayout < FrameLayout <n FrameLayout < FrameLayout < FrameLayout < FrameLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
+          ],
         },
-      ],
-    },
-    {
-      key: 24,
-      name: '看视频-跳过-×-立即领取+恭喜获得奖励',
-      forcedTime: 60000,
-      matchRoot: true,
-      actionMaximum: 1,
-      matchTime: 20000,
-      resetMatch: 'activity',
-      rules: [
         {
+          key: 10,
+          name: '残忍离开',
+          anyMatches: [
+            '@[text="残忍离开"][clickable=true] <n ViewGroup <n ViewGroup < FrameLayout < FrameLayout < [id="android:id/content"]',
+          ],
+        },
+        {
+          key: 11,
+          name: '返回-<',
+          anyMatches: [
+            '@RelativeLayout[clickable=true] < FrameLayout < FrameLayout < FrameLayout < FrameLayout < FrameLayout < FrameLayout < [id="android:id/content"]',
+            'View - @[text="svg%3e"] < View <n View < View < View < WebView < WebView < FrameLayout < FrameLayout < LinearLayout < FrameLayout < FrameLayout <n FrameLayout <n FrameLayout < [id="android:id/content"]',
+          ],
+          excludeMatches: [
+            '@[text~="再逛.*秒后可领奖"] <n View < View < View < WebView < WebView < FrameLayout < FrameLayout < LinearLayout < FrameLayout < FrameLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
+            '[text~=".*:.*"] <n View - @View <n View < View < WebView < WebView < FrameLayout < FrameLayout < LinearLayout < FrameLayout < FrameLayout <n FrameLayout <n FrameLayout < [id="android:id/content"]',
+          ],
+        },
+        {
+          key: 12,
+          name: '×',
           matches: [
-            '@Image < View +n [text="立即领取"] -n [text="恭喜获得奖励"]',
-          ],
-          activityIds: [
-            'com.bytedance.sdk.openadsdk.core.component.reward.activity.TTRewardVideoActivity',
-          ],
-        },
-      ],
-    },
-    {
-      key: 25,
-      name: '看视频-跳过-×-立即领取+立即下载',
-      forcedTime: 60000,
-      matchRoot: true,
-      actionMaximum: 1,
-      matchDelay: 1000,
-      resetMatch: 'activity',
-      activityIds: [
-        'com.bytedance.sdk.openadsdk.core.component.reward.activity.TTRewardVideoActivity',
-      ],
-      rules: [
-        {
-          key: 0,
-          matches: ['@Image < View +n [text="立即领取"] [text="恭喜获得奖励"]'],
-        },
-        {
-          preKeys: [0],
-          key: 1,
-          actionDelay: 10000,
-          matches: [
-            '@ImageView[clickable=true] < [getChild(1).text="应用详情"] +n [text="立即下载"]',
-          ],
-        },
-      ],
-    },
-    {
-      key: 26,
-      name: '看视频-温馨提示-去领取奖励',
-      forcedTime: 60000,
-      matchRoot: true,
-      actionMaximum: 1,
-      matchTime: 10000,
-      resetMatch: 'activity',
-      rules: [
-        {
-          matches: ['@[text="去领取奖励"] -n * [text="温馨提示"]'],
-          snapshotUrls: ['https://i.gkd.li/i/23547170'],
-          activityIds: [
-            'com.bytedance.sdk.openadsdk.core.component.reward.activity.TTRewardVideoActivity',
-          ],
-        },
-      ],
-    },
-    {
-      key: 27,
-      name: '看视频-限时砍一刀领奖励-×',
-      forcedTime: 60000,
-      matchRoot: true,
-      actionMaximum: 1,
-      matchTime: 10000,
-      resetMatch: 'activity',
-      rules: [
-        {
-          matches: [
-            '@[text="d93aea9c27398a77"] -n [text="点击宝刀,有机会获得奖励"] <<n * [text="｜跳过"]',
-          ],
-          activityIds: [
-            'com.bytedance.sdk.openadsdk.core.component.reward.activity.TTRewardVideoActivity',
-          ],
-        },
-      ],
-    },
-    {
-      key: 28,
-      name: '看视频-跳过-*秒',
-      forcedTime: 60000,
-      matchRoot: true,
-      actionMaximum: 1,
-      matchDelay: 1000,
-      resetMatch: 'activity',
-      rules: [
-        {
-          key: 0,
-          matches: [
-            '[text~="试玩[0-9]+秒获得奖励|看[0-9]+秒/安装应用立即领奖"] +n @[text="跳过"]',
-          ],
-          activityIds: [
-            'com.bytedance.sdk.openadsdk.core.component.reward.activity.TTRewardVideoActivity',
-          ],
-        },
-        {
-          preKeys: [0],
-          key: 1,
-          matches: [
-            '[desc="button_container"] > [text="继续试玩"] + @[text="残忍离开"][clickable=true]',
-          ],
-          activityIds: ['com.byazt.ff.Stub_Standard_Portrait_Activity'],
-        },
-      ],
-    },
-    {
-      key: 29,
-      name: '看视频-广告-反馈 ×',
-      forcedTime: 60000,
-      matchRoot: true,
-      actionMaximum: 1,
-      matchTime: 10000,
-      resetMatch: 'activity',
-      rules: [
-        {
-          matches: [
-            'ImageView < LinearLayout[clickable=true] < @LinearLayout[clickable=true] - FrameLayout > [text="反馈"]',
-          ],
-          activityIds: [
-            'com.bytedance.sdk.openadsdk.core.component.reward.activity.TTRewardVideoActivity',
+            'ImageView[width=height][index=parent.childCount.minus(1)] < @LinearLayout[clickable=true] < LinearLayout <n LinearLayout < FrameLayout < FrameLayout < FrameLayout < FrameLayout < FrameLayout < FrameLayout < [id="android:id/content"]',
           ],
         },
       ],
@@ -920,31 +784,6 @@ export default defineGkdApp({
             '@[id$="wm_image_clear"][clickable=true] - [id$="wm_custom_web_container"]',
           ],
           activityIds: ['com.wangmai.appsdkdex.WMPortraitActivity'],
-        },
-      ],
-    },
-    //会员支付类
-    {
-      key: 300,
-      name: '随心卡会员',
-      forcedTime: 60000,
-      matchRoot: true,
-      resetMatch: 'activity',
-      rules: [
-        {
-          key: 300,
-          anyMatches: [
-            '@TextView[clickable=true] + View >n [text="立即使用"]',
-            '@TextView[clickable=true] - View >n [text="立即使用"]',
-            '@ImageButton[clickable=true] - * [text="立即开通"]',
-            '@[text="放弃优惠"][clickable=true] + [text="立即使用"]',
-            '[text="v2_vip_icon.0cf7e01a"] - @[text="MYOtKBLsCY8AAAAASUVORK5CYII="][clickable=true] < * +n * [text="立即开通"]',
-          ],
-          activityIds: [
-            '.app.ui.SplashActivity',
-            '.vip.ui.VipWebActivity',
-            '.vip.ui.VipPayWebDialogActivity',
-          ],
         },
       ],
     },
@@ -1207,10 +1046,12 @@ export default defineGkdApp({
             '@[vid="iv_close"] <n FrameLayout < [vid="rl_root"] < [id="android:id/content"]',
             '@[vid="close"][clickable=true] <n LinearLayoutCompat < [vid="rl_root"] < [id="android:id/content"]',
             '@[vid="dialog_home_pop_close_button"][clickable=true] < LinearLayout < [vid="rl_root"] < [id="android:id/content"]',
+            '@ImageButton[index=parent.childCount.minus(1)][clickable=true] <n View < WebView < WebView < FrameLayout < [vid="fl_web_view"]',
+            '@TextView[width=height][index=parent.childCount.minus(1)][clickable=true] <n View <n View < WebView < WebView < FrameLayout < [vid="fl_web_view"]',
           ],
           activityIds: [
-            '.app.ui.SplashActivity',
             '.home.view.HomeActivity',
+            '.app.ui.SplashActivity',
             '.vip.ui.VipWebActivity',
             '.vip.ui.VipPayWebDialogActivity',
             '.splash.ui.CoveredSplashAdvertiseActivity',
