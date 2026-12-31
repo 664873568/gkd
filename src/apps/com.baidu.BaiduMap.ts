@@ -314,7 +314,8 @@ export default defineGkdApp({
             '@Image[index=parent.childCount.minus(1)] < View < View < View < View[clickable=true] <n View <n View <n View < View < View < WebView < WebView < [vid="frameLayout1"]',
           ],
           excludeMatches: [
-            '@[text="已投100"] < View <n View <n View <n View < View < View < WebView < WebView < [vid="frameLayout1"]',
+            '@[text$="已投[0-9]{3,}"] <n View <n View <n View < View < View < WebView < WebView < [vid="frameLayout1"]',
+            '@[text$="已投[0-9]{3,}"] < View <n View <n View <n View < View < View < WebView < WebView < [vid="frameLayout1"]',
             '@[text="免费投币"][clickable=true] <n View <n View <n View < View < View < WebView < WebView < [vid="frameLayout1"]',
             '@[text="免费投币"] < View[clickable=true] <n View - TextView < View <n View <n View < View < WebView < WebView < [vid="frameLayout1"]',
           ],
@@ -328,8 +329,8 @@ export default defineGkdApp({
           ],
           excludeMatches: [
             '[text="再来一轮"] <n View + @TextView[clickable=true] <n View <n View <n View < View < WebView < WebView < [vid="frameLayout1"]',
-            '@[text$="已投100"] <n View <n View <n View < View < View < WebView < WebView < [vid="frameLayout1"]',
-            '@[text="已投100"] < View <n View <n View <n View < View < View < WebView < WebView < [vid="frameLayout1"]',
+            '@[text$="已投[0-9]{3,}"] <n View <n View <n View < View < View < WebView < WebView < [vid="frameLayout1"]',
+            '@[text$="已投[0-9]{3,}"] < View <n View <n View <n View < View < View < WebView < WebView < [vid="frameLayout1"]',
           ],
         },
         {
@@ -523,7 +524,7 @@ export default defineGkdApp({
         },
         {
           key: 3,
-          name: '恭喜获得-×',
+          name: '恭喜获得金币奖励-再抽一次-×',
           actionDelay: 3000,
           matches: [
             '@Button[desc="关闭"][clickable=true] < View <n View < View <n View < View < View < WebView < WebView < [vid="frameLayout1"]',
@@ -531,16 +532,6 @@ export default defineGkdApp({
         },
         {
           key: 4,
-          name: '再抽一次-×',
-          matches: [
-            '[text~="再抽一次.*抽后必得.*金币"] -n @Button[desc="关闭"][clickable=true] < View <n View < View <n View < View < View < WebView < WebView < [vid="frameLayout1"]',
-          ],
-          excludeMatches: [
-            '@[text~="浏览页面得次数.*[0-2]/3(?!.*支付宝).*去完成"][clickable=true] <n ListView <n View <n View < View < View < WebView < WebView < [vid="frameLayout1"]',
-          ],
-        },
-        {
-          key: 5,
           name: '返回<',
           actionDelay: 5000,
           matches: [
@@ -737,6 +728,7 @@ export default defineGkdApp({
           actionDelay: 2000,
           anyMatches: [
             '[text="立即领取"] - @TextView[clickable=true] - View < WebView < WebView < [vid="frameLayout1"]',
+            '@[desc="关闭"][clickable=true] <n View < View <n View <n View < View < View < WebView < WebView < [vid="frameLayout1"]',
             '@TextView[clickable=true] - View - View < View < View - TextView < View <n View < WebView < WebView < [vid="frameLayout1"]',
           ],
         },
@@ -746,9 +738,10 @@ export default defineGkdApp({
           name: '返回',
           action: 'back',
           anyMatches: [
-            '[vid="btn_clear_page"] -n @[desc="返回"][vid="iv_first_back"][clickable=true] < ViewGroup < LinearLayout <n ViewGroup < FrameLayout <n ViewGroup < FrameLayout <n [vid="fragment_container"]',
-            '[text="规则"] - [text="分享"] - TextView - @[clickable=true][clickable=true] < View < View < View < View < View < WebView < WebView < [vid="frameLayout1"]',
             '[desc="backBtn"] < @View[clickable=true] < View < View < View < WebView < WebView < [vid="frameLayout1"]',
+            '[desc="backBtn"] < @View[clickable=true] < View < View <n View < View < View < WebView < WebView < [vid="frameLayout1"]',
+            '[text="规则"] - [text="分享"] - TextView - @[clickable=true][clickable=true] < View < View < View < View < View < WebView < WebView < [vid="frameLayout1"]',
+            '[vid="btn_clear_page"] -n @[desc="返回"][vid="iv_first_back"][clickable=true] < ViewGroup < LinearLayout <n ViewGroup < FrameLayout <n ViewGroup < FrameLayout <n [vid="fragment_container"]',
           ],
         },
         {
@@ -861,23 +854,23 @@ export default defineGkdApp({
         },
         {
           key: 1,
-          name: '恭喜获得*金币-(*领|膨胀到)*金币-×',
+          name: '恭喜获得*金币-(*领|膨胀到)*金币',
           matches: [
             '@[text~="(.*领|膨胀到)[0-9]{3,}金币"] < View <n View < View < AlertDialog <n View <n WebView < WebView < [vid="frameLayout1"]',
           ],
         },
         {
           key: 2,
-          name: '恭喜获得金币奖励 已膨胀*金币-开心收下',
+          name: '恭喜获得金币奖励-*领*金币-×',
           matches: [
-            '@[text="开心收下"] < View <n View < View < AlertDialog <n View <n WebView < WebView < [vid="frameLayout1"]',
+            '@TextView - [getChild(0).text~=".*领[0-9]{2,}金币"] <n View < View < AlertDialog <n View <n WebView < WebView < [vid="frameLayout1"]',
           ],
         },
         {
           key: 3,
-          name: '恭喜获得金币奖励 已膨胀*金币-*领*金币-×',
+          name: '恭喜获得金币奖励 已膨胀*金币-开心收下',
           matches: [
-            '@TextView - [getChild(0).text~=".*领[0-9]{3,}金币"] <n View < View < AlertDialog <n View <n WebView < WebView < [vid="frameLayout1"]',
+            '@[text="开心收下"] < View <n View < View < AlertDialog <n View <n WebView < WebView < [vid="frameLayout1"]',
           ],
         },
       ],
