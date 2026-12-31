@@ -103,7 +103,7 @@ export default defineGkdApp({
           key: 12,
           actionDelay: 1000,
           matches: [
-            '[text="召唤科研专家"] < @View[clickable=true] < View <n View < View < View < View < ComposeView < [id="android:id/content"]',
+            '[text~="召唤.*专家"] < @View[clickable=true] < View <n View < View < View < View < ComposeView < [id="android:id/content"]',
           ],
         },
       ],
