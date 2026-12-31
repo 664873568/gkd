@@ -251,8 +251,9 @@ export default defineGkdApp({
           ],
           excludeMatches: [
             '@Button[clickable=true] - Image < View < View <n View < View <n View < [id="pcraft-container"] < View < WebView < * <n WebView <n [vid="trip_pull_container"]',
-            '@Button[text~=".*元|领取奖励"][clickable=true] -2 [text!~=".*微信.*"] <n View <n View < View <n View < View < View <n View < [id="pcraft-container"] < View < WebView < * <n WebView <n [vid="trip_pull_container"]',
             '[getChild(1).text="做任务赚能量"] - @Button[clickable=true] <n View <n View <n View < View <n View < [id="pcraft-container"] < View < WebView < * <n WebView <n [vid="trip_pull_container"]',
+            '@Button[text~=".*元|领取奖励"][clickable=true] -2 [text!~=".*微信.*"] <n View <n View < View <n View < View < View <n View < [id="pcraft-container"] < View < WebView < * <n WebView <n [vid="trip_pull_container"]',
+            '@Button[text!~=".*逛中国移动|.*读.*领奖励|.*猜对价格领奖励"][clickable=true] < View <n View -n Image < View < View < View <n View < [id="pcraft-container"] < View < WebView < * <n WebView <n [vid="trip_pull_container"]',
           ],
         },
       ],
@@ -520,6 +521,17 @@ export default defineGkdApp({
           ],
           excludeMatches: [
             '@[text~="去体验.*秒可直接拿奖励|.*s后可领取奖励"] <n RelativeLayout < RelativeLayout <n RelativeLayout <n RelativeLayout < [id="android:id/content"]',
+          ],
+        },
+        {
+          key: 7,
+          name: '弹窗-反馈-×',
+          actionDelay: 1000,
+          matches: [
+            'ImageView < RelativeLayout - @ImageView[width=height][clickable=true] <n RelativeLayout <n RelativeLayout < RelativeLayout < RelativeLayout < [id="android:id/content"]',
+          ],
+          excludeMatches: [
+            '@[text="已领取奖励"] <n RelativeLayout < RelativeLayout <n RelativeLayout <n RelativeLayout < [id="android:id/content"]',
           ],
         },
       ],
