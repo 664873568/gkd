@@ -212,7 +212,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0, 5, 50, 60,62],
+          preKeys: [0, 5, 50, 60, 62],
           key: 5,
           name: '浏览*s后 完成|已浏览完成 返回>',
           action: 'back',
@@ -293,7 +293,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0,13,60],
+          preKeys: [0, 13, 60],
           key: 13,
           name: '任务 已完成',
           action: 'back',
