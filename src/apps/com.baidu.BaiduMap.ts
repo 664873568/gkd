@@ -968,7 +968,7 @@ export default defineGkdApp({
           key: 1,
           name: '再逛*秒后可领奖',
           matches: [
-            'TextView[text~="可提前.*秒领奖"] <n @View <n View < View < View < View <n View < View < WebView < WebView < FrameLayout < FrameLayout < LinearLayout < FrameLayout < FrameLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
+            'TextView[text~="可提前.*秒领奖|返回刚才页面"] <n @View <n View < View < View < View <n View < View < WebView < WebView < FrameLayout < FrameLayout < LinearLayout < FrameLayout < FrameLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
           ],
         },
         {
