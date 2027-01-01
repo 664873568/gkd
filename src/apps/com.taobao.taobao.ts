@@ -313,8 +313,9 @@ export default defineGkdApp({
         },
         {
           key: 3,
-          name: '一键领取优惠|领取',
+          name: '去购买|一键领取优惠|领取',
           anyMatches: [
+            '[text="更多精选商品推荐"] - @TextView <n View < [id="J_u_root"] < View < WebView < * <n [id="com.taobao.taobao.triver_taobao:id/triver_webview_id"]',
             '@TextView - [id$="One-coupons-boom-container"] < View <n View < [id="J_u_root"] < View < WebView < * <n [id="com.taobao.taobao.triver_taobao:id/triver_webview_id"]',
             '@TextView < View < [id$="One-coupons-boom-container"] < View <n View < [id="J_u_root"] < View < WebView < * <n [id="com.taobao.taobao.triver_taobao:id/triver_webview_id"]',
             '@[text="领取"] <n View < View < [id$="One-coupons-boom-container"] < View <n View < [id="J_u_root"] < View < WebView < * <n [id="com.taobao.taobao.triver_taobao:id/triver_webview_id"]',
