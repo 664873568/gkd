@@ -2550,9 +2550,9 @@ export default defineGkdApp({
         },
         {
           key: 1,
-          name: '恭喜获得-×',
+          name: '弹窗-×',
           matches: [
-            '@[desc="关闭结果"][clickable=true] -n [text="恭喜获得"] < [name$="Dialog"] < View < View < View < WebView < * < [vid="webview"]',
+            '@[desc="关闭结果"][clickable=true] <n [name$="Dialog"] < View < View < View < WebView < * < [vid="webview"]',
           ],
         },
       ],
