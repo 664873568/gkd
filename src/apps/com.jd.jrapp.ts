@@ -1361,18 +1361,18 @@ export default defineGkdApp({
         {
           key: 0,
           name: '领',
-          matches: [
-            '@[text="领"][clickable=true] < View <n View < View < View < WebView < * < [vid="webview"]',
+          anyMatches: [
+            '@[text="领"][clickable=true] < View <n View < View <n View < View < View < View < WebView < * < [vid="webview"]',
           ],
           excludeMatches: [
-            '@[text="签到并喂食"][clickable=true] <n View <n View <n View < View < View < WebView < * < [vid="webview"]',
+            '@[text="签到并喂食"][clickable=true] <n View <n View < View <n View <n View < View < View < View < WebView < * < [vid="webview"]',
           ],
         },
         {
           key: 1,
           name: '签到并喂食',
-          matches: [
-            '@[text="签到并喂食"][clickable=true] <n View <n View <n View < View < View < WebView < * < [vid="webview"]',
+          anyMatches: [
+            '@[text="签到并喂食"][clickable=true] <n View <n View < View <n View <n View < View < View < View < WebView < * < [vid="webview"]',
           ],
         },
       ],
@@ -1390,12 +1390,12 @@ export default defineGkdApp({
           key: 0,
           name: '可领取',
           actionDelay: 2000,
-          matches: [
+          anyMatches: [
             '@TextView[clickable=true] +n [getChild(1).getChild(0).text="连喂3次"] <n View < View < View < View < WebView < * < [vid="webview"]',
           ],
           excludeMatches: [
-            '@[text="领"][clickable=true] < View <n View < View < View < WebView < * < [vid="webview"]',
-            '@[text="签到并喂食"][clickable=true] <n View <n View <n View < View < View < WebView < * < [vid="webview"]',
+            '@[text="领"][clickable=true] < View <n View < View <n View < View < View < View < WebView < * < [vid="webview"]',
+            '@[text="签到并喂食"][clickable=true] <n View <n View < View <n View <n View < View < View < View < WebView < * < [vid="webview"]',
           ],
         },
         {
@@ -1421,20 +1421,19 @@ export default defineGkdApp({
           name: '可领取',
           actionDelay: 2000,
           anyMatches: [
-            '[text="可领取"] < @View[clickable=true] < View <n View < View < View < WebView < * < [vid="webview"]',
-            '[text="可领取"] < @View[clickable=true] < View <n View <n View < View < View < WebView < * < [vid="webview"]',
+            '[text="可领取"] < @View[clickable=true] < View < View < View <n View < View < View < View < WebView < * < [vid="webview"]',
           ],
           excludeMatches: [
             '@TextView[clickable=true] < View + [getChild(0).getChild(0).text="可领取"] <n View < View < View < WebView < * < [vid="webview"]',
             '@TextView[clickable=true] - View[clickable=true] - [text~=".*g"] - View < View <n View < View < View <n View < View < View < WebView < * < [vid="webview"]',
-            '@[text="立即领取"][clickable=true] < View < View <n View < View < View < WebView < * < [vid="webview"]',
+            '@[text="立即领取"][clickable=true] < View < View <n View <n View < View < View < View < WebView < * < [vid="webview"]',
           ],
         },
         {
           key: 1,
           name: '登录有礼-立即领取',
           matches: [
-            '@[text="立即领取"][clickable=true] < View < View <n View < View < View < WebView < * < [vid="webview"]',
+            '@[text="立即领取"][clickable=true] < View < View <n View <n View < View < View < View < WebView < * < [vid="webview"]',
           ],
         },
       ],
@@ -1453,21 +1452,18 @@ export default defineGkdApp({
           name: '可领取',
           actionDelay: 2000,
           anyMatches: [
-            '[text="可领取"] - @View[clickable=true] <n View <n View < View < View < WebView < * < [vid="webview"]',
-            '[text="可领取"] - @View[clickable=true] <n View < View <n View < View < View < WebView < * < [vid="webview"]',
+            '[text="可领取"] - @View[clickable=true] - View < View < View <n View < View <n View < View < View < View < WebView < * < [vid="webview"]',
           ],
           excludeMatches: [
-            '[text="可领取"] < @View[clickable=true] < View <n View < View < View < WebView < * < [vid="webview"]',
-            '[text="可领取"] < @View[clickable=true] < View <n View <n View < View < View < WebView < * < [vid="webview"]',
-            '@[text="立即领取"][clickable=true] < View < View <n View < View < View < WebView < * < [vid="webview"]',
+            '[text="可领取"] < @View[clickable=true] < View < View < View <n View < View < View < View < WebView < * < [vid="webview"]',
+            '@[text="立即领取"][clickable=true] < View < View <n View <n View < View < View < View < WebView < * < [vid="webview"]',
           ],
         },
         {
           key: 1,
           name: '恭喜获得鹅粮奖励-收下喂鹅-×',
           anyMatches: [
-            '@TextView[clickable=true] - View[clickable=true] - [text~=".*g"] <n View <n View <n View < View < View < WebView < * < [vid="webview"]',
-            '@TextView[clickable=true] - View[clickable=true] - [text~=".*g"] <n View <n View <n View <n View < View < View < WebView < * < [vid="webview"]',
+            '@TextView[clickable=true] - View[clickable=true] - [text~=".*g"] - View < View <n View <n View < View <n View < View < View < View < WebView < * < [vid="webview"]',
           ],
         },
       ],
@@ -1486,22 +1482,19 @@ export default defineGkdApp({
           name: '点我收蛋',
           actionDelay: 2000,
           anyMatches: [
-            '[text="点我收蛋"] < @View[clickable=true] <n View <n View < View < View < View < WebView < * < [vid="webview"]',
-            '[text="点我收蛋"] < @View[clickable=true] <n View <n View <n View < View < View < View < WebView < * < [vid="webview"]',
+            '[text="点我收蛋"] < @View[clickable=true] <n View <n View <n View < View < View < View < View < View < WebView < * < [vid="webview"]',
           ],
           excludeMatches: [
-            '[text="可领取"] - @View[clickable=true] <n View <n View < View < View < WebView < * < [vid="webview"]',
-            '[text="可领取"] - @View[clickable=true] <n View < View <n View < View < View < WebView < * < [vid="webview"]',
-            '@TextView[clickable=true] - View[clickable=true] - [text~=".*g"] <n View <n View <n View < View < View < WebView < * < [vid="webview"]',
-            '@TextView[clickable=true] - View[clickable=true] - [text~=".*g"] <n View <n View <n View <n View < View < View < WebView < * < [vid="webview"]',
-            '@TextView[clickable=true] - TextView[text~="（.*s）"] <n View <n View < View < View < WebView < * < [vid="webview"]',
+            '[text="可领取"] - @View[clickable=true] - View < View < View <n View < View <n View < View < View < View < WebView < * < [vid="webview"]',
+            '@TextView[clickable=true] - View[clickable=true] - [text~=".*g"] - View < View <n View <n View < View <n View < View < View < View < WebView < * < [vid="webview"]',
+            '@TextView[clickable=true] - TextView[text~="（.*s）"] <n View <n View <n View < View < View < View < WebView < * < [vid="webview"]',
           ],
         },
         {
           key: 1,
           name: '恭喜获得收蛋奖励-开心收下-×',
           matches: [
-            '@TextView[clickable=true] - TextView[text~="（.*s）"] <n View <n View < View < View < WebView < * < [vid="webview"]',
+            '@TextView[clickable=true] - TextView[text~="（.*s）"] <n View <n View <n View < View < View < View < WebView < * < [vid="webview"]',
           ],
         },
         {
@@ -1513,7 +1506,7 @@ export default defineGkdApp({
             '[text="兑换额度"] < @View[clickable=true] <n View <n View <n View < View < View < View < WebView < * < [vid="webview"]',
           ],
           excludeMatches: [
-            '@TextView[clickable=true] - TextView[text~="（.*s）"] <n View <n View < View < View < WebView < * < [vid="webview"]',
+            '@TextView[clickable=true] - TextView[text~="（.*s）"] <n View <n View <n View < View < View < View < WebView < * < [vid="webview"]',
             '@[id="J_airLevel_-"][clickable=true] <n Image <n View <n View <n View < View < View < WebView < * < [vid="webview"]',
             '@TextView[clickable=true] - [getChild(0).text~="获得.*"] <n View <n View < View < View < WebView < * < [vid="webview"]',
             '@View[index=parent.childCount.minus(1)][clickable=true] - View - Image < View < View < View < View < View < View <n View <n View < View < View < View < WebView < * < [vid="webview"]',
