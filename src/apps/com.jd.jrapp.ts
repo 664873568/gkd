@@ -2575,6 +2575,7 @@ export default defineGkdApp({
       rules: [
         {
           key: 0,
+          name: '我的钱包',
           actionDelay: 5000,
           matches: [
             '[text="我的钱"] < ViewGroup < ViewGroup < ViewGroup - @ViewGroup[clickable=true] < ViewGroup < * [text="53/53"]',
@@ -2584,7 +2585,16 @@ export default defineGkdApp({
           ],
         },
         {
+          key: 1,
+          name: '签到领奖',
+          actionDelay: 5000,
+          matches: [
+            '[text="签到领奖"] < @ViewGroup -n ViewGroup > [text="今日获得"]',
+          ],
+        },
+        {
           key: 200,
+          name: '去完成',
           actionDelay: 2000,
           matches: [
             '[text="去完成"] < @ViewGroup[clickable=true] - [getChild(1).getChild(0).text!~="开通财宝消费卡|买一笔黄金|社区-稳健万元|今日赠送彩票券|去移动领话费"] < ViewGroup < ViewGroup < ViewGroup < FrameLayout -n FrameLayout > ViewGroup > [text="做任务赚金币"]',
@@ -2592,6 +2602,7 @@ export default defineGkdApp({
         },
         {
           key: 11,
+          name: '做任务赚金币-×',
           actionDelay: 5000,
           matches: [
             '@ImageView[clickable=true] < ViewGroup + * [text="做任务赚金币"]',
