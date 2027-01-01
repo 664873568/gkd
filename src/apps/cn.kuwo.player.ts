@@ -692,6 +692,7 @@ export default defineGkdApp({
         {
           anyMatches: [
             '@TextView < View < View - TextView < View < WebView < WebView < [vid="webView"]',
+            '@ImageButton[clickable=true] < View < View < WebView < WebView < [vid="webView"]',
             '@ImageView[vid="iv_business_personal_dia_close"][clickable=true] <n LinearLayout < RelativeLayout < [id="android:id/content"]',
           ],
           activityIds: ['.activities.MainActivity'],
