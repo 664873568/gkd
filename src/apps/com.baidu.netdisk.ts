@@ -155,21 +155,21 @@ export default defineGkdApp({
         {
           key: 0,
           matches: [
-            '[getChild(0).text="08点即将开抢"&&getChild(1).text="00:00:00"] +n * @View[clickable=true] > [text="10元现金红包"] +n [text=" 兑换"]',
+            '[text=" 兑换"] -n [text="10元现金红包"] < @View[clickable=true] <n View < View < View -n [getChild(0).text="08点即将开抢"&&getChild(1).text="00:00:00"] <n View < WebView < ScrollView < [vid="content_webview"]',
           ],
         },
         {
           preKeys: [0],
           key: 1,
           matches: [
-            '[getChild(0).getChild(0).text="2000金币"] + [text="立即兑换"]',
+            '[text="立即兑换"] - [getChild(0).getChild(0).text="2000金币"] < View <n View <n View < WebView < ScrollView < [vid="content_webview"]',
           ],
         },
         {
           preKeys: [1],
           key: 2,
           matches: [
-            '[text="10元现金红包"] + @View[clickable=true] > [text="兑换并使用"]',
+            '[text="兑换并使用"] < @View[clickable=true] <n View < View < View < View <n View < View < WebView < ScrollView < [vid="content_webview"]',
           ],
         },
         {
@@ -193,21 +193,21 @@ export default defineGkdApp({
         {
           key: 0,
           matches: [
-            '[getChild(0).text="08点即将开抢"&&getChild(1).text="00:00:00"] +n * @View[clickable=true] > [text="1元现金红包"] +n [text=" 兑换"]',
+            '[text=" 兑换"] -n [text="1元现金红包"] < @View[clickable=true] <n View < View < View -n [getChild(0).text="08点即将开抢"&&getChild(1).text="00:00:00"] <n View < WebView < ScrollView < [vid="content_webview"]',
           ],
         },
         {
           preKeys: [0],
           key: 1,
           matches: [
-            '[getChild(0).getChild(0).text="200金币"] + [text="立即兑换"]',
+            '[text="立即兑换"] - [getChild(0).getChild(0).text="200金币"] < View <n View <n View < WebView < ScrollView < [vid="content_webview"]',
           ],
         },
         {
           preKeys: [1],
           key: 2,
           matches: [
-            '[text="1元现金红包"] + @View[clickable=true] > [text="兑换并使用"]',
+            '[text="兑换并使用"] < @View[clickable=true] <n View < View < View < View <n View < View < WebView < ScrollView < [vid="content_webview"]',
           ],
         },
         {
@@ -231,21 +231,21 @@ export default defineGkdApp({
         {
           key: 0,
           matches: [
-            '[getChild(0).text="08点即将开抢"&&getChild(1).text="00:00:00"] +n * @[id="recoItem1721908159"][clickable=true] > [text="8点开抢"] + [text="5元京东卡"]',
+            '[text="5元京东卡"] - [text="8点开抢"] <n @[id="recoItem1721908159"][clickable=true] <n View -n [getChild(0).text="08点即将开抢"&&getChild(1).text="00:00:00"] <n View < WebView < ScrollView < [vid="content_webview"]',
           ],
         },
         {
           preKeys: [0],
           key: 1,
           matches: [
-            '[getChild(0).getChild(0).text="999金币"] + [text="立即兑换"]',
+            '[text="立即兑换"] - [getChild(0).getChild(0).text="999金币"] < View <n View <n View < WebView < ScrollView < [vid="content_webview"]',
           ],
         },
         {
           preKeys: [1],
           key: 2,
           matches: [
-            '[text="5元京东卡"] + @View[clickable=true] > [text="兑换并使用"]',
+            '[text="兑换并使用"] < @View[clickable=true] <n View < View < View < View <n View < View < WebView < ScrollView < [vid="content_webview"]',
           ],
         },
         {
@@ -269,22 +269,22 @@ export default defineGkdApp({
         {
           key: 0,
           anyMatches: [
-            '[getChild(0).text="08点即将开抢"&&getChild(1).text="00:00:00"] +n * @View[clickable=true] > [text="5元京东卡"] +n [text=" 兑换"]',
-            '[getChild(0).text="08点即将开抢"&&getChild(1).text="00:00:00"] +n * @[id="recoItem1785406918"][clickable=true] > [text="会员可兑"] + [text="5元京东卡"]',
+            '[text=" 兑换"] -n [text="5元京东卡"] < @View[clickable=true] <n View < View < View -n [getChild(0).text="08点即将开抢"&&getChild(1).text="00:00:00"] <n View < WebView < ScrollView < [vid="content_webview"]',
+            '[text="5元京东卡"] - [text="会员可兑"] <n @[id="recoItem1785406918"][clickable=true] <n View -n [getChild(0).text="08点即将开抢"&&getChild(1).text="00:00:00"] <n View < WebView < ScrollView < [vid="content_webview"]',
           ],
         },
         {
           preKeys: [0],
           key: 1,
           matches: [
-            '[getChild(0).getChild(0).text="99金币"] + [text="立即兑换"]',
+            '[text="立即兑换"] - [getChild(0).getChild(0).text="99金币"] < View <n View <n View < WebView < ScrollView < [vid="content_webview"]',
           ],
         },
         {
           preKeys: [1],
           key: 2,
           matches: [
-            '[text="5元京东卡"] + @View[clickable=true] > [text="兑换并使用"]',
+            '[text="兑换并使用"] < @View[clickable=true] <n View < View < View < View <n View < View < WebView < ScrollView < [vid="content_webview"]',
           ],
         },
         {
@@ -308,27 +308,73 @@ export default defineGkdApp({
         {
           key: 0,
           anyMatches: [
-            '[getChild(0).text="18点即将开抢"&&getChild(1).text="00:00:00"] +n * @View[clickable=true] > [text="5元京东卡"] +n [text=" 兑换"]',
-            '[getChild(0).text="18点即将开抢"&&getChild(1).text="00:00:00"] +n * @[id="recoItem1721907899"][clickable=true] > [text="18点秒杀"] + [text="5元京东卡"]',
+            '[text=" 兑换"] -n [text="5元京东卡"] < @View[clickable=true] <n View < View < View -n [getChild(0).text="18点即将开抢"&&getChild(1).text="00:00:00"] <n View < WebView < ScrollView < [vid="content_webview"]',
+            '[text="5元京东卡"] - [text="18点秒杀"] <n @[id="recoItem1721907899"][clickable=true] <n View -n [getChild(0).text="18点即将开抢"&&getChild(1).text="00:00:00"] <n View < WebView < ScrollView < [vid="content_webview"]',
           ],
         },
         {
           preKeys: [0],
           key: 1,
           matches: [
-            '[getChild(0).getChild(0).text="10金币"] + [text="立即兑换"]',
+            '[text="立即兑换"] - [getChild(0).getChild(0).text="10金币"] < View <n View <n View < WebView < ScrollView < [vid="content_webview"]',
           ],
         },
         {
           preKeys: [1],
           key: 2,
           matches: [
-            '[text="5元京东卡"] + @View[clickable=true] > [text="兑换并使用"]',
+            '[text="兑换并使用"] < @View[clickable=true] <n View < View < View < View <n View < View < WebView < ScrollView < [vid="content_webview"]',
           ],
         },
         {
           preKeys: [2],
           key: 3,
+          matches: [
+            '[text="确认兑换"] +n View >n @View[clickable=true] > [text="发送验证码"]',
+          ],
+        },
+      ],
+    },
+    {
+      key: 9,
+      name: '兑换商城-兑换-小度音箱-4999金币',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchTime: 60000,
+      resetMatch: 'activity',
+      activityIds: ['.ui.cloudp2p.RichMediaActivity'],
+      rules: [
+        {
+          key: 0,
+          anyMatches: [
+            '[text=" 兑换"] -n [text="小度音箱"] < @View[clickable=true] <n View < View < View -n [getChild(0).text="08点即将开抢"&&getChild(1).text="00:00:00"] <n View < WebView < ScrollView < [vid="content_webview"]',
+            '[text="小度音箱"] - [text="会员可兑"] <n @[id="recoItem1743405228"][clickable=true] <n View -n [getChild(0).text="08点即将开抢"&&getChild(1).text="00:00:00"] <n View < WebView < ScrollView < [vid="content_webview"]',
+          ],
+        },
+        {
+          preKeys: [0],
+          key: 1,
+          matches: [
+            '[text="立即兑换"] - [getChild(0).getChild(0).text="4999金币"] < View <n View <n View < WebView < ScrollView < [vid="content_webview"]',
+          ],
+        },
+        {
+          preKeys: [1],
+          key: 2,
+          matches: [
+            '[text="确认兑换"] < @View[clickable=true] - [text="实付：4999金币"] < View < View <n View < View < WebView < ScrollView < [vid="content_webview"]',
+          ],
+        },
+        {
+          preKeys: [2],
+          key: 3,
+          matches: [
+            '[text="兑换并使用"] < @View[clickable=true] <n View < View < View < View <n View < View < WebView < ScrollView < [vid="content_webview"]',
+          ],
+        },
+        {
+          preKeys: [3],
+          key: 4,
           matches: [
             '[text="确认兑换"] +n View >n @View[clickable=true] > [text="发送验证码"]',
           ],
