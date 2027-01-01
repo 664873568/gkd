@@ -38,7 +38,7 @@ export default defineGkdApp({
           name: '去完成',
           actionDelay: 2000,
           matches: [
-            '[getChild(0).text="去完成"] - [getChild(0).getChild(0).text!~="去中国移动领话费|去星选商城下.*单"] < View < @View[clickable=true] <n View <n View < View <n View < [id="app"] < View < WebView < WebView < FrameLayout < [vid="h5_base_layout"]',
+            '[getChild(0).text="去完成"] - [getChild(0).getChild(0).text!~="去中国移动领话费|去汽车之家领车币|去星选商城下.*单"] < View < @View[clickable=true] <n View <n View < View <n View < [id="app"] < View < WebView < WebView < FrameLayout < [vid="h5_base_layout"]',
           ],
         },
         {
@@ -133,7 +133,7 @@ export default defineGkdApp({
             '[text~="[0-9]+金币"] -n @ImageButton[clickable=true] <n View <n View <n View < View <n View < [id="app"] < View < WebView < WebView < FrameLayout < [vid="h5_base_layout"]',
           ],
           excludeMatches: [
-            '[getChild(0).text="去完成"] - [getChild(0).getChild(0).text!~="去中国移动领话费|去星选商城下.*单"] < View < @View[clickable=true] <n View <n View < View <n View < [id="app"] < View < WebView < WebView < FrameLayout < [vid="h5_base_layout"]',
+            '[getChild(0).text="去完成"] - [getChild(0).getChild(0).text!~="去中国移动领话费|去汽车之家领车币|去星选商城下.*单"] < View < @View[clickable=true] <n View <n View < View <n View < [id="app"] < View < WebView < WebView < FrameLayout < [vid="h5_base_layout"]',
             '@[text="去看剧"][clickable=true] <n View <n View <n View < View <n View < [id="app"] < View < WebView < WebView < FrameLayout < [vid="h5_base_layout"]',
             '[text="去完成"] < @View[clickable=true] <n View < View <n View < View <n View < [id="app"] < View < WebView < WebView < FrameLayout < [vid="h5_base_layout"]',
             '[text="去完成"] < @View[clickable=true] - [getChild(0).getChild(0).text!~="体验AI搜索|领星钻当钱花"] < View <n View < View <n View < View <n View < [id="app"] < View < WebView < WebView < FrameLayout < [vid="h5_base_layout"]',
@@ -158,7 +158,7 @@ export default defineGkdApp({
             '[text="天天领现金"] - @ImageButton[clickable=true] < View < View < View < View <n View < [id="app"] < View < WebView < WebView < FrameLayout < [vid="h5_base_layout"]',
           ],
           excludeMatches: [
-            '[getChild(0).text="去完成"] - [getChild(0).getChild(0).text!~="去中国移动领话费|去星选商城下.*单"] < View < @View[clickable=true] <n View <n View < View <n View < [id="app"] < View < WebView < WebView < FrameLayout < [vid="h5_base_layout"]',
+            '[getChild(0).text="去完成"] - [getChild(0).getChild(0).text!~="去中国移动领话费|去汽车之家领车币|去星选商城下.*单"] < View < @View[clickable=true] <n View <n View < View <n View < [id="app"] < View < WebView < WebView < FrameLayout < [vid="h5_base_layout"]',
             '[text~="[0-9]+金币"] -n @ImageButton[clickable=true] <n View <n View <n View < View <n View < [id="app"] < View < WebView < WebView < FrameLayout < [vid="h5_base_layout"]',
           ],
           activityIds: ['com.suning.webview.H5SystemBaseActivity'],
@@ -196,6 +196,15 @@ export default defineGkdApp({
       ],
       rules: [
         {
+          key: 6,
+          name: '去完成',
+          anyMatches: [
+            '@[text="去完成"][clickable=true] <n View <n View <n View < View <n View < WebView < WebView <n FrameLayout <n [vid="h5_base_layout"]',
+            '@[text="去完成"][clickable=true] <n View <n View < View <n View < View <n View < WebView < WebView <n FrameLayout <n [vid="h5_base_layout"]',
+            '@[text="去完成"][clickable=true] <n View <n View < View <n View < View <n View <n View < WebView < WebView < FrameLayout <n [vid="h5_base_layout"]',
+          ],
+        },
+        {
           key: 11,
           name: '立即领取',
           anyMatches: [
@@ -217,7 +226,6 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [12],
           key: 13,
           name: '查看我的金币/去领取',
           anyMatches: [
@@ -229,16 +237,6 @@ export default defineGkdApp({
             '@[text="去完成"][clickable=true] <n View <n View <n View < View <n View < WebView < WebView <n FrameLayout <n [vid="h5_base_layout"]',
             '@[text="去完成"][clickable=true] <n View <n View < View <n View < View <n View < WebView < WebView <n FrameLayout <n [vid="h5_base_layout"]',
             '@[text="去完成"][clickable=true] <n View <n View < View <n View < View <n View <n View < WebView < WebView <n FrameLayout <n [vid="h5_base_layout"]',
-          ],
-        },
-        {
-          preKeys: [12],
-          key: 6,
-          name: '去完成',
-          anyMatches: [
-            '@[text="去完成"][clickable=true] <n View <n View <n View < View <n View < WebView < WebView <n FrameLayout <n [vid="h5_base_layout"]',
-            '@[text="去完成"][clickable=true] <n View <n View < View <n View < View <n View < WebView < WebView <n FrameLayout <n [vid="h5_base_layout"]',
-            '@[text="去完成"][clickable=true] <n View <n View < View <n View < View <n View <n View < WebView < WebView < FrameLayout <n [vid="h5_base_layout"]',
           ],
         },
       ],
