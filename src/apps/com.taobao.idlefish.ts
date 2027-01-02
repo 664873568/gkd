@@ -187,9 +187,36 @@ export default defineGkdApp({
         },
       ],
     },
-    //看视频-com.kwad.sdk.api.proxy.app.KsRewardVideoActivity
+    //看视频-com.bytedance.sdk.openadsdk.core.component.reward.activity.TTRewardVideoActivity
     {
       key: 50,
+      name: '看视频-跳过-bytedance',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      activityIds: ['com.bytedance.sdk.openadsdk.core.component.reward.activity.TTRewardVideoActivity'],
+      rules: [
+        {
+          key: 0,
+          name: '跳过-去体验*秒可立即领奖',
+          actionDelay: 5000,
+          matches: [
+            '@[text$="跳过"] <n View <n View < View <n View < View < View < View < View < WebView < WebView < FrameLayout < FrameLayout <n FrameLayout < FrameLayout < FrameLayout < FrameLayout <n FrameLayout < FrameLayout <n [id="android:id/content"]',
+          ],
+        },
+        {
+          key: 1,
+          name: '残忍离开',
+          matches: [
+            '@[text="坚持退出"][clickable=true] <n ViewGroup <n FrameLayout < FrameLayout < [id="android:id/content"]',
+          ],
+        },
+      ],
+    },
+    //看视频-com.kwad.sdk.api.proxy.app.KsRewardVideoActivity
+    {
+      key: 60,
       name: '看视频-跳过-kwad',
       forcedTime: 60000,
       matchRoot: true,
@@ -242,7 +269,7 @@ export default defineGkdApp({
     },
     //看视频-com.qq.e.ads.PortraitADActivity
     {
-      key: 60,
+      key: 70,
       name: '看视频-×-qq',
       forcedTime: 60000,
       matchRoot: true,
@@ -287,7 +314,7 @@ export default defineGkdApp({
     },
     //看视频-com.shu.priory.internal.reward.RewardPortraitADActivity
     {
-      key: 70,
+      key: 80,
       name: '*秒后即可领取奖励-×',
       forcedTime: 60000,
       matchRoot: true,
@@ -307,7 +334,7 @@ export default defineGkdApp({
     },
     //看视频-com.taobao.fleamarket.rewardad.RewardAdActivity
     {
-      key: 80,
+      key: 90,
       name: '点击广告，即可解锁奖励-×',
       forcedTime: 60000,
       matchRoot: true,
