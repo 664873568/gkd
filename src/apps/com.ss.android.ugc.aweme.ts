@@ -114,12 +114,14 @@ export default defineGkdApp({
       rules: [
         {
           anyMatches: [
-            '@[desc="关闭弹窗"][width=height][clickable=true] <n View <n AlertDialog <n View < View < View < WebView < WebView < FrameLayout < FrameLayout <n LinearLayout < [id="android:id/content"]',
             '@[name*="Image"][clickable=true] < View < View < View < View < WebView < WebView < FrameLayout < FrameLayout < FrameLayout < LinearLayout < FrameLayout < [id="android:id/content"]',
+            '@[desc="关闭弹窗"][width=height][clickable=true] <n View <n AlertDialog <n View < View < WebView < WebView < FrameLayout < FrameLayout <n LinearLayout < [id="android:id/content"]',
+            '@[desc="关闭弹窗"][width=height][clickable=true] <n View <n AlertDialog <n View < View < View < WebView < WebView < FrameLayout < FrameLayout <n LinearLayout < [id="android:id/content"]',
+            '@Image[width=height] < View[clickable=true] < View <n View < View <n View < View <n View < View < View < WebView < WebView < FrameLayout < FrameLayout < FrameLayout < FrameLayout < FrameLayout < LinearLayout < LinearLayout < FrameLayout < [id="android:id/content"]',
           ],
           activityIds: [
-            '.cjpay.hostimpl.container.CJLiveDummyActivity',
             '.bullet.ui.BulletContainerActivity',
+            '.cjpay.hostimpl.container.CJLiveDummyActivity',
           ],
         },
       ],
@@ -365,7 +367,8 @@ export default defineGkdApp({
           key: 31,
           name: '去完成',
           actionDelay: 2000,
-          matches: [
+          anyMatches: [
+            '@[text="去完成"] <n View <n ListView <n View <n View <n View < View < View < WebView < WebView < FrameLayout < FrameLayout < FrameLayout < FrameLayout < FrameLayout < LinearLayout < LinearLayout < FrameLayout < [id="android:id/content"]',
             '@[text="去完成"] <n View <n ListView <n View <n View <n View < View < View < View < WebView < WebView < FrameLayout < FrameLayout < FrameLayout < FrameLayout < FrameLayout < LinearLayout < LinearLayout < FrameLayout < [id="android:id/content"]',
           ],
           excludeMatches: [
@@ -520,6 +523,19 @@ export default defineGkdApp({
             'ViewGroup[index=parent.childCount.minus(1)] - @ViewGroup - ViewGroup - ViewGroup < FrameLayout < FrameLayout < FrameLayout < LinearLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
           ],
         },
+        {
+          key: 2,
+          name: '残忍离开',
+          position: {
+            left: 'width * 0.5',
+            top: 'height * 0.928',
+          },
+          actionDelay: 1000,
+          matches: [
+            'ViewGroup[index=parent.childCount.minus(1)] - @ViewGroup - ViewGroup - ViewGroup - ViewGroup < FrameLayout < FrameLayout < FrameLayout < LinearLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
+            'ViewGroup[index=parent.childCount.minus(1)] < @ViewGroup < ViewGroup < FrameLayout < FrameLayout < FrameLayout < LinearLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
+          ],
+        },
       ],
     },
     {
@@ -576,6 +592,7 @@ export default defineGkdApp({
         {
           preKeys: [0],
           key: 1,
+          name: '我知道了',
           matches: [
             '@[text="我知道了"][clickable=true] <n View <n View <n View < WebView < WebView < FrameLayout < FrameLayout < LinearLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
           ],
@@ -583,6 +600,7 @@ export default defineGkdApp({
         {
           preKeys: [0],
           key: 2,
+          name: '离开',
           matches: [
             '@[text="离开"][clickable=true] <n View < AlertDialog < View <n View < WebView < WebView < FrameLayout < FrameLayout < LinearLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
           ],
@@ -614,6 +632,7 @@ export default defineGkdApp({
         {
           preKeys: [0],
           key: 1,
+          name: '我',
           matches: [
             '@[text="我"] < RelativeLayout < RelativeLayout < RelativeLayout <n FrameLayout < FrameLayout <n [vid="root_view"]',
           ],
@@ -621,6 +640,7 @@ export default defineGkdApp({
         {
           preKeys: [1],
           key: 2,
+          name: '我的钱包',
           matches: [
             '@[desc="我的钱包"][clickable=true] <n View < View < ComposeView < HorizontalScrollView < ViewGroup <n LinearLayout <n ViewGroup < [vid="scroll_layout"]',
           ],
@@ -628,8 +648,17 @@ export default defineGkdApp({
         {
           preKeys: [2],
           key: 3,
+          name: '保险',
           matches: [
             '@[desc^="保险"] <n ViewGroup < ViewGroup <n LinearLayout < HorizontalScrollView < ScrollView <n ViewGroup <n FrameLayout < FrameLayout < FrameLayout < LinearLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
+          ],
+        },
+        {
+          key: 4,
+          name: '福利中心',
+          actionDelay: 5000,
+          matches: [
+            '[text="福利中心"] - Image < @View[clickable=true] <n View <n View < View < WebView < WebView < FrameLayout < FrameLayout < FrameLayout < FrameLayout < FrameLayout < LinearLayout < LinearLayout < FrameLayout < [id="android:id/content"]',
           ],
         },
       ],
@@ -851,31 +880,6 @@ export default defineGkdApp({
         },
       ],
     },
-    //手机充值
-    {
-      key: 60,
-      name: '手机充值-广告-×',
-      forcedTime: 60000,
-      matchRoot: true,
-      matchDelay: 1000,
-      resetMatch: 'activity',
-      rules: [
-        {
-          key: 0,
-          matches: [
-            '@[desc="关闭"][clickable=true] - * > [text="190521fc43254cb0b96fe55e90fa4dfa~tplv-20ashz96qn-1"]', //放心借
-          ],
-          activityIds: ['.live.LiveDummyActivity'],
-        },
-        {
-          key: 1,
-          matches: [
-            '@[desc="关闭"][clickable=true] - * > [text="2ec70291e3984ad789797699237a21b8~tplv-20ashz96qn-1"]', //恭喜获得
-          ],
-          activityIds: ['.bullet.ui.BulletContainerActivity'],
-        },
-      ],
-    },
     //26.09.01-26.12.31 我的钱包-支付积分
     {
       key: 70,
@@ -931,13 +935,20 @@ export default defineGkdApp({
         },
         {
           key: 1,
+          name: '放心借限时福利-一键领取-×',
+          matches: [
+            '[text="21481b2d18854cc1981379915639d0d2~tplv-20ashz96qn-1"] < View + @[desc="关闭"][clickable=true] <n View <n View < WebView < WebView < FrameLayout < FrameLayout <n LinearLayout <n FrameLayout < RelativeLayout < FrameLayout <n ViewGroup < FrameLayout < [id="android:id/content"]',
+          ],
+        },
+        {
+          key: 2,
           name: '抖音支付-开心收下-×',
           matches: [
             '@ImageView[width=height] <n ViewGroup <n LinearLayout < HorizontalScrollView < ScrollView < ViewGroup < FrameLayout < FrameLayout < FrameLayout <n LinearLayout <n FrameLayout < RelativeLayout < FrameLayout <n ViewGroup < FrameLayout < [id="android:id/content"]',
           ],
         },
         {
-          key: 2,
+          key: 3,
           name: '提前缴燃气费-点击收下-×',
           matches: [
             '@[desc="close"][width=height] <n View < View < AlertDialog < View < WebView < WebView < FrameLayout < FrameLayout <n LinearLayout <n FrameLayout < RelativeLayout < FrameLayout <n ViewGroup < FrameLayout < [id="android:id/content"]',
