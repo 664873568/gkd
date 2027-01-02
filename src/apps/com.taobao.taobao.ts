@@ -192,6 +192,7 @@ export default defineGkdApp({
             '[text="装满啦"] <n @View[clickable=true] < View <n View <n View < View < WebView < * <n WebView < FrameLayout < RelativeLayout < RelativeLayout < ViewGroup < [vid="tms_fragment_container"]',
             '@[text="立即领取"][clickable=true] <n View <n View <n View < WebView < * <n WebView < RelativeLayout < RelativeLayout < ViewGroup <n [id="android:id/content"]',
             '@[text="立即领取"][clickable=true] <n View <n View <n View < WebView < * <n WebView < FrameLayout < RelativeLayout < RelativeLayout < ViewGroup < [vid="tms_fragment_container"]',
+            '[text="点击"] <n @View <n View <n View < View < WebView < * <n WebView < RelativeLayout < RelativeLayout < ViewGroup <n [id="android:id/content"]',
           ],
         },
         {
@@ -213,35 +214,35 @@ export default defineGkdApp({
           preKeys: [2],
           key: 3,
           matches: [
-            '@View[index=0] < View[index=0] < View < View < View < View <n View <n View <n View < View < WebView < * <n WebView < RelativeLayout < RelativeLayout < ViewGroup <n [id="android:id/content"]',
+            '@View[index=0] < View[index=0] <n View < View < View < View <n View <n View <n View < View < WebView < * <n WebView < RelativeLayout < RelativeLayout < ViewGroup <n [id="android:id/content"]',
           ],
         },
         {
           preKeys: [2],
           key: 4,
           matches: [
-            '@View[index=0] < View[index=1] < View < View < View < View <n View <n View <n View < View < WebView < * <n WebView < RelativeLayout < RelativeLayout < ViewGroup <n [id="android:id/content"]',
+            '@View[index=0] < View[index=1] <n View < View < View < View <n View <n View <n View < View < WebView < * <n WebView < RelativeLayout < RelativeLayout < ViewGroup <n [id="android:id/content"]',
           ],
         },
         {
           preKeys: [2],
           key: 5,
           matches: [
-            '@View[index=1] < View[index=0] < View < View < View < View <n View <n View <n View < View < WebView < * <n WebView < RelativeLayout < RelativeLayout < ViewGroup <n [id="android:id/content"]',
+            '@View[index=1] <n View[index=0] < View < View < View < View <n View <n View <n View < View < WebView < * <n WebView < RelativeLayout < RelativeLayout < ViewGroup <n [id="android:id/content"]',
           ],
         },
         {
           preKeys: [2],
           key: 6,
           matches: [
-            '@View[index=1] < View[index=1] < View < View < View < View <n View <n View <n View < View < WebView < * <n WebView < RelativeLayout < RelativeLayout < ViewGroup <n [id="android:id/content"]',
+            '@View[index=1] <n View[index=1] <n View < View < View < View <n View <n View <n View < View < WebView < * <n WebView < RelativeLayout < RelativeLayout < ViewGroup <n [id="android:id/content"]',
           ],
         },
         {
           preKeys: [2],
           key: 7,
           matches: [
-            '@View[index=2] < View[index=0] < View < View < View < View <n View <n View <n View < View < WebView < * <n WebView < RelativeLayout < RelativeLayout < ViewGroup <n [id="android:id/content"]',
+            '@View[index=2] <n View[index=0] < View < View < View < View <n View <n View <n View < View < WebView < * <n WebView < RelativeLayout < RelativeLayout < ViewGroup <n [id="android:id/content"]',
           ],
         },
         {
