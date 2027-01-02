@@ -490,9 +490,8 @@ export default defineGkdApp({
       rules: [
         {
           matches: [
-            '[text="开启消息通知"][vid="msg_notification_open_title"] +n @[text="跳过"][vid="msg_notification_skip_btn"][clickable=true] + [text="立即开启"][vid="msg_notification_open_btn"]',
+            '@[text="跳过"][vid="msg_notification_skip_btn"][clickable=true] -n [text="开启消息通知"][vid="msg_notification_open_title"] <n ViewGroup < FrameLayout < [id="android:id/content"]',
           ],
-          activityIds: ['.ui.MainActivity'],
         },
       ],
     },
@@ -525,7 +524,7 @@ export default defineGkdApp({
           anyMatches: [
             '@[vid="iv_dialog_close_one"][clickable=true] <n LinearLayout < [id="android:id/content"]',
             '@[vid="ivVerticalClose"][clickable=true] <n LinearLayout < RelativeLayout < FrameLayout <n FrameLayout < FrameLayout < ViewGroup < [id="android:id/content"]',
-            '@TextView[index=parent.childCount.minus(1)] - View < View < View < View < AlertDialog - TextView < View < View <n View < WebView < WebView < [vid="h5_pc_container"]',
+            '@TextView[index=parent.childCount.minus(1)] - View < View < View < View < AlertDialog - TextView < View < View <n View < WebView < WebView < [vid="h5_pc_container" || vid="best_h5_container"]',
           ],
           activityIds: [
             'null',
