@@ -60,7 +60,7 @@ export default defineGkdApp({
           action: 'clickCenter',
           actionDelay: 2000,
           matches: [
-            '@Button[text~=".*(元|能量)"][clickable=true] -2 [text!~=".*微信.*"] <n View <n View < View <n View < View < View <n View < [id="pcraft-container"] < View < WebView < * <n WebView <n [vid="trip_pull_container"]',
+            '@Button[text~=".*元"][clickable=true] -2 [text!~=".*微信.*"] <n View <n View < View <n View < View < View <n View < [id="pcraft-container"] < View < WebView < * <n WebView <n [vid="trip_pull_container"]',
           ],
           excludeMatches: [
             'ImageView[width=height][index=parent.childCount.minus(1)] < @FrameLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
@@ -72,12 +72,14 @@ export default defineGkdApp({
           key: 1,
           name: '立即下载',
           anyMatches: [
+            '@[text="立即下载"] <n RelativeLayout <n LinearLayout < [id="android:id/content"]',
             '@[text="立即下载"] <n FrameLayout < FrameLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
             '[text="取消下载"] - @View[clickable=true] -n ImageView[width=height] - ImageView < RelativeLayout < RelativeLayout < RelativeLayout < [id="android:id/content"]',
           ],
           activityIds: [
-            'com.baidu.mobads.sdk.api.BdShellActivity',
             'fliggyx.android.unicorn.ActWebviewActivity',
+            'com.baidu.mobads.sdk.api.BdShellActivity',
+            'com.bytedance.sdk.openadsdk.core.activity.base.TTDelegateActivity',
           ],
         },
         {
@@ -130,12 +132,14 @@ export default defineGkdApp({
           name: '取消下载',
           actionDelay: 3000,
           anyMatches: [
+            '@ImageView[width=height][clickable=true] < RelativeLayout < RelativeLayout <n LinearLayout < [id="android:id/content"]',
             'ImageView[width=height][index=parent.childCount.minus(1)] < @FrameLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
             '@[text="取消下载"][clickable=true] -n ImageView[width=height] - ImageView < RelativeLayout < RelativeLayout < RelativeLayout < [id="android:id/content"]',
           ],
           activityIds: [
             'com.baidu.mobads.sdk.api.BdShellActivity',
             'fliggyx.android.unicorn.ActWebviewActivity',
+            'com.bytedance.sdk.openadsdk.core.activity.base.TTDelegateActivity',
           ],
         },
         {
@@ -270,7 +274,7 @@ export default defineGkdApp({
         {
           key: 0,
           actionDelay: 2000,
-          matches: [
+          anyMatches: [
             '@[text~=".*能量"][clickable=true] -2 [text!~="逛中国移动|去微信阅读文章领奖励|去猜价格并返回猜价页"] <n View <n View < View < View <n View <n View <n View <n View < View <n View < [id="pcraft-container"] < View < WebView < * <n WebView <n [vid="trip_pull_container"]',
             '@Button[text~=".*能量"][clickable=true] -n [text!~=".*微信.*"] <n View <n View < View <n View < View < View <n View < [id="pcraft-container"] < View < WebView < * <n WebView <n [vid="trip_pull_container"]',
           ],
@@ -629,6 +633,7 @@ export default defineGkdApp({
         'com.byazt.xs.Stub_Standard_Portrait_Activity',
         'com.byazt.xs.Stub_Standard_Activity',
         'com.bytedance.sdk.openadsdk.stub.activity.Stub_Standard_Portrait_Activity',
+        'com.bytedance.sdk.openadsdk.core.activity.base.TTDelegateActivity',
         'com.bytedance.sdk.openadsdk.core.activity.base.TTWebPageActivity',
         'com.bytedance.sdk.openadsdk.core.component.reward.activity.TTRewardVideoActivity',
       ],
@@ -678,6 +683,7 @@ export default defineGkdApp({
           name: '弹窗广告',
           anyMatches: [
             '@Image < View <n View < View < View < View < View <n WebView < WebView < FrameLayout < FrameLayout < LinearLayout < FrameLayout < FrameLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
+            '@[text="我要直接拿奖励"] - [text="convert_btn_bg"] < View <n View < View < View < View < View <n View < View < View < View < View < WebView < WebView < FrameLayout < FrameLayout <n FrameLayout < FrameLayout < FrameLayout < FrameLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
             '[text="以实际活动为准"] - [text="限时优惠权益"] < View <n View - @[getChild(0).text~="恭喜获得.*奖励"] <n View < View < View < View < View <n View < View < View < View < View < WebView < WebView < FrameLayout < FrameLayout <n FrameLayout < FrameLayout < FrameLayout < FrameLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
             '[text="以实际活动为准"] - [text="限时优惠权益"] < View <n View - @[getChild(0).text~="恭喜获得奖励"] < View < View + [getChild(0).text="具体情况以APP内为准"] <n View < View < View < View < View <n View < View < View < View < View < WebView < WebView < FrameLayout < FrameLayout <n FrameLayout < FrameLayout < FrameLayout < FrameLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
           ],
@@ -729,15 +735,16 @@ export default defineGkdApp({
         {
           key: 9,
           name: '跳过-试玩*秒获得奖励',
-          actionDelay: 5000,
+          actionDelay: 6000,
           anyMatches: [
-            '@[text$="跳过"] -n [text~="试玩.*秒获得奖励"] < View <n View < View <n View < View < View < View < View < WebView < WebView < FrameLayout < FrameLayout <n FrameLayout < FrameLayout < FrameLayout < FrameLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
+            '@[text$="跳过"] -n [text~="试玩.*秒获得奖励|看.*秒/安装应用立即领奖"] < View <n View < View <n View < View < View < View < View < WebView < WebView < FrameLayout < FrameLayout <n FrameLayout < FrameLayout < FrameLayout < FrameLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
           ],
         },
         {
           key: 10,
-          name: '残忍离开',
+          name: '坚持退出|残忍离开',
           anyMatches: [
+            '@[text="坚持退出"][clickable=true] <n ViewGroup <n FrameLayout < FrameLayout < [id="android:id/content"]',
             '@[text="残忍离开"][clickable=true] <n ViewGroup <n ViewGroup < FrameLayout < FrameLayout < [id="android:id/content"]',
           ],
         },
