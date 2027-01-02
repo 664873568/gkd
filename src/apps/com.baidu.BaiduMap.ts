@@ -99,10 +99,10 @@ export default defineGkdApp({
         },
         {
           key: 1,
-          name: '恭喜获得*奖励-×',
+          name: '恭喜获得*-×',
           anyMatches: [
-            '@TextView[index=parent.childCount.minus(1)] -n [text~="恭喜获得.*奖励"] < View < View < AlertDialog <n View <n WebView < WebView < [vid="frameLayout1"]',
-            '@TextView[index=parent.childCount.minus(1)] -n [getChild(0).text~="恭喜获得.*奖励"] < View < View < AlertDialog <n View <n WebView < WebView < [vid="frameLayout1"]',
+            '@TextView[index=parent.childCount.minus(1)] -n [text~="恭喜获得.*"] < View < View < AlertDialog <n View <n WebView < WebView < [vid="frameLayout1"]',
+            '@TextView[index=parent.childCount.minus(1)] -n [getChild(0).text~="恭喜获得.*"] < View < View < AlertDialog <n View <n WebView < WebView < [vid="frameLayout1"]',
           ],
           excludeMatches: [
             '@TextView - [getChild(0).text~=".*领[0-9]{3,}金币"] <n View < View < AlertDialog <n View <n WebView < WebView < [vid="frameLayout1"]',
@@ -1264,6 +1264,9 @@ export default defineGkdApp({
           name: '×',
           matches: [
             'ImageView[width=height][index=parent.childCount.minus(1)] < @RelativeLayout[clickable=true] < LinearLayout <n RelativeLayout < FrameLayout < [id="android:id/content"]',
+          ],
+          excludeMatches: [
+            '@[text="我要加速"][id="btn-text"] < [id="main-button"] <n View < View < View <n View < WebView < WebView < RelativeLayout <n RelativeLayout < FrameLayout < [id="android:id/content"]',
           ],
         },
       ],
