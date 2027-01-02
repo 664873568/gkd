@@ -26,8 +26,6 @@ export default defineGkdApp({
           key: 1,
           action: 'back',
           actionMaximum: 3,
-          actionDelay: 200,
-          matchTime: 2000,
           matches: ['[id="android:id/content"]'],
           activityIds: ['com.miui.applicationlock.AppLockActivity'],
         },
@@ -54,8 +52,6 @@ export default defineGkdApp({
           key: 1,
           action: 'back',
           actionMaximum: 3,
-          actionDelay: 200,
-          matchTime: 2000,
           matches: ['[id="android:id/content"]'],
           activityIds: ['com.miui.applicationlock.AppLockActivity'],
         },
@@ -73,7 +69,7 @@ export default defineGkdApp({
         {
           actionDelay: 15000,
           matches: [
-            '@[text="拒绝"][clickable=true] <n [vid="buttonPanel"] - * [text="启动应用"][vid="permission_group_title"]',
+            '@[text="拒绝"][clickable=true] <n LinearLayout - * [text="启动应用"][vid="permission_group_title"]',
           ],
           activityIds: ['com.miui.wakepath.ui.ConfirmStartActivity', 'null'],
         },
@@ -89,7 +85,7 @@ export default defineGkdApp({
       rules: [
         {
           matches: [
-            '@[text="拒绝"][clickable=true] <n [vid="buttonPanel"] - * [text="启动应用"][vid="permission_group_title"] + [text~="一刻相册.*想要打开 微信.*"][vid="event_title"]',
+            '@[text="拒绝"][clickable=true] <n LinearLayout - * [text="启动应用"][vid="permission_group_title"] + [text~="一刻相册.*想要打开 微信.*"][vid="event_title"]',
           ],
           activityIds: ['com.miui.wakepath.ui.ConfirmStartActivity', 'null'],
         },
@@ -105,7 +101,7 @@ export default defineGkdApp({
       rules: [
         {
           matches: [
-            '@[text="拒绝"][clickable=true] <n [vid="buttonPanel"] - * [text="启动应用"][vid="permission_group_title"] + [text~=".*中国移动.*"][vid="event_title"]',
+            '@[text="拒绝"][clickable=true] <n LinearLayout - * [text="启动应用"][vid="permission_group_title"] + [text~=".*中国移动.*"][vid="event_title"]',
           ],
           activityIds: ['com.miui.wakepath.ui.ConfirmStartActivity', 'null'],
         },
@@ -122,7 +118,7 @@ export default defineGkdApp({
         {
           actionDelay: 3000,
           matches: [
-            '@[text="拒绝"][clickable=true] <n [vid="buttonPanel"] - * [text="启动应用"][vid="permission_group_title"] + [text~=".*想要打开 快手.*"][vid="event_title"]',
+            '@[text="拒绝"][clickable=true] <n LinearLayout - * [text="启动应用"][vid="permission_group_title"] + [text~=".*想要打开 快手.*"][vid="event_title"]',
           ],
           activityIds: ['com.miui.wakepath.ui.ConfirmStartActivity', 'null'],
         },
@@ -139,7 +135,7 @@ export default defineGkdApp({
         {
           actionDelay: 8000,
           matches: [
-            '@[text="拒绝"][clickable=true] <n [vid="buttonPanel"] - * [text="启动应用"][vid="permission_group_title"] + [text~="哈啰.*想要打开.*"][vid="event_title"]',
+            '@[text="拒绝"][clickable=true] <n LinearLayout - * [text="启动应用"][vid="permission_group_title"] + [text~="哈啰.*想要打开.*"][vid="event_title"]',
           ],
           activityIds: ['com.miui.wakepath.ui.ConfirmStartActivity', 'null'],
         },
@@ -156,7 +152,7 @@ export default defineGkdApp({
         {
           actionDelay: 3000,
           matches: [
-            '@[text="拒绝"][clickable=true] <n [vid="buttonPanel"] - * [text="启动应用"][vid="permission_group_title"] + [text~="京东.*想要打开.*"][vid="event_title"]',
+            '@[text="拒绝"][clickable=true] <n LinearLayout - * [text="启动应用"][vid="permission_group_title"] + [text~="京东.*想要打开.*"][vid="event_title"]',
           ],
           activityIds: ['com.miui.wakepath.ui.ConfirmStartActivity', 'null'],
         },
@@ -173,7 +169,24 @@ export default defineGkdApp({
         {
           actionDelay: 3000,
           matches: [
-            '@[text="拒绝"][clickable=true] <n [vid="buttonPanel"] - * [text="启动应用"][vid="permission_group_title"] + [text~="建行生活.*想要打开.*"][vid="event_title"]',
+            '@[text="拒绝"][clickable=true] <n LinearLayout - * [text="启动应用"][vid="permission_group_title"] + [text~="建行生活.*想要打开.*"][vid="event_title"]',
+          ],
+          activityIds: ['com.miui.wakepath.ui.ConfirmStartActivity', 'null'],
+        },
+      ],
+    },
+    {
+      key: 19,
+      name: '启动应用-拒绝-飞猪旅行',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      rules: [
+        {
+          actionDelay: 5000,
+          matches: [
+            '@[text="拒绝"][clickable=true] <n LinearLayout - * [text="启动应用"][vid="permission_group_title"] + [text~="飞猪旅行.*小红书.*"][vid="event_title"]',
           ],
           activityIds: ['com.miui.wakepath.ui.ConfirmStartActivity', 'null'],
         },
@@ -191,24 +204,7 @@ export default defineGkdApp({
         {
           actionDelay: 3000,
           matches: [
-            '@[text="本次允许"][clickable=true] <n [vid="buttonPanel"] - * [text="启动应用"][vid="permission_group_title"] + [text~="京东金融.*(JoyAI|QQ阅读|京东健康|微信).*"][vid="event_title"]',
-          ],
-          activityIds: ['com.miui.wakepath.ui.ConfirmStartActivity', 'null'],
-        },
-      ],
-    },
-    {
-      key: 21,
-      name: '启动应用-本次允许-飞猪旅行',
-      forcedTime: 60000,
-      matchRoot: true,
-      matchDelay: 1000,
-      resetMatch: 'activity',
-      rules: [
-        {
-          actionDelay: 3000,
-          matches: [
-            '@[text="本次允许"][clickable=true] <n [vid="buttonPanel"] - * [text="启动应用"][vid="permission_group_title"] + [text~="飞猪旅行.*微博.*"][vid="event_title"]',
+            '@[text="本次允许"][clickable=true] <n LinearLayout - * [text="启动应用"][vid="permission_group_title"] + [text~="京东金融.*(JoyAI|QQ阅读|京东健康|微信).*"][vid="event_title"]',
           ],
           activityIds: ['com.miui.wakepath.ui.ConfirmStartActivity', 'null'],
         },
@@ -225,7 +221,7 @@ export default defineGkdApp({
       rules: [
         {
           matches: [
-            '@[text="拒绝"][clickable=true] < [vid="buttonPanel"] -n * [text~="是否允许“.*”获取已安装的应用信息"][vid="alertTitle"]',
+            '@[text="拒绝"][clickable=true] < LinearLayout -n * [text~="是否允许“.*”获取已安装的应用信息"][vid="alertTitle"]',
           ],
           activityIds: [
             'null',
@@ -245,7 +241,7 @@ export default defineGkdApp({
       rules: [
         {
           matches: [
-            '@[text="取消"][clickable=true] < [vid="buttonPanel"] -n * [text="存储空间严重不足"][vid="alertTitle"]',
+            '@[text="取消"][clickable=true] < LinearLayout -n * [text="存储空间严重不足"][vid="alertTitle"]',
           ],
           activityIds: [
             'null',
